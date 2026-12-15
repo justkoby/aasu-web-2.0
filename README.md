@@ -29,5 +29,4 @@ npm run build
 ```
 
 ## Branching
-- `main`: Initialised baseline / release branch (do not develop directly on `main`).
-- `staging`: Active development branch for Phase 1 and upcoming features.
+- `main` is the only branch. It holds the current site and is what gets deployed.
