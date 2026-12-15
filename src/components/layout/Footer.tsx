@@ -44,10 +44,10 @@ export function Footer() {
     >
       <div className="h-1 w-full bg-aasu-red" />
 
-      <Container className="py-14 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <Container className="py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-12 lg:gap-10">
           {/* Institutional Brand & Headquarters */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-4">
             <img
               src="/images/brand/aasu-logo-white.png"
               alt="All-Africa Students Union (AASU)"
@@ -114,7 +114,7 @@ export function Footer() {
           </div>
 
           {/* Explore */}
-          <div className="sm:col-span-4 lg:col-span-2 lg:col-start-6">
+          <div className="lg:col-span-2 lg:col-start-6">
             <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
               Explore
             </h2>
@@ -133,7 +133,7 @@ export function Footer() {
           </div>
 
           {/* Institutional */}
-          <div className="sm:col-span-4 lg:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
               Institutional
             </h2>
@@ -152,45 +152,49 @@ export function Footer() {
           </div>
 
           {/* Connect & Official Social Media Channels */}
-          <div className="sm:col-span-4 lg:col-span-2">
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
-              Connect
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {FOOTER_LINKS.connect.map((link) => (
-                <li key={link.label}>
-                  <AppLink
-                    href={link.href}
-                    className="text-neutral-300 transition-colors hover:text-aasu-white"
-                  >
-                    {link.label}
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
+          <div className="col-span-2 grid grid-cols-2 gap-x-6 sm:col-span-1 sm:block lg:col-span-2">
+            <div>
+              <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
+                Connect
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {FOOTER_LINKS.connect.map((link) => (
+                  <li key={link.label}>
+                    <AppLink
+                      href={link.href}
+                      className="text-neutral-300 transition-colors hover:text-aasu-white"
+                    >
+                      {link.label}
+                    </AppLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <h3 className="mt-7 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
-              Official Social Media Channels
-            </h3>
-            <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-              {FOOTER_LINKS.social.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`AASU on ${item.label}`}
-                  title={item.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-neutral-200 transition-colors hover:bg-aasu-red hover:text-aasu-white"
-                >
-                  <SocialBrandIcon id={item.id} />
-                </a>
-              ))}
+            <div className="sm:mt-7">
+              <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
+                Official Social Media Channels
+              </h3>
+              <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                {FOOTER_LINKS.social.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`AASU on ${item.label}`}
+                    title={item.label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-neutral-200 transition-colors hover:bg-aasu-red hover:text-aasu-white"
+                  >
+                    <SocialBrandIcon id={item.id} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#B7BBC3] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between lg:mt-12 gap-4 border-t border-white/10 pt-6 text-xs text-[#B7BBC3] sm:flex-row sm:items-center">
           <p>© 2026 All-Africa Students Union. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <AppLink href="/privacy" className="transition-colors hover:text-aasu-white">
