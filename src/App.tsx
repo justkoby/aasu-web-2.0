@@ -6,6 +6,8 @@ import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { DevFontSwitcher } from '@/components/ui'
 import { HomePage } from '@/pages/HomePage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
+import { TermsOfUsePage } from '@/pages/TermsOfUsePage'
+import { AccessibilityPage } from '@/pages/AccessibilityPage'
 import { AboutLandingPage } from '@/pages/about/AboutLandingPage'
 import { GovernancePage } from '@/pages/about/GovernancePage'
 import { HistoryLegacyPage } from '@/pages/about/HistoryLegacyPage'
@@ -235,6 +237,8 @@ export function App() {
               />
 
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms" element={<TermsOfUsePage />} />
+              <Route path="/accessibility" element={<AccessibilityPage />} />
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

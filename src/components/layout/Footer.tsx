@@ -200,12 +200,12 @@ export function Footer() {
             <AppLink href="/privacy" className="transition-colors hover:text-aasu-white">
               Privacy Policy
             </AppLink>
-            <a href="#footer" className="transition-colors hover:text-aasu-white">
+            <AppLink href="/terms" className="transition-colors hover:text-aasu-white">
               Terms of Use
-            </a>
-            <a href="#footer" className="transition-colors hover:text-aasu-white">
+            </AppLink>
+            <AppLink href="/accessibility" className="transition-colors hover:text-aasu-white">
               Accessibility
-            </a>
+            </AppLink>
           </div>
         </div>
       </Container>
