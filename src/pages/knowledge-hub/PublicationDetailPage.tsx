@@ -160,7 +160,7 @@ export function PublicationDetailPage() {
                       <button
                         type="button"
                         onClick={() => setShowPreview((prev) => !prev)}
-                        className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                        className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                       >
                         <Eye className="h-4 w-4 text-aasu-red" aria-hidden="true" />
                         <span>
@@ -181,7 +181,7 @@ export function PublicationDetailPage() {
                       href={publication.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-border-subtle px-4 py-2 font-display text-xs font-semibold text-ink-secondary hover:border-aasu-red hover:text-ink"
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-border-subtle px-4 py-2 font-display text-xs font-semibold text-ink-secondary hover:text-ink"
                     >
                       <span>Partner Source Page</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function PublicationDetailPage() {
                   <button
                     type="button"
                     onClick={handleCopyCitation}
-                    className="inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border-subtle px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                    className="inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border-subtle px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                   >
                     {copiedCitation ? (
                       <>
@@ -354,7 +354,7 @@ export function PublicationDetailPage() {
                         <AppLink
                           key={id}
                           href={`/what-we-do/strategic-priorities/${id}`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                         >
                           <span>{PRIORITY_LABELS[id] ?? id}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
@@ -369,7 +369,7 @@ export function PublicationDetailPage() {
                         <AppLink
                           key={ev.slug}
                           href={`/events/${ev.slug}`}
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm transition-colors hover:border-aasu-red/50"
+                          className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm transition-colors"
                         >
                           <div>
                             <span className="text-[11px] font-semibold text-aasu-red">
@@ -386,7 +386,7 @@ export function PublicationDetailPage() {
                         <AppLink
                           key={article.slug}
                           href={`/news/${article.slug}`}
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm transition-colors hover:border-aasu-red/50"
+                          className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm transition-colors"
                         >
                           <div>
                             <span className="text-[11px] font-semibold text-aasu-red">

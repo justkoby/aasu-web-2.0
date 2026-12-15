@@ -69,7 +69,7 @@ export function StudentSupportPage() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="rounded-3xl border border-aasu-red/35 bg-surface-card p-6 sm:p-8">
+              <div className="rounded-3xl border border-border-subtle bg-surface-card p-6 sm:p-8">
                 <div className="inline-flex items-center gap-2 rounded-full bg-aasu-red/10 px-3.5 py-1 font-display text-xs font-semibold text-aasu-red">
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Online Reporting Portal Inactive Pending Approval</span>
@@ -138,7 +138,7 @@ export function StudentSupportPage() {
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </AppLink>
                   <a
-                    href="mailto:secgen@aasuonline.org?subject=Institutional%20Student%20Rights%20Enquiry"
+                    href="mailto:info@aasuonline.org?subject=For%20the%20Office%20of%20the%20Secretary-General%3A%20Student%20Rights%20Enquiry"
                     className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 font-display text-xs font-semibold text-aasu-white hover:border-aasu-white hover:bg-white/10"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />

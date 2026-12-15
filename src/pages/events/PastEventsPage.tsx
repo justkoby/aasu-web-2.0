@@ -123,7 +123,7 @@ export function PastEventsPage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Event, city, country or partner..."
-                    className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-aasu-red focus:outline-none"
+                    className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                   />
                 </div>
               </div>
@@ -139,7 +139,7 @@ export function PastEventsPage() {
                   id="past-year"
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
@@ -162,7 +162,7 @@ export function PastEventsPage() {
                   onChange={(e) =>
                     setSelectedType(e.target.value as 'All' | EventType)
                   }
-                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   <option value="All">All Types</option>
                   <option value="Meetings">Meetings</option>
@@ -185,7 +185,7 @@ export function PastEventsPage() {
                   id="past-region"
                   value={selectedRegion}
                   onChange={(e) => setSelectedRegion(e.target.value)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {regions.map((r) => (
                     <option key={r} value={r}>
@@ -206,7 +206,7 @@ export function PastEventsPage() {
                   id="past-programme"
                   value={selectedProgramme}
                   onChange={(e) => setSelectedProgramme(e.target.value)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {programmes.map((p) => (
                     <option key={p} value={p}>
@@ -228,7 +228,7 @@ export function PastEventsPage() {
                     setSelectedRegion('All')
                     setSelectedProgramme('All')
                   }}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-4 py-1.5 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-4 py-1.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset Archive Filters</span>
@@ -258,7 +258,7 @@ export function PastEventsPage() {
                 <Reveal key={ev.id}>
                   <AppLink
                     href={`/events/${ev.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#101114]">
                       <img

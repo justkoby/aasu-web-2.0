@@ -26,7 +26,7 @@ export function PartnershipsCtaSection() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {VERIFIED_PARTNER_LOGOS.map((partner) => {
               const tile = (
-                <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:border-aasu-red/40 hover:shadow-xs">
+                <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:shadow-xs">
                   <img
                     src={partner.logo}
                     alt={partner.name}

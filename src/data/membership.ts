@@ -803,7 +803,7 @@ export const MEMBER_SERVICES: MemberServiceItem[] = [
     highlights: [
       'Update official union records, leadership contacts or directory profiles.',
       'Request letters of institutional verification or programme partnership guidance.',
-      'Direct official channels: info@aasuonline.org and secgen@aasuonline.org.',
+      'Direct official channel: info@aasuonline.org.',
     ],
     ctaLabel: 'Email Membership Desk',
     href: 'mailto:info@aasuonline.org?subject=AASU%20Member%20Support%20Enquiry',

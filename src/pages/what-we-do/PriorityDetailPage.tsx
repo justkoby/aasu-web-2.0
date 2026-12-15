@@ -156,7 +156,7 @@ export function PriorityDetailPage() {
                       </div>
                     </article>
                   ) : (
-                    <article className="border-l-2 border-aasu-red/50 bg-surface-card/70 px-5 py-4 rounded-r-2xl">
+                    <article className="border-l-2 border-border-subtle bg-surface-card/70 px-5 py-4 rounded-r-2xl">
                       <h3 className="font-display text-base font-bold leading-snug text-ink">
                         {activity.name}
                       </h3>
@@ -189,11 +189,11 @@ export function PriorityDetailPage() {
                 priority.policyImage ? 'lg:col-span-7' : 'lg:col-span-10'
               }
             >
-              <ol className="space-y-6 border-l-2 border-aasu-red/30 pl-6">
+              <ol className="space-y-6 border-l-2 border-border-subtle pl-6">
                 {priority.policyEngagements.map((item) => (
                   <li key={item.title} className="relative">
                     <span
-                      className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-aasu-red bg-surface"
+                      className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-surface"
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
@@ -344,7 +344,7 @@ export function PriorityDetailPage() {
               <AppLink
                 key={item.slug}
                 href={`/what-we-do/strategic-priorities/${item.slug}`}
-                className="group inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border-subtle bg-surface-alt py-2 pl-2 pr-4 transition-colors hover:border-aasu-red/50 hover:bg-surface-card"
+                className="group inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border-subtle bg-surface-alt py-2 pl-2 pr-4 transition-colors hover:bg-surface-card"
               >
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-aasu-white p-0.5">
                   <img

@@ -87,7 +87,7 @@ export function GovernancePage() {
                     className={cn(
                       'w-full rounded-2xl border p-5 text-left transition-all duration-200 cursor-pointer',
                       isSelected
-                        ? 'border-aasu-red bg-surface-alt shadow-xs'
+                        ? 'border-ink bg-surface-alt shadow-xs'
                         : 'border-border-subtle bg-surface-card hover:border-ink/30',
                     )}
                   >
@@ -205,9 +205,6 @@ export function GovernancePage() {
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-aasu-red" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
-                  <a href="mailto:secgen@aasuonline.org" className="hover:text-aasu-red">
-                    secgen@aasuonline.org
-                  </a>
                   <a href="mailto:info@aasuonline.org" className="hover:text-aasu-red">
                     info@aasuonline.org
                   </a>

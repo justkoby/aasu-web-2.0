@@ -245,7 +245,7 @@ export function EventDetailPage() {
                     {relatedSpeech && (
                       <AppLink
                         href={`/news/speeches/${relatedSpeech.slug}`}
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt p-4 transition-colors hover:border-aasu-red/50"
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt p-4 transition-colors"
                       >
                         <div className="flex items-center gap-3">
                           <Mic className="h-4 w-4 shrink-0 text-aasu-red" aria-hidden="true" />
@@ -277,7 +277,7 @@ export function EventDetailPage() {
                                 href={rep.fileUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                                className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 text-sm font-semibold text-ink transition-colors hover:text-aasu-red"
                               >
                                 <span className="font-display">{rep.title}</span>
                                 <Download className="h-4 w-4 shrink-0 text-aasu-red" aria-hidden="true" />
@@ -298,7 +298,7 @@ export function EventDetailPage() {
                             <AppLink
                               key={article.slug}
                               href={`/news/${article.slug}`}
-                              className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 transition-colors hover:border-aasu-red/50"
+                              className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-alt px-4 py-3 transition-colors"
                             >
                               <div>
                                 <span className="text-[11px] font-semibold text-aasu-red">
@@ -407,7 +407,7 @@ export function EventDetailPage() {
                         href={event.registrationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                       >
                         <span>Official Registration</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

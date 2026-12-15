@@ -234,7 +234,7 @@ export function OpportunityDetailPage() {
                   {opportunity.relatedEventSlug && (
                     <AppLink
                       href={`/events/${opportunity.relatedEventSlug}`}
-                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                     >
                       <span>View Associated Event Page</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />

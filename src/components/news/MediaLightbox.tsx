@@ -81,7 +81,7 @@ export function MediaLightbox({
           type="button"
           onClick={onClose}
           aria-label="Close image lightbox"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-aasu-white transition-colors hover:border-aasu-red hover:bg-aasu-red"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-aasu-white transition-colors hover:bg-aasu-red"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -94,7 +94,7 @@ export function MediaLightbox({
             type="button"
             onClick={goPrev}
             aria-label="Previous photograph"
-            className="absolute left-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-aasu-white transition-colors hover:border-aasu-red hover:bg-aasu-red sm:left-6"
+            className="absolute left-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-aasu-white transition-colors hover:bg-aasu-red sm:left-6"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -111,7 +111,7 @@ export function MediaLightbox({
             type="button"
             onClick={goNext}
             aria-label="Next photograph"
-            className="absolute right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-aasu-white transition-colors hover:border-aasu-red hover:bg-aasu-red sm:right-6"
+            className="absolute right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-aasu-white transition-colors hover:bg-aasu-red sm:right-6"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

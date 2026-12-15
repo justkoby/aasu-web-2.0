@@ -83,7 +83,7 @@ export function OpportunitiesCategoryPage({
                 </AppLink>
                 <a
                   href="mailto:info@aasuonline.org?subject=AASU%20Recruitment%20Enquiry"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-5 py-2.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                 >
                   <Mail className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
                   <span>Secretariat Recruitment Desk</span>

@@ -10,7 +10,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
   const detailHref = `/knowledge-hub/publications/${publication.slug}`
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/45 hover:shadow-md">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       {/* Original Extracted Cover Thumbnail */}
       <AppLink
         href={detailHref}
@@ -81,7 +81,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Download PDF: ${publication.title}`}
-              className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-border-subtle bg-surface-alt px-3 py-1 font-display text-[11px] font-semibold text-ink transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-border-subtle bg-surface-alt px-3 py-1 font-display text-[11px] font-semibold text-ink transition-colors hover:bg-aasu-red hover:text-aasu-white"
             >
               <Download className="h-3 w-3" aria-hidden="true" />
               <span>{publication.fileSize ?? 'PDF'}</span>

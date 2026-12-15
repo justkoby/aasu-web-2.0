@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { DevFontSwitcher } from '@/components/ui'
 import { HomePage } from '@/pages/HomePage'
+import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { AboutLandingPage } from '@/pages/about/AboutLandingPage'
 import { GovernancePage } from '@/pages/about/GovernancePage'
 import { HistoryLegacyPage } from '@/pages/about/HistoryLegacyPage'
@@ -232,6 +233,8 @@ export function App() {
                 path="/contact/student-support"
                 element={<StudentSupportPage />}
               />
+
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

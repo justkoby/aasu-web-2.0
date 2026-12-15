@@ -39,7 +39,7 @@ export function StrategicPrioritiesLandingPage() {
               <Reveal key={priority.slug} delay={idx * 0.04}>
                 <AppLink
                   href={`/what-we-do/strategic-priorities/${priority.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#101114]">
                     <img

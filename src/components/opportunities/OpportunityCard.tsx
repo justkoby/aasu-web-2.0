@@ -25,7 +25,7 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
         : 'Closed'
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-3xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/45 hover:shadow-md">
+    <article className="group flex h-full flex-col justify-between rounded-3xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-display font-semibold text-ink-secondary">

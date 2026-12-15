@@ -93,7 +93,7 @@ export function MemberServicesPage() {
                       <AppLink
                         href={service.href}
                         external={service.external}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:bg-aasu-red hover:text-aasu-white"
                       >
                         <span>{service.ctaLabel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

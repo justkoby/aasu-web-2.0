@@ -1,6 +1,11 @@
 // CMS-ready public contact & institutional engagement metadata.
 // Sensitive student complaints/reports are explicitly separated from public CMS collections.
 
+// Web3Forms access key for the contact and partner forms. It decides which inbox
+// receives submissions. Get one at https://web3forms.com by entering
+// info@aasuonline.org. It is safe to publish: it can only send to that inbox.
+export const FORM_ACCESS_KEY: string = ''
+
 export const SECRETARIAT_CONTACT = {
   organisation: 'All-Africa Students Union (AASU)',
   address: 'No. 10 Asante Mireku Avenue, Westlands, Accra, Ghana',
@@ -9,10 +14,6 @@ export const SECRETARIAT_CONTACT = {
     {
       label: 'General Enquiries & Membership Desk',
       address: 'info@aasuonline.org',
-    },
-    {
-      label: 'Office of the Secretary-General',
-      address: 'secgen@aasuonline.org',
     },
   ],
   phones: [
@@ -27,7 +28,7 @@ export const DEPARTMENTAL_CONTACTS = [
   {
     department: 'Office of the Secretary-General',
     scope: 'Diplomatic correspondence, institutional partnerships and official invitations.',
-    email: 'secgen@aasuonline.org',
+    email: 'info@aasuonline.org',
   },
   {
     department: 'Membership & Affiliation Desk',

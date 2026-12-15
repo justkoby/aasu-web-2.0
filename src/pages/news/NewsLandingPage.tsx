@@ -109,7 +109,7 @@ export function NewsLandingPage() {
                     'inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 font-display text-xs font-semibold transition-colors',
                     isCurrent
                       ? 'bg-aasu-red text-aasu-white'
-                      : 'border border-border-subtle bg-surface-card text-ink hover:border-aasu-red hover:text-aasu-red',
+                      : 'border border-border-subtle bg-surface-card text-ink hover:text-aasu-red',
                   )}
                 >
                   {item.title}
@@ -249,7 +249,7 @@ export function NewsLandingPage() {
                   setVisibleCount(PAGE_SIZE)
                 }}
                 placeholder="Search newsroom..."
-                className="min-h-[44px] w-full rounded-full border border-border-subtle bg-surface-card py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-aasu-red focus:outline-none"
+                className="min-h-[44px] w-full rounded-full border border-border-subtle bg-surface-card py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
               />
             </label>
           </div>
@@ -275,7 +275,7 @@ export function NewsLandingPage() {
                     'min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 font-display text-xs font-medium transition-colors',
                     active
                       ? 'bg-aasu-red text-aasu-white'
-                      : 'border border-border-subtle bg-surface-card text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                      : 'border border-border-subtle bg-surface-card text-ink-secondary hover:text-ink',
                   )}
                 >
                   {category}
@@ -362,7 +362,7 @@ export function NewsLandingPage() {
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-6 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-6 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:bg-aasu-red hover:text-aasu-white"
               >
                 <span>
                   Load More Articles ({filteredArticles.length - visibleCount}{' '}

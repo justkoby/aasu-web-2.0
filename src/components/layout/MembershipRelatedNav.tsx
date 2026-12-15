@@ -38,7 +38,7 @@ export function MembershipRelatedNav({
             <AppLink
               key={item.id}
               href={item.href}
-              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div>
                 <h3 className="font-display text-lg font-bold text-ink transition-colors group-hover:text-aasu-red">

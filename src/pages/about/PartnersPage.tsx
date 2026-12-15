@@ -63,7 +63,7 @@ export function PartnersPage() {
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
               {VERIFIED_PARTNER_LOGOS.map((partner) => {
                 const tile = (
-                  <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:border-aasu-red/40 hover:shadow-xs">
+                  <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:shadow-xs">
                     <img
                       src={partner.logo}
                       alt={partner.name}
@@ -209,7 +209,7 @@ export function PartnersPage() {
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Send Partnership Enquiry</span>
               </Button>
-              <Button href="mailto:secgen@aasuonline.org" variant="outlineLight" size="lg">
+              <Button href="mailto:info@aasuonline.org?subject=For%20the%20Office%20of%20the%20Secretary-General" variant="outlineLight" size="lg">
                 <span>Office of the Secretary General</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>

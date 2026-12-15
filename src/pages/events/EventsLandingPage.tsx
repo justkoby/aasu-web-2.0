@@ -111,7 +111,7 @@ export function EventsLandingPage() {
                     'inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 font-display text-xs font-semibold transition-colors',
                     isCurrent
                       ? 'bg-aasu-red text-aasu-white'
-                      : 'border border-border-subtle bg-surface-card text-ink hover:border-aasu-red hover:text-aasu-red',
+                      : 'border border-border-subtle bg-surface-card text-ink hover:text-aasu-red',
                   )}
                 >
                   {item.title}
@@ -268,7 +268,7 @@ export function EventsLandingPage() {
                       'min-h-[36px] cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors',
                       active
                         ? 'bg-aasu-red text-aasu-white'
-                        : 'border border-border-subtle bg-surface text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                        : 'border border-border-subtle bg-surface text-ink-secondary hover:text-ink',
                     )}
                   >
                     {type}
@@ -289,7 +289,7 @@ export function EventsLandingPage() {
                   id="events-region-filter"
                   value={selectedRegion}
                   onChange={(e) => setSelectedRegion(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {regions.map((region) => (
                     <option key={region} value={region}>
@@ -310,7 +310,7 @@ export function EventsLandingPage() {
                   id="events-year-filter"
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {years.map((year) => (
                     <option key={year} value={year}>
@@ -329,7 +329,7 @@ export function EventsLandingPage() {
                       setSelectedRegion('All')
                       setSelectedYear('All')
                     }}
-                    className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-4 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                    className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-4 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset Filters</span>
@@ -358,7 +358,7 @@ export function EventsLandingPage() {
                 </p>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredEvents.map((ev) => (
                   <Reveal key={ev.id}>
                     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">

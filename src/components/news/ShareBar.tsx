@@ -42,7 +42,7 @@ export function ShareBar({ title }: ShareBarProps) {
       <button
         type="button"
         onClick={handleNativeShare}
-        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
       >
         <Share2 className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
         <span>Share</span>
@@ -51,7 +51,7 @@ export function ShareBar({ title }: ShareBarProps) {
       <button
         type="button"
         onClick={handleCopyLink}
-        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
       >
         {copied ? (
           <>
@@ -70,7 +70,7 @@ export function ShareBar({ title }: ShareBarProps) {
         href={`https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+        className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
       >
         X
       </a>
@@ -79,7 +79,7 @@ export function ShareBar({ title }: ShareBarProps) {
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+        className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
       >
         LinkedIn
       </a>

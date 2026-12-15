@@ -262,7 +262,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
             />
           </a>
 
-          <div className="relative flex flex-1 items-center rounded-full border-2 border-aasu-red bg-surface px-4 py-2.5 shadow-2xs focus-within:ring-2 focus-within:ring-aasu-red/25 sm:px-5 sm:py-3">
+          <div className="relative flex flex-1 items-center rounded-full border-2 border-border-subtle bg-surface px-4 py-2.5 shadow-2xs focus-within:ring-2 focus-within:ring-aasu-red/25 sm:px-5 sm:py-3">
             <Search
               className="mr-3 h-4 w-4 shrink-0 text-aasu-red sm:h-5 sm:w-5"
               aria-hidden="true"
@@ -379,7 +379,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                             setActiveIndex(-1)
                             inputRef.current?.focus()
                           }}
-                          className="rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-aasu-red hover:text-aasu-red cursor-pointer"
+                          className="rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-ink transition-colors hover:text-aasu-red cursor-pointer"
                         >
                           {term}
                         </button>
@@ -405,7 +405,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                           className={cn(
                             'group block rounded-xl border p-3.5 transition-colors',
                             idx === activeIndex
-                              ? 'border-aasu-red bg-surface-card'
+                              ? 'border-ink bg-surface-card'
                               : 'border-transparent bg-surface-card/85 hover:border-border-subtle hover:bg-surface-card',
                           )}
                         >

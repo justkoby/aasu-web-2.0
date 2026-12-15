@@ -142,7 +142,7 @@ export function PublicationLibraryExplorer({
                   setVisibleCount(pageSize)
                 }}
                 placeholder="e.g. education financing, green skills, student rights..."
-                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-aasu-red focus:outline-none"
+                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
               />
             </div>
           </div>
@@ -159,7 +159,7 @@ export function PublicationLibraryExplorer({
                 id="kh-type-filter"
                 value={selectedSubcategory}
                 onChange={(e) => setSelectedSubcategory(e.target.value)}
-                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               >
                 {subcategories.map((sub) => (
                   <option key={sub} value={sub}>
@@ -181,7 +181,7 @@ export function PublicationLibraryExplorer({
               id="kh-year-filter"
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             >
               {years.map((y) => (
                 <option key={y} value={y}>
@@ -202,7 +202,7 @@ export function PublicationLibraryExplorer({
               id="kh-priority-filter"
               value={selectedPriority}
               onChange={(e) => setSelectedPriority(e.target.value)}
-              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             >
               {priorityOptions.map((id) => (
                 <option key={id} value={id}>
@@ -223,7 +223,7 @@ export function PublicationLibraryExplorer({
               id="kh-sort-filter"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortMode)}
-              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
@@ -246,7 +246,7 @@ export function PublicationLibraryExplorer({
                     className={`min-h-[34px] cursor-pointer rounded-full px-3.5 py-1 font-display text-xs font-medium transition-colors ${
                       selectedLanguage === lang
                         ? 'bg-aasu-red text-aasu-white'
-                        : 'border border-border-subtle bg-surface text-ink-secondary hover:border-aasu-red hover:text-ink'
+                        : 'border border-border-subtle bg-surface text-ink-secondary hover:text-ink'
                     }`}
                   >
                     {lang === 'All' ? 'All Languages' : lang}
@@ -258,7 +258,7 @@ export function PublicationLibraryExplorer({
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1 font-display text-xs font-semibold text-ink hover:text-aasu-red"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Filters</span>
@@ -315,7 +315,7 @@ export function PublicationLibraryExplorer({
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + pageSize)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-6 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-6 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:bg-aasu-red hover:text-aasu-white"
           >
             <span>
               Load More Publications ({filtered.length - visibleCount} remaining)

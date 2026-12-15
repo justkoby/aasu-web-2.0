@@ -150,7 +150,7 @@ export function MembershipLandingPage() {
                         {card.description}
                       </p>
                     </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-aasu-white backdrop-blur-xs transition-colors group-hover:border-aasu-red group-hover:bg-aasu-red">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-aasu-white backdrop-blur-xs transition-colors group-hover:bg-aasu-red">
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
@@ -201,7 +201,7 @@ export function MembershipLandingPage() {
               <Reveal key={union.slug} delay={idx * 0.04}>
                 <AppLink
                   href={`/membership/member-unions/${union.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

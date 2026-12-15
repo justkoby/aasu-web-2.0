@@ -116,7 +116,7 @@ export function RegionalDetailPage() {
                 'min-h-[36px] cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors',
                 effectiveCountry === 'all'
                   ? 'bg-aasu-red text-aasu-white'
-                  : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                  : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:text-ink',
               )}
             >
               All Countries ({regionUnions.length})
@@ -136,7 +136,7 @@ export function RegionalDetailPage() {
                     'min-h-[36px] cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors',
                     active
                       ? 'bg-aasu-red text-aasu-white'
-                      : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                      : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:text-ink',
                   )}
                 >
                   {country.name} ({count})
@@ -165,7 +165,7 @@ export function RegionalDetailPage() {
                 </button>
                 <a
                   href={`mailto:info@aasuonline.org?subject=${encodeURIComponent(`AASU Directory Update: ${selectedCountry}`)}`}
-                  className="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-surface px-5 py-2 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-surface px-5 py-2 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                 >
                   Contact Secretariat
                 </a>
@@ -177,7 +177,7 @@ export function RegionalDetailPage() {
                 <AppLink
                   key={union.slug}
                   href={`/membership/member-unions/${union.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs">
@@ -307,7 +307,7 @@ export function RegionalDetailPage() {
                     href={pub.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-border-subtle bg-surface-card p-4 transition-colors hover:border-aasu-red/50"
+                    className="group flex items-center gap-4 rounded-2xl border border-border-subtle bg-surface-card p-4 transition-colors"
                   >
                     {pub.cover && (
                       <img
@@ -348,7 +348,7 @@ export function RegionalDetailPage() {
               <AppLink
                 key={item.slug}
                 href={`/membership/regions/${item.slug}`}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-4 py-2 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
               >
                 <span>{item.name}</span>
                 <span className="text-ink-muted">

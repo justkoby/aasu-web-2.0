@@ -111,7 +111,7 @@ export function SpeechDetailPage() {
 
               {/* Verified Direct Quote (Only where documented in AASU records) */}
               {speech.verifiedQuote && (
-                <blockquote className="mt-6 rounded-2xl border-l-4 border-aasu-red bg-surface-alt p-5">
+                <blockquote className="mt-6 rounded-2xl border-l-4 border-border-subtle bg-surface-alt p-5">
                   <Quote className="h-5 w-5 text-aasu-red" aria-hidden="true" />
                   <p className="mt-2 font-display text-base font-semibold leading-relaxed text-ink">
                     &ldquo;{speech.verifiedQuote}&rdquo;
@@ -202,7 +202,7 @@ export function SpeechDetailPage() {
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                       >
                         <Download className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
                         <span>{doc.title}</span>

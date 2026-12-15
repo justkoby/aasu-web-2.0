@@ -87,7 +87,7 @@ export function EventCalendarView({ events }: EventCalendarViewProps) {
             type="button"
             onClick={() => shiftMonth(-1)}
             aria-label="Previous month"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-ink transition-colors hover:text-aasu-red"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -95,7 +95,7 @@ export function EventCalendarView({ events }: EventCalendarViewProps) {
             type="button"
             onClick={() => shiftMonth(1)}
             aria-label="Next month"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-ink transition-colors hover:text-aasu-red"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -123,7 +123,7 @@ export function EventCalendarView({ events }: EventCalendarViewProps) {
                   'cursor-pointer rounded-full px-3 py-1 font-display text-[11px] font-medium transition-colors',
                   currentMonthKey === key
                     ? 'bg-aasu-red text-aasu-white'
-                    : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:border-aasu-red hover:text-ink',
+                    : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:text-ink',
                 )}
               >
                 {label}
@@ -153,7 +153,7 @@ export function EventCalendarView({ events }: EventCalendarViewProps) {
                   day === null
                     ? 'border-transparent bg-transparent'
                     : dayEvents.length > 0
-                      ? 'border-aasu-red/40 bg-aasu-red/[0.04]'
+                      ? 'border-ink bg-aasu-red/[0.04]'
                       : 'border-border-subtle/70 bg-surface',
                 )}
               >
@@ -251,7 +251,7 @@ export function EventCalendarView({ events }: EventCalendarViewProps) {
                         ev.slug,
                       )
                     }
-                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                   >
                     <CalendarPlus className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
                     <span>Add .ics</span>

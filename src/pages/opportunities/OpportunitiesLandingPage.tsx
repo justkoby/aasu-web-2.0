@@ -88,7 +88,7 @@ export function OpportunitiesLandingPage() {
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
                   placeholder="Search internships, volunteering, NELS, scholarships..."
-                  className="min-h-[48px] w-full rounded-full border border-white/20 bg-white/10 py-3 pl-11 pr-4 text-sm text-aasu-white placeholder:text-neutral-300 backdrop-blur-md focus:border-aasu-red focus:bg-[#101114]/90 focus:outline-none"
+                  className="min-h-[48px] w-full rounded-full border border-white/20 bg-white/10 py-3 pl-11 pr-4 text-sm text-aasu-white placeholder:text-neutral-300 backdrop-blur-md focus:border-ink focus:bg-[#101114]/90 focus:outline-none"
                 />
               </label>
               <button
@@ -108,7 +108,7 @@ export function OpportunitiesLandingPage() {
                 <AppLink
                   key={cat.id}
                   href={cat.href}
-                  className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 font-display text-xs font-medium text-neutral-100 backdrop-blur-xs transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+                  className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 font-display text-xs font-medium text-neutral-100 backdrop-blur-xs transition-colors hover:bg-aasu-red hover:text-aasu-white"
                 >
                   {cat.shortTitle}
                 </AppLink>
@@ -153,7 +153,7 @@ export function OpportunitiesLandingPage() {
                 <AppLink
                   key={cat.id}
                   href={cat.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

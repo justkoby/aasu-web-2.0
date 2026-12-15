@@ -116,7 +116,7 @@ export function MembershipSection() {
                     value={unionQuery}
                     onChange={(e) => setUnionQuery(e.target.value)}
                     placeholder="Filter country or union..."
-                    className="w-full rounded-full border border-white/15 bg-[#101114]/80 py-1.5 pl-9 pr-3 text-xs text-aasu-white placeholder:text-neutral-500 focus:border-aasu-red focus:outline-none"
+                    className="w-full rounded-full border border-white/15 bg-[#101114]/80 py-1.5 pl-9 pr-3 text-xs text-aasu-white placeholder:text-neutral-500 focus:border-ink focus:outline-none"
                   />
                 </label>
               </div>
@@ -138,7 +138,7 @@ export function MembershipSection() {
                     visibleUnions.map((union) => (
                       <div
                         key={`${union.country}-${union.name}`}
-                        className="rounded-xl border border-white/10 bg-[#101114]/60 p-3.5 transition-colors hover:border-aasu-red/60"
+                        className="rounded-xl border border-white/10 bg-[#101114]/60 p-3.5 transition-colors"
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-neutral-200">

@@ -171,7 +171,7 @@ export function Navbar() {
                 ref={searchTriggerRef}
                 type="button"
                 onClick={openSearch}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:border-aasu-red hover:text-aasu-red cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:text-aasu-red cursor-pointer"
                 aria-label="Open search and discovery"
                 aria-haspopup="dialog"
                 aria-expanded={searchOpen}
@@ -182,7 +182,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:border-aasu-red hover:text-aasu-red cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:text-aasu-red cursor-pointer"
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               >
@@ -280,7 +280,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={openSearch}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-ink hover:border-aasu-red hover:text-aasu-red cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-ink hover:text-aasu-red cursor-pointer"
                   aria-label="Open search"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
@@ -288,7 +288,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-ink hover:border-aasu-red hover:text-aasu-red cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-ink hover:text-aasu-red cursor-pointer"
                   aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 >
                   {isDark ? (
@@ -351,7 +351,7 @@ export function Navbar() {
                             transition={{ duration: 0.2, ease: AASU_EASE }}
                             className="overflow-hidden"
                           >
-                            <div className="mb-4 space-y-4 border-l-2 border-aasu-red pl-4">
+                            <div className="mb-4 space-y-4 border-l-2 border-border-subtle pl-4">
                               {category.groups.map((group) => (
                                 <div key={group.heading}>
                                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">

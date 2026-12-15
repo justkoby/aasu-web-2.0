@@ -67,7 +67,7 @@ export function WhatWeDoLandingPage() {
                         {card.description}
                       </p>
                     </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-aasu-white backdrop-blur-xs transition-colors group-hover:border-aasu-red group-hover:bg-aasu-red">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-aasu-white backdrop-blur-xs transition-colors group-hover:bg-aasu-red">
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
@@ -93,7 +93,7 @@ export function WhatWeDoLandingPage() {
               <AppLink
                 key={priority.slug}
                 href={`/what-we-do/strategic-priorities/${priority.slug}`}
-                className="group flex items-start gap-4 rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                className="group flex items-start gap-4 rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-aasu-white p-1">
                   <img

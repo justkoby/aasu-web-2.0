@@ -1,14 +1,9 @@
-import { useState } from 'react'
-import { AlertCircle, Mail, Upload } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import { AppLink } from '@/components/ui/AppLink'
-import { Reveal, SectionHeading } from '@/components/ui'
+import { EmailFormFooter, Reveal, SectionHeading } from '@/components/ui'
 import { PARTNERSHIP_TRACKS } from '@/data/contact'
-import { usePageMeta } from '@/hooks'
-
-const MAX_FILE_BYTES = 5 * 1024 * 1024 // 5 MB
-const ALLOWED_EXTS = ['.pdf', '.doc', '.docx']
+import { useEmailForm, usePageMeta } from '@/hooks'
 
 export function PartnerWithAasuPage() {
   usePageMeta(
@@ -16,31 +11,10 @@ export function PartnerWithAasuPage() {
     'Explore institutional collaboration, programme co-design and strategic partnership opportunities with the All-Africa Students Union.',
   )
 
-  const [fileError, setFileError] = useState<string | null>(null)
-  const [selectedFileName, setSelectedFileName] = useState<string | null>(null)
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) {
-      setFileError(null)
-      setSelectedFileName(null)
-      return
-    }
-    const lower = file.name.toLowerCase()
-    const validExt = ALLOWED_EXTS.some((ext) => lower.endsWith(ext))
-    if (!validExt) {
-      setFileError('Only PDF, DOC or DOCX documents are permitted.')
-      setSelectedFileName(null)
-      return
-    }
-    if (file.size > MAX_FILE_BYTES) {
-      setFileError('Supporting document must be 5 MB or smaller.')
-      setSelectedFileName(null)
-      return
-    }
-    setFileError(null)
-    setSelectedFileName(file.name)
-  }
+  const { status, mailtoHref, onSubmit } = useEmailForm(
+    'Partnership proposal',
+    'info@aasuonline.org',
+  )
 
   return (
     <>
@@ -121,44 +95,7 @@ export function PartnerWithAasuPage() {
             <h2 className="font-display text-2xl font-bold text-ink">
               Partnership Enquiry &amp; Proposal Submission
             </h2>
-
-            <div
-              role="status"
-              className="mt-4 flex items-start gap-3 rounded-2xl border border-aasu-red/30 bg-aasu-red/[0.06] p-4 text-xs leading-relaxed text-ink"
-            >
-              <AlertCircle
-                className="mt-0.5 h-4 w-4 shrink-0 text-aasu-red"
-                aria-hidden="true"
-              />
-              <p>
-                <strong className="font-display font-semibold">
-                  Server-side intake pending activation:
-                </strong>{' '}
-                Proposals are not uploaded or stored through this staging
-                preview. To submit a partnership proposal today, email the
-                Office of the Secretary-General at{' '}
-                <a
-                  href="mailto:secgen@aasuonline.org?subject=AASU%20Partnership%20Proposal"
-                  className="font-semibold text-aasu-red underline"
-                >
-                  secgen@aasuonline.org
-                </a>{' '}
-                (cc:{' '}
-                <a
-                  href="mailto:info@aasuonline.org"
-                  className="font-semibold text-aasu-red underline"
-                >
-                  info@aasuonline.org
-                </a>
-                ).
-              </p>
-            </div>
-
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mt-6 space-y-4"
-              noValidate
-            >
+            <form onSubmit={onSubmit} className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -169,10 +106,11 @@ export function PartnerWithAasuPage() {
                   </label>
                   <input
                     id="partner-org"
+                    name="organisation"
                     type="text"
                     required
                     placeholder="Institution or organisation name"
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <div>
@@ -184,10 +122,11 @@ export function PartnerWithAasuPage() {
                   </label>
                   <input
                     id="partner-contact"
+                    name="name"
                     type="text"
                     required
                     placeholder="Primary representative"
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
               </div>
@@ -202,10 +141,11 @@ export function PartnerWithAasuPage() {
                   </label>
                   <input
                     id="partner-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="representative@organisation.org"
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   />
                 </div>
                 <div>
@@ -217,9 +157,10 @@ export function PartnerWithAasuPage() {
                   </label>
                   <select
                     id="partner-type"
+                    name="partnership_type"
                     defaultValue=""
                     required
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                   >
                     <option value="" disabled>
                       Select partnership category
@@ -247,60 +188,30 @@ export function PartnerWithAasuPage() {
                 </label>
                 <textarea
                   id="partner-summary"
+                  name="proposal_summary"
                   rows={4}
                   required
                   placeholder="Outline your proposed collaboration, objectives and timeline..."
-                  className="mt-1.5 w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="partner-doc"
-                  className="block font-display text-xs font-semibold text-ink-secondary"
-                >
-                  Optional Supporting Document (PDF, DOC or DOCX, max 5 MB)
-                </label>
-                <label
-                  htmlFor="partner-doc"
-                  className="mt-1.5 flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-dashed border-border-subtle bg-surface px-4 py-2.5 text-xs text-ink-secondary hover:border-aasu-red"
-                >
-                  <Upload className="h-4 w-4 text-aasu-red" aria-hidden="true" />
-                  <span>
-                    {selectedFileName ?? 'Validate a local concept note file...'}
-                  </span>
-                  <input
-                    id="partner-doc"
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={handleFileChange}
-                    className="sr-only"
-                  />
-                </label>
-                {fileError && (
-                  <p role="alert" className="mt-1.5 text-xs text-aasu-red">
-                    {fileError}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="submit"
-                  disabled
-                  aria-disabled="true"
-                  className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-full bg-neutral-400/40 px-6 py-2.5 font-display text-xs font-semibold text-ink-muted"
-                >
-                  Proposal Upload Pending Backend Approval
-                </button>
+              <p className="text-xs leading-relaxed text-ink-secondary">
+                Have a concept note or supporting document? Email it to{' '}
                 <a
-                  href="mailto:secgen@aasuonline.org?subject=AASU%20Partnership%20Proposal"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-aasu-red px-6 py-2.5 font-display text-xs font-semibold text-aasu-white hover:bg-aasu-red-dark"
+                  href="mailto:info@aasuonline.org?subject=AASU%20Partnership%20Proposal"
+                  className="font-semibold text-aasu-red underline"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Email secgen@aasuonline.org</span>
+                  info@aasuonline.org
                 </a>
-              </div>
+                .
+              </p>
+
+              <EmailFormFooter
+                status={status}
+                mailtoHref={mailtoHref}
+                submitLabel="Send Proposal"
+              />
             </form>
           </div>
         </Container>

@@ -103,7 +103,7 @@ export function OpportunityExplorer({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Internship, NELS, volunteer, scholarship..."
-                  className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-aasu-red focus:outline-none"
+                  className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                 />
               </div>
             </div>
@@ -121,7 +121,7 @@ export function OpportunityExplorer({
                 onChange={(e) =>
                   setStatusFilter(e.target.value as 'all' | OpportunityStatus)
                 }
-                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               >
                 <option value="all">All Statuses</option>
                 <option value="rolling">Open / Rolling Intake</option>
@@ -145,7 +145,7 @@ export function OpportunityExplorer({
                     e.target.value as 'all' | OpportunityProviderType,
                   )
                 }
-                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               >
                 <option value="all">AASU &amp; Third-Party</option>
                 <option value="AASU Programme">AASU-Run Programmes</option>
@@ -166,7 +166,7 @@ export function OpportunityExplorer({
                 id="opp-location"
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
-                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               >
                 {locations.map((loc) => (
                   <option key={loc} value={loc}>
@@ -182,7 +182,7 @@ export function OpportunityExplorer({
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1 font-display text-xs font-semibold text-ink hover:text-aasu-red"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Filters</span>

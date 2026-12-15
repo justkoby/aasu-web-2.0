@@ -56,7 +56,7 @@ export function StrategicPrioritiesSection() {
                 className={cn(
                   'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-display text-xs font-medium transition-colors cursor-pointer',
                   isSelected
-                    ? 'border-aasu-red bg-aasu-red text-aasu-white'
+                    ? 'border-transparent bg-aasu-red text-aasu-white'
                     : 'border-border-subtle bg-surface-card text-ink hover:border-ink/40',
                 )}
               >
@@ -96,7 +96,7 @@ export function StrategicPrioritiesSection() {
                   className={cn(
                     'group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 cursor-pointer',
                     isSelected
-                      ? 'border-aasu-red bg-surface-card shadow-xs'
+                      ? 'border-ink bg-surface-card shadow-xs'
                       : 'border-transparent bg-transparent hover:border-border-subtle hover:bg-surface-card/60',
                   )}
                 >
@@ -193,7 +193,7 @@ export function StrategicPrioritiesSection() {
                             className={cn(
                               'h-9 w-12 overflow-hidden rounded-lg border-2 transition-all cursor-pointer',
                               isCurrent
-                                ? 'border-aasu-red opacity-100'
+                                ? 'border-ink opacity-100'
                                 : 'border-transparent opacity-65 hover:opacity-100',
                             )}
                           >

@@ -62,12 +62,6 @@ export function MediaCentrePage() {
                       >
                         info@aasuonline.org
                       </a>
-                      <a
-                        href="mailto:secgen@aasuonline.org?subject=Official%20Media%20Request"
-                        className="font-semibold text-ink hover:text-aasu-red"
-                      >
-                        secgen@aasuonline.org
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -175,7 +169,7 @@ export function MediaCentrePage() {
                           key={fmt.label}
                           href={fmt.url}
                           download
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:bg-aasu-red hover:text-aasu-white"
                         >
                           <Download className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{fmt.label}</span>
@@ -216,7 +210,7 @@ export function MediaCentrePage() {
                 href={res.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-4 rounded-3xl border border-border-subtle bg-surface-card p-6 transition-all hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                className="group flex items-start justify-between gap-4 rounded-3xl border border-border-subtle bg-surface-card p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-aasu-red">
@@ -230,7 +224,7 @@ export function MediaCentrePage() {
                     {res.description}
                   </p>
                 </div>
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-alt text-ink transition-colors group-hover:border-aasu-red group-hover:bg-aasu-red group-hover:text-aasu-white">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-alt text-ink transition-colors group-hover:bg-aasu-red group-hover:text-aasu-white">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </a>

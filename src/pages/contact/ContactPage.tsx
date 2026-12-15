@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import {
-  AlertCircle,
   ArrowUpRight,
   ExternalLink,
   Mail,
@@ -10,9 +8,9 @@ import {
 import { Container } from '@/components/layout/Container'
 import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import { AppLink } from '@/components/ui/AppLink'
-import { Reveal, SectionHeading } from '@/components/ui'
+import { EmailFormFooter, Reveal, SectionHeading } from '@/components/ui'
 import { DEPARTMENTAL_CONTACTS, SECRETARIAT_CONTACT } from '@/data/contact'
-import { usePageMeta } from '@/hooks'
+import { useEmailForm, usePageMeta } from '@/hooks'
 
 export function ContactPage() {
   usePageMeta(
@@ -20,24 +18,10 @@ export function ContactPage() {
     'Connect with the All-Africa Students Union (AASU) Secretariat in Accra, Ghana. Official address, verified phone numbers, email channels and departmental contacts.',
   )
 
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState('')
-  const [message, setMessage] = useState('')
-  const [honeypot, setHoneypot] = useState('')
-  const [validationNotice, setValidationNotice] = useState<string | null>(null)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (honeypot) return
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-      setValidationNotice('Please complete all required fields before proceeding.')
-      return
-    }
-    setValidationNotice(
-      'Online server-side form submission is not yet connected to a live backend. Please send your enquiry directly to info@aasuonline.org or secgen@aasuonline.org using the verified contact buttons below.',
-    )
-  }
+  const { status, mailtoHref, onSubmit } = useEmailForm(
+    'Website enquiry',
+    'info@aasuonline.org',
+  )
 
   return (
     <>
@@ -68,13 +52,13 @@ export function ContactPage() {
             </AppLink>
             <AppLink
               href="/contact/partner"
-              className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-card px-4 py-1.5 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-card px-4 py-1.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
             >
               Partner With AASU
             </AppLink>
             <AppLink
               href="/contact/student-support"
-              className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-card px-4 py-1.5 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-border-subtle bg-surface-card px-4 py-1.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
             >
               Student Rights &amp; Support
             </AppLink>
@@ -188,46 +172,14 @@ export function ContactPage() {
               </Reveal>
             </div>
 
-            {/* Right: General Enquiry Form (Honest Backend Status) */}
+            {/* Right: General Enquiry Form */}
             <div className="lg:col-span-7">
               <Reveal delay={0.04}>
                 <div className="rounded-3xl border border-border-subtle bg-surface-card p-6 sm:p-8">
                   <h2 className="font-display text-2xl font-bold text-ink">
                     General Enquiry Form
                   </h2>
-
-                  <div
-                    role="status"
-                    className="mt-4 flex items-start gap-3 rounded-2xl border border-aasu-red/30 bg-aasu-red/[0.06] p-4 text-xs leading-relaxed text-ink"
-                  >
-                    <AlertCircle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-aasu-red"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong className="font-display font-semibold">
-                        Online form delivery inactive:
-                      </strong>{' '}
-                      Server-side form processing is not yet connected in this
-                      staging build. Please use our verified email channels{' '}
-                      <a
-                        href="mailto:info@aasuonline.org"
-                        className="font-semibold text-aasu-red underline"
-                      >
-                        info@aasuonline.org
-                      </a>{' '}
-                      or{' '}
-                      <a
-                        href="mailto:secgen@aasuonline.org"
-                        className="font-semibold text-aasu-red underline"
-                      >
-                        secgen@aasuonline.org
-                      </a>{' '}
-                      for confirmed receipt.
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                  <form onSubmit={onSubmit} className="mt-6 space-y-4">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
@@ -238,12 +190,11 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-name"
+                          name="name"
                           type="text"
                           required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
                           placeholder="Your full name"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                         />
                       </div>
                       <div>
@@ -255,12 +206,11 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-email"
+                          name="email"
                           type="email"
                           required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.org"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                         />
                       </div>
                     </div>
@@ -274,12 +224,11 @@ export function ContactPage() {
                       </label>
                       <input
                         id="contact-subject"
+                        name="subject"
                         type="text"
                         required
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
                         placeholder="How can AASU assist you?"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                       />
                     </div>
 
@@ -292,54 +241,19 @@ export function ContactPage() {
                       </label>
                       <textarea
                         id="contact-message"
+                        name="message"
                         rows={4}
                         required
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
                         placeholder="Write your enquiry..."
-                        className="mt-1.5 w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                       />
                     </div>
 
-                    {/* Honeypot Anti-Spam Field */}
-                    <div className="hidden" aria-hidden="true">
-                      <label htmlFor="contact-hp">Website</label>
-                      <input
-                        id="contact-hp"
-                        type="text"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        value={honeypot}
-                        onChange={(e) => setHoneypot(e.target.value)}
-                      />
-                    </div>
-
-                    {validationNotice && (
-                      <p
-                        role="alert"
-                        className="rounded-xl border border-border-subtle bg-surface-alt p-3.5 text-xs text-ink-secondary"
-                      >
-                        {validationNotice}
-                      </p>
-                    )}
-
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                      <button
-                        type="submit"
-                        disabled
-                        aria-disabled="true"
-                        className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-full bg-neutral-400/40 px-6 py-2.5 font-display text-xs font-semibold text-ink-muted"
-                      >
-                        Online Submission Pending Backend Setup
-                      </button>
-                      <a
-                        href={`mailto:info@aasuonline.org?subject=${encodeURIComponent(subject || 'General Enquiry via AASU Website')}`}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-aasu-red px-6 py-2.5 font-display text-xs font-semibold text-aasu-white transition-colors hover:bg-aasu-red-dark"
-                      >
-                        <Mail className="h-4 w-4" aria-hidden="true" />
-                        <span>Email Secretariat Directly</span>
-                      </a>
-                    </div>
+                    <EmailFormFooter
+                      status={status}
+                      mailtoHref={mailtoHref}
+                      submitLabel="Send Message"
+                    />
                   </form>
                 </div>
               </Reveal>

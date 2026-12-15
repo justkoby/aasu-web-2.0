@@ -62,7 +62,7 @@ export function MembershipAffiliationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {/* Full Membership */}
             <Reveal>
-              <article className="flex h-full flex-col rounded-3xl border border-aasu-red/35 bg-surface-card p-7">
+              <article className="flex h-full flex-col rounded-3xl border border-border-subtle bg-surface-card p-7">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-aasu-red/10 text-aasu-red">
                     <Shield className="h-5 w-5" aria-hidden="true" />
@@ -347,7 +347,7 @@ export function MembershipAffiliationPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <AppLink
                   href="/about/governance"
-                  className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                 >
                   <FileText className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
                   <span>Governance &amp; Documents</span>
@@ -356,7 +356,7 @@ export function MembershipAffiliationPage() {
                   href="/documents/aasu-14th-congress-election-guidelines.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-alt px-4 py-2 font-display text-xs font-semibold text-ink hover:text-aasu-red"
                 >
                   <FileText className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
                   <span>14th Congress Election Guidelines (PDF)</span>
@@ -384,7 +384,7 @@ export function MembershipAffiliationPage() {
                     <span>Email info@aasuonline.org</span>
                   </Button>
                   <Button
-                    href="mailto:secgen@aasuonline.org?subject=Office%20of%20the%20Secretary%20General%20-%20Membership%20Enquiry"
+                    href="mailto:info@aasuonline.org?subject=For%20the%20Office%20of%20the%20Secretary-General%3A%20Membership%20Enquiry"
                     variant="outlineLight"
                     size="md"
                   >

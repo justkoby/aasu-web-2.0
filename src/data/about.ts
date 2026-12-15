@@ -852,7 +852,7 @@ export const VERIFIED_PARTNERS_DIRECTORY: InstitutionalPartnerRecord[] = [
     description: 'Continental coordinating body for youth organisations in Africa.',
     collaboration:
       'Coordinates high-level youth representation at African Union and international summits.',
-    url: 'https://payu.org',
+    url: 'https://panafricanyouthunion.org',
   },
 ]
 

@@ -139,7 +139,7 @@ export function MemberUnionsDirectoryPage() {
                     value={query}
                     onChange={(e) => updateParam('q', e.target.value)}
                     placeholder="e.g. NUGS, Kenya, South Africa, UGTE..."
-                    className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-aasu-red focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                   />
                 </div>
               </div>
@@ -156,7 +156,7 @@ export function MemberUnionsDirectoryPage() {
                   id="directory-country"
                   value={selectedCountry}
                   onChange={(e) => updateParam('country', e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   <option value="all">
                     All Countries ({availableCountries.length})
@@ -181,7 +181,7 @@ export function MemberUnionsDirectoryPage() {
                   id="directory-category"
                   value={selectedCategory}
                   onChange={(e) => updateParam('category', e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-aasu-red focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   <option value="all">All Categories</option>
                   <option value="Full Member">Full Member</option>
@@ -210,7 +210,7 @@ export function MemberUnionsDirectoryPage() {
                     'min-h-[36px] cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors',
                     selectedRegion === 'all'
                       ? 'bg-aasu-red text-aasu-white'
-                      : 'border border-border-subtle bg-surface text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                      : 'border border-border-subtle bg-surface text-ink-secondary hover:text-ink',
                   )}
                 >
                   All Regions
@@ -227,7 +227,7 @@ export function MemberUnionsDirectoryPage() {
                         'min-h-[36px] cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors',
                         active
                           ? 'bg-aasu-red text-aasu-white'
-                          : 'border border-border-subtle bg-surface text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                          : 'border border-border-subtle bg-surface text-ink-secondary hover:text-ink',
                       )}
                     >
                       {region.name}
@@ -240,7 +240,7 @@ export function MemberUnionsDirectoryPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset Filters</span>
@@ -286,7 +286,7 @@ export function MemberUnionsDirectoryPage() {
                 </button>
                 <a
                   href="mailto:info@aasuonline.org?subject=AASU%20Directory%20Record%20Update"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:border-aasu-red hover:text-aasu-red"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 font-display text-xs font-semibold text-ink transition-colors hover:text-aasu-red"
                 >
                   <span>Contact Secretariat</span>
                 </a>
@@ -296,7 +296,7 @@ export function MemberUnionsDirectoryPage() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filteredUnions.map((union) => (
                 <Reveal key={union.slug}>
-                  <article className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md">
+                  <article className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="inline-flex items-center gap-1.5 font-medium text-ink-secondary">

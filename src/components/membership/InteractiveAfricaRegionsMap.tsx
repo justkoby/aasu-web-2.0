@@ -73,8 +73,8 @@ export function InteractiveAfricaRegionsMap({
                     isSelected
                       ? 'z-20 scale-105 bg-aasu-red text-aasu-white'
                       : darkSurface
-                        ? 'z-10 border border-white/25 bg-[#181A1F]/95 text-neutral-100 hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white'
-                        : 'z-10 border border-border-subtle bg-surface text-ink hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white',
+                        ? 'z-10 border border-white/25 bg-[#181A1F]/95 text-neutral-100 hover:bg-aasu-red hover:text-aasu-white'
+                        : 'z-10 border border-border-subtle bg-surface text-ink hover:bg-aasu-red hover:text-aasu-white',
                   )}
                 >
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -123,7 +123,7 @@ export function InteractiveAfricaRegionsMap({
                       ? 'bg-aasu-red text-aasu-white'
                       : darkSurface
                         ? 'border border-white/15 bg-white/[0.04] text-neutral-200 hover:border-white/40 hover:text-aasu-white'
-                        : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:border-aasu-red/50 hover:text-ink',
+                        : 'border border-border-subtle bg-surface-alt text-ink-secondary hover:text-ink',
                   )}
                 >
                   {region.name}
@@ -227,8 +227,8 @@ export function InteractiveAfricaRegionsMap({
                   className={cn(
                     'rounded-full px-3 py-1 text-xs transition-colors',
                     darkSurface
-                      ? 'border border-white/12 bg-[#101114]/70 text-neutral-200 hover:border-aasu-red hover:text-aasu-white'
-                      : 'border border-border-subtle bg-surface text-ink-secondary hover:border-aasu-red hover:text-ink',
+                      ? 'border border-white/12 bg-[#101114]/70 text-neutral-200 hover:text-aasu-white'
+                      : 'border border-border-subtle bg-surface text-ink-secondary hover:text-ink',
                   )}
                 >
                   {country.name}
@@ -250,7 +250,7 @@ export function InteractiveAfricaRegionsMap({
                   'inline-flex min-h-[42px] items-center gap-2 rounded-full border px-5 py-2.5 font-display text-xs font-semibold transition-colors',
                   darkSurface
                     ? 'border-white/25 text-aasu-white hover:border-aasu-white hover:bg-white/10'
-                    : 'border-border-subtle text-ink hover:border-aasu-red hover:text-aasu-red',
+                    : 'border-border-subtle text-ink hover:text-aasu-red',
                 )}
               >
                 <span>Filter Directory ({selectedUnions.length})</span>

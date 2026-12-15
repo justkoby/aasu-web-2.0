@@ -79,12 +79,6 @@ export function Footer() {
                 />
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
                   <a
-                    href="mailto:secgen@aasuonline.org"
-                    className="transition-colors hover:text-aasu-white"
-                  >
-                    secgen@aasuonline.org
-                  </a>
-                  <a
                     href="mailto:info@aasuonline.org"
                     className="transition-colors hover:text-aasu-white"
                   >
@@ -184,7 +178,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={`AASU on ${item.label}`}
                   title={item.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-neutral-200 transition-colors hover:border-aasu-red hover:bg-aasu-red hover:text-aasu-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-neutral-200 transition-colors hover:bg-aasu-red hover:text-aasu-white"
                 >
                   <SocialBrandIcon id={item.id} />
                 </a>
@@ -196,9 +190,9 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#B7BBC3] sm:flex-row sm:items-center">
           <p>© 2026 All-Africa Students Union. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#footer" className="transition-colors hover:text-aasu-white">
+            <AppLink href="/privacy" className="transition-colors hover:text-aasu-white">
               Privacy Policy
-            </a>
+            </AppLink>
             <a href="#footer" className="transition-colors hover:text-aasu-white">
               Terms of Use
             </a>

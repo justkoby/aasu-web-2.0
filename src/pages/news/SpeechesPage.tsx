@@ -40,7 +40,7 @@ export function SpeechesPage() {
               <Reveal key={speech.slug} delay={idx * 0.05}>
                 <AppLink
                   href={`/news/speeches/${speech.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-aasu-red/50 hover:shadow-md"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-[#101114]">
                     <img

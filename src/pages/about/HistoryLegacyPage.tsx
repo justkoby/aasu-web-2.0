@@ -136,12 +136,12 @@ export function HistoryLegacyPage() {
             ))}
           </div>
 
-          <div className="mt-10 space-y-5 border-l-2 border-aasu-red/30 pl-6 sm:pl-8">
+          <div className="mt-10 space-y-5 border-l-2 border-border-subtle pl-6 sm:pl-8">
             {visibleMilestones.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.04}>
                 <article className="relative rounded-2xl border border-border-subtle bg-surface-card p-6 sm:p-7">
                   <span
-                    className="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-aasu-red bg-surface sm:-left-[41px]"
+                    className="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-ink bg-surface sm:-left-[41px]"
                     aria-hidden="true"
                   />
                   <div className="flex flex-wrap items-center gap-3 text-xs">
