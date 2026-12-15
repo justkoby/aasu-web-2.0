@@ -14,13 +14,30 @@ export function PartnershipsCtaSection() {
         <Reveal>
           <SectionHeading
             title="Partnering for the Future of African Education."
-            description="Collaborating with governments, the African Union, UNESCO, universities and international partners."
+            description="AASU works with governments, the African Union, educational institutions, regional and international organisations, and development partners on shared priorities affecting African students."
             action={
-              <Button href="/contact/partner" variant="outline" size="sm">
-                Partner With AASU
-              </Button>
+              <div className="flex flex-wrap gap-2.5">
+                <Button href="/about/partners" variant="dark" size="sm">
+                  Our Partners
+                </Button>
+                <Button href="/contact/partner" variant="outline" size="sm">
+                  Partner With AASU
+                </Button>
+              </div>
             }
-          />
+          >
+            <p>
+              Through these relationships, the Union contributes student
+              perspectives to policy processes, supports institutional
+              cooperation and develops initiatives addressing education and
+              development challenges.
+            </p>
+            <p>
+              We welcome partnerships that advance the interests of African
+              students and strengthen their participation in Africa&apos;s
+              future.
+            </p>
+          </SectionHeading>
 
           {/* Verified Partner Logos (always on light neutral tiles so logos never invert) */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -77,8 +94,9 @@ export function PartnershipsCtaSection() {
                 Be Part of Africa&apos;s Student Movement.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-aasu-white/90 sm:text-base">
-                Connect with AASU as a student union, academic institution or
-                strategic partner.
+                Whether you represent a student union, an institution or a
+                prospective partner, there are opportunities to connect,
+                collaborate and contribute to AASU&apos;s work.
               </p>
             </div>
 

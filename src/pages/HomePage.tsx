@@ -4,6 +4,7 @@ import {
   KnowledgeHubSection,
   LatestFromAasuSection,
   MembershipSection,
+  OpportunitiesSection,
   PartnershipsCtaSection,
   ProgrammesSection,
   StrategicPrioritiesSection,
@@ -19,6 +20,7 @@ export function HomePage() {
       <ProgrammesSection />
       <LatestFromAasuSection />
       <KnowledgeHubSection />
+      <OpportunitiesSection />
       <PartnershipsCtaSection />
     </>
   )

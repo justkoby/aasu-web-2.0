@@ -39,15 +39,8 @@ export function AtAGlanceSection() {
           <Reveal className="lg:col-span-6">
             <SectionHeading
               id="at-a-glance-heading"
-              title="One Union. Five Decades of Student Solidarity."
+              title="One Union. Across Africa."
             />
-
-            <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-              Founded in Kumasi, Ghana in 1972, AASU is the autonomous,
-              democratic representative body of African students, advocating for
-              students&apos; rights, quality education and youth leadership
-              across the continent.
-            </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-4 sm:gap-5">
               {CONTINENTAL_STATS.map((stat) => (
@@ -73,9 +66,34 @@ export function AtAGlanceSection() {
               ))}
             </dl>
 
+            <h3 className="mt-10 font-display text-2xl font-bold leading-snug tracking-tight text-ink sm:text-[1.75rem]">
+              More Than Five Decades of African Student Solidarity.
+            </h3>
+            <div className="mt-3.5 space-y-3.5 text-base leading-relaxed text-ink-secondary">
+              <p>
+                Founded in 1972 in Kumasi, Ghana, the All-Africa Students Union
+                emerged at a time when African students were deeply involved in
+                the struggles for liberation, justice and continental unity.
+              </p>
+              <p>
+                Today, AASU is the continental representative organisation of
+                African students, bringing together national and sub-national
+                student unions across Africa. As an autonomous, democratic and
+                student-led institution, the Union advocates for students&apos;
+                rights, engages in education policy and promotes student
+                participation in the political, social and economic development
+                of Africa.
+              </p>
+              <p>
+                Our history is rooted in the belief that students have an
+                important place in shaping the societies in which they live.
+                That conviction continues to guide our work.
+              </p>
+            </div>
+
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button href="/about" variant="dark" size="md">
-                <span>About AASU</span>
+              <Button href="/about/who-we-are" variant="dark" size="md">
+                <span>Get to Know AASU</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button href="/about/history-legacy" variant="outline" size="md">

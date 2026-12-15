@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   forceDark?: boolean
   className?: string
   id?: string
+  /** Extra paragraphs shown under the description. */
+  children?: ReactNode
 }
 
 export function SectionHeading({
@@ -17,6 +19,7 @@ export function SectionHeading({
   forceDark = false,
   className,
   id,
+  children,
 }: SectionHeadingProps) {
   return (
     <div
@@ -44,6 +47,16 @@ export function SectionHeading({
           >
             {description}
           </p>
+        )}
+        {children && (
+          <div
+            className={cn(
+              'mt-3.5 max-w-xl space-y-3.5 text-base leading-relaxed',
+              forceDark ? 'text-neutral-300' : 'text-ink-secondary',
+            )}
+          >
+            {children}
+          </div>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

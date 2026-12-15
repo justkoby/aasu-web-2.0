@@ -41,8 +41,27 @@ export function MembershipSection() {
               id="membership-heading"
               forceDark
               title="Across Borders. United in Purpose."
-              description="Connecting national and sub-national student unions across five African regions, anchored by our Secretariat in Accra, Ghana."
-            />
+              description="Africa's student movement draws its strength from the organisations and students who constitute it."
+            >
+              <p>
+                Through its network of national and sub-national student unions,
+                AASU connects student representatives across North, West,
+                Central, East and Southern Africa.
+              </p>
+              <p>
+                Our members bring different experiences, perspectives and
+                priorities to the Union. Together, they contribute to common
+                positions, share knowledge, strengthen cooperation and advance
+                the collective interests of African students.
+              </p>
+            </SectionHeading>
+
+            <div className="mt-6">
+              <Button href="/membership" variant="primary" size="md">
+                <span>Explore Our Membership</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
 
             {/* Lazy-Loaded 3D Globe with Accessible Non-3D Fallback */}
             <div className="mt-6">
@@ -168,7 +187,7 @@ export function MembershipSection() {
                   {visibleUnions.length === 1 ? '' : 's'} in {activeRegion.name}
                 </span>
                 <Button href="/membership/member-unions" variant="primary" size="sm">
-                  <span>Explore Full Directory</span>
+                  <span>Find a Member Union</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </div>

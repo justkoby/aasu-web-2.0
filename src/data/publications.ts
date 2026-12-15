@@ -126,7 +126,7 @@ export const PRIORITY_LABELS: Record<string, string> = {
     'Climate Action & Environmental Sustainability',
   'democracy-good-governance-peace-and-security':
     'Democracy, Good Governance, Peace & Security',
-  'pan-africanism-and-african-culture': 'Pan Africanism & African Culture',
+  'pan-africanism-and-african-culture': 'Pan-Africanism & African Culture',
 }
 
 // Single authoritative CMS-ready publication dataset audited from public/documents/ and legacy aasu/public/

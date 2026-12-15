@@ -15,6 +15,7 @@ export interface HeroSlide {
   contextLabel: string
   headline: string
   subheading: string
+  body?: string
   image: string
   imageAlt: string
   primaryCta: { label: string; href: string }

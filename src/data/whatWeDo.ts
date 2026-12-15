@@ -407,87 +407,8 @@ export const PRIORITY_DETAILS: PriorityDetailRecord[] = [
     ],
   },
   {
-    slug: 'migration-mobility-and-exchanges',
-    number: '04',
-    title: 'Migration, Mobility & Exchanges',
-    iconPath: '/images/priority area icons (single)/MIGRATION & MOBILITY.png',
-    heroImage: '/images/web/nels-breakout.webp',
-    heroImageAlt: 'Intercultural partnership planning at the NELS 3rd Strategic Partners Meeting in Ghana',
-    overview:
-      'Advocating for safe and equitable student mobility, academic exchanges, recognition of qualifications and the rights and welfare of students across borders.',
-    objectives: [
-      'Expand equitable intra-African and international academic exchange and scholarship pathways.',
-      'Advance continental recognition of qualifications through the ACQF and UNESCO conventions.',
-      'Protect the rights, dignity and welfare of African migrant, diaspora and refugee students.',
-      'Strengthen cross-border partnerships between African and global higher education networks.',
-    ],
-    activities: [
-      {
-        name: 'NELS Cross-Border Strategic Exchanges',
-        description:
-          'Joint Africa-Europe student leadership exchanges and intercultural collaboration with ESU, ÖH and university partners.',
-        image: '/images/web/nels-consortium.webp',
-        imageAlt: 'African and European NELS consortium partners together',
-      },
-      {
-        name: 'Youth Mobility Programme & Info Sessions',
-        description:
-          'Connecting African students to international scholarships, academic exchanges and global university pathways.',
-        image: '/images/web/nels-plenary.webp',
-        imageAlt: 'European and African student partners exchanging ideas during NELS plenary',
-      },
-      {
-        name: 'Migrant Students Network Initiative (MSNI)',
-        description:
-          'Building a coordinated support network connecting African students studying abroad with institutions and embassies.',
-      },
-      {
-        name: 'Students Advocating for Refugees',
-        description:
-          'Mobilising institutions and partners around World Refugee Day to expand higher education access for displaced students.',
-      },
-    ],
-    policyImage: '/images/web/nels-delegates.webp',
-    policyImageAlt: 'International NELS partner delegates during Day 3 exchange in Ghana',
-    policyImageCaption: 'NELS international partner delegation in Ghana',
-    policyEngagements: [
-      {
-        date: 'July 2026',
-        location: 'Continental',
-        title: 'ACQF Pilot II Qualifications Deliverables',
-        summary:
-          'Contributed student perspectives to the African Continental Qualifications Framework (ACQF) on qualification recognition and lifelong learning.',
-      },
-      {
-        date: 'Ongoing',
-        location: 'Global',
-        title: 'UNESCO & Groningen Declaration Network Cooperation',
-        summary:
-          'Advocating for fair qualification recognition and digital student data mobility across borders.',
-      },
-      {
-        date: 'Ongoing',
-        location: 'Continental',
-        title: 'Refugee Higher Education Inclusion with UNHCR',
-        summary:
-          'Advocating for safe, inclusive higher education pathways for displaced and refugee youth.',
-      },
-    ],
-    publications: [
-      {
-        id: 'acqf-users-mob',
-        title: "Greening Skills and Qualifications in Africa: Users' Engagement",
-        category: 'Concept Document',
-        year: '2026',
-        description: 'Stakeholder engagement and qualifications recognition insights under ACQF Pilot II.',
-        fileUrl: '/documents/acqf-users-engagement.pdf',
-        cover: '/images/publications/acqf-concept-document.png',
-      },
-    ],
-  },
-  {
     slug: 'climate-action-and-environmental-sustainability',
-    number: '05',
+    number: '04',
     title: 'Climate Action & Environmental Sustainability',
     iconPath: '/images/priority area icons (single)/ENVIRONMENT.png',
     heroImage: '/images/web/beach-cleanup-group.webp',
@@ -583,6 +504,85 @@ export const PRIORITY_DETAILS: PriorityDetailRecord[] = [
     ],
   },
   {
+    slug: 'migration-mobility-and-exchanges',
+    number: '05',
+    title: 'Migration, Mobility & Exchanges',
+    iconPath: '/images/priority area icons (single)/MIGRATION & MOBILITY.png',
+    heroImage: '/images/web/nels-breakout.webp',
+    heroImageAlt: 'Intercultural partnership planning at the NELS 3rd Strategic Partners Meeting in Ghana',
+    overview:
+      'Advocating for safe and equitable student mobility, academic exchanges, recognition of qualifications and the rights and welfare of students across borders.',
+    objectives: [
+      'Expand equitable intra-African and international academic exchange and scholarship pathways.',
+      'Advance continental recognition of qualifications through the ACQF and UNESCO conventions.',
+      'Protect the rights, dignity and welfare of African migrant, diaspora and refugee students.',
+      'Strengthen cross-border partnerships between African and global higher education networks.',
+    ],
+    activities: [
+      {
+        name: 'NELS Cross-Border Strategic Exchanges',
+        description:
+          'Joint Africa-Europe student leadership exchanges and intercultural collaboration with ESU, ÖH and university partners.',
+        image: '/images/web/nels-consortium.webp',
+        imageAlt: 'African and European NELS consortium partners together',
+      },
+      {
+        name: 'Youth Mobility Programme & Info Sessions',
+        description:
+          'Connecting African students to international scholarships, academic exchanges and global university pathways.',
+        image: '/images/web/nels-plenary.webp',
+        imageAlt: 'European and African student partners exchanging ideas during NELS plenary',
+      },
+      {
+        name: 'Migrant Students Network Initiative (MSNI)',
+        description:
+          'Building a coordinated support network connecting African students studying abroad with institutions and embassies.',
+      },
+      {
+        name: 'Students Advocating for Refugees',
+        description:
+          'Mobilising institutions and partners around World Refugee Day to expand higher education access for displaced students.',
+      },
+    ],
+    policyImage: '/images/web/nels-delegates.webp',
+    policyImageAlt: 'International NELS partner delegates during Day 3 exchange in Ghana',
+    policyImageCaption: 'NELS international partner delegation in Ghana',
+    policyEngagements: [
+      {
+        date: 'July 2026',
+        location: 'Continental',
+        title: 'ACQF Pilot II Qualifications Deliverables',
+        summary:
+          'Contributed student perspectives to the African Continental Qualifications Framework (ACQF) on qualification recognition and lifelong learning.',
+      },
+      {
+        date: 'Ongoing',
+        location: 'Global',
+        title: 'UNESCO & Groningen Declaration Network Cooperation',
+        summary:
+          'Advocating for fair qualification recognition and digital student data mobility across borders.',
+      },
+      {
+        date: 'Ongoing',
+        location: 'Continental',
+        title: 'Refugee Higher Education Inclusion with UNHCR',
+        summary:
+          'Advocating for safe, inclusive higher education pathways for displaced and refugee youth.',
+      },
+    ],
+    publications: [
+      {
+        id: 'acqf-users-mob',
+        title: "Greening Skills and Qualifications in Africa: Users' Engagement",
+        category: 'Concept Document',
+        year: '2026',
+        description: 'Stakeholder engagement and qualifications recognition insights under ACQF Pilot II.',
+        fileUrl: '/documents/acqf-users-engagement.pdf',
+        cover: '/images/publications/acqf-concept-document.png',
+      },
+    ],
+  },
+  {
     slug: 'democracy-good-governance-peace-and-security',
     number: '06',
     title: 'Democracy, Good Governance, Peace & Security',
@@ -670,7 +670,7 @@ export const PRIORITY_DETAILS: PriorityDetailRecord[] = [
   {
     slug: 'pan-africanism-and-african-culture',
     number: '07',
-    title: 'Pan Africanism & African Culture',
+    title: 'Pan-Africanism & African Culture',
     iconPath: '/images/priority area icons (single)/PAN-AFRICANISM AND AFRICAN CULTURE.png',
     heroImage: '/images/web/hero-asw.webp',
     heroImageAlt: 'Pan-African student representation alongside African Union and national flags',

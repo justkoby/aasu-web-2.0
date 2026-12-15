@@ -12,13 +12,24 @@ export function KnowledgeHubSection() {
       <Container>
         <Reveal>
           <SectionHeading
-            title="Research, Toolkits & Publications."
+            title="Ideas, Evidence and Perspectives for Africa's Future."
+            description="AASU contributes to research and policy discussions on education, students' rights and the wider challenges shaping Africa's development."
             action={
-              <Button href="#knowledge-hub" variant="outline" size="sm">
-                Explore Knowledge Hub
+              <Button href="/knowledge-hub" variant="outline" size="sm">
+                Explore the Knowledge Hub
               </Button>
             }
-          />
+          >
+            <p>
+              Our publications bring together evidence, practical experiences
+              and student perspectives to inform institutional dialogue,
+              advocacy and decision-making.
+            </p>
+            <p>
+              Explore our research papers, policy briefs, reports, toolkits and
+              other institutional publications.
+            </p>
+          </SectionHeading>
         </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">

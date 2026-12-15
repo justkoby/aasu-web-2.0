@@ -22,6 +22,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headline: "The Continental Voice of Africa's Students",
     subheading:
       'Representing the interests and aspirations of African students since 1972.',
+    body:
+      'From classrooms and campuses to the highest levels of policy and decision-making, the All-Africa Students Union (AASU) brings African students together to defend their rights, advance educational opportunities and influence the future of the continent.',
     image: '/images/web/hero-asw.webp',
     imageAlt:
       'All-Africa Students Union representatives on stage during Africa Skills Week alongside the African Union and Ghana flags',
@@ -113,7 +115,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const CONTINENTAL_STATS: StatItem[] = [
   { value: '54', label: 'African Countries', needsConfirmation: true },
-  { value: '85+', label: 'Member Unions', needsConfirmation: true },
+  { value: '85+', label: 'National & Sub-national Member Unions', needsConfirmation: true },
   { value: '300M+', label: 'Students Represented', needsConfirmation: true },
   { value: '1972', label: 'Year Established' },
 ]
@@ -197,34 +199,6 @@ export const STRATEGIC_PRIORITIES: StrategicPriority[] = [
   },
   {
     number: '04',
-    title: 'Migration, Mobility & Exchanges',
-    shortDescription:
-      'Advocating for safe student mobility, academic exchanges and recognition of qualifications across borders.',
-    description:
-      'Advocating for safe and equitable student mobility, academic exchanges, recognition of qualifications and the rights and welfare of students across borders.',
-    iconPath: '/images/priority area icons (single)/MIGRATION & MOBILITY.png',
-    photos: [
-      {
-        src: '/images/web/nels-breakout.webp',
-        alt: 'Intercultural partnership planning at the NELS 3rd Strategic Partners Meeting in Ghana',
-        caption: 'NELS 3rd Strategic Partners Meeting, Ghana',
-      },
-      {
-        src: '/images/web/nels-plenary.webp',
-        alt: 'European and African student partners exchanging ideas during the NELS plenary in Ghana',
-        caption: 'Cross-border student leadership exchange',
-      },
-      {
-        src: '/images/web/nels-delegates.webp',
-        alt: 'International NELS partner delegates during Day 3 exchange in Ghana',
-        caption: 'International academic and student union delegates',
-      },
-    ],
-    futureRoute: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
-    href: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
-  },
-  {
-    number: '05',
     title: 'Climate Action & Environmental Sustainability',
     shortDescription:
       'Advancing student leadership in climate action, environmental protection and green skills.',
@@ -252,6 +226,34 @@ export const STRATEGIC_PRIORITIES: StrategicPriority[] = [
     href: '/what-we-do/strategic-priorities/climate-action-and-environmental-sustainability',
   },
   {
+    number: '05',
+    title: 'Migration, Mobility & Exchanges',
+    shortDescription:
+      'Advocating for safe student mobility, academic exchanges and recognition of qualifications across borders.',
+    description:
+      'Advocating for safe and equitable student mobility, academic exchanges, recognition of qualifications and the rights and welfare of students across borders.',
+    iconPath: '/images/priority area icons (single)/MIGRATION & MOBILITY.png',
+    photos: [
+      {
+        src: '/images/web/nels-breakout.webp',
+        alt: 'Intercultural partnership planning at the NELS 3rd Strategic Partners Meeting in Ghana',
+        caption: 'NELS 3rd Strategic Partners Meeting, Ghana',
+      },
+      {
+        src: '/images/web/nels-plenary.webp',
+        alt: 'European and African student partners exchanging ideas during the NELS plenary in Ghana',
+        caption: 'Cross-border student leadership exchange',
+      },
+      {
+        src: '/images/web/nels-delegates.webp',
+        alt: 'International NELS partner delegates during Day 3 exchange in Ghana',
+        caption: 'International academic and student union delegates',
+      },
+    ],
+    futureRoute: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
+    href: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
+  },
+  {
     number: '06',
     title: 'Democracy, Good Governance, Peace & Security',
     shortDescription:
@@ -271,7 +273,7 @@ export const STRATEGIC_PRIORITIES: StrategicPriority[] = [
   },
   {
     number: '07',
-    title: 'Pan Africanism & African Culture',
+    title: 'Pan-Africanism & African Culture',
     shortDescription:
       "Advancing African unity, student solidarity and celebrating Africa's shared cultural heritage.",
     description:
@@ -404,7 +406,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     secondaryText:
       "The work brings the experiences of learners, educators, employers and communities into conversations about Africa's transition towards sustainable economies.",
     ctaLabel: 'Explore the Initiative',
-    href: '#knowledge-hub',
+    href: '/what-we-do/programmes',
     image: '/images/web/cfs-panel.webp',
     imageAlt: 'Climate Forward Summit panel on green skills and circular economy in Africa',
     featured: true,
@@ -418,7 +420,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     description:
       'Through the NELS initiative, AASU and its partners are contributing to the development of student leadership through training, peer learning, research and international cooperation.',
     ctaLabel: 'Discover NELS',
-    href: '#partnerships',
+    href: '/what-we-do/programmes',
     image: '/images/web/nels-breakout.webp',
     imageAlt: 'Partners collaborating during the NELS 3rd Strategic Partners Meeting in Ghana',
   },
@@ -431,7 +433,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     description:
       'Taking student leadership, mentorship and educational engagement directly to schools and student communities.',
     ctaLabel: 'Explore the Inspire Tour',
-    href: '#latest',
+    href: '/what-we-do/programmes',
     image: '/images/web/ggem-outreach.webp',
     imageAlt: 'AASU outreach speaker engaging school and community participants during a school tour',
   },
@@ -446,7 +448,7 @@ export const FEATURED_NEWS: NewsArticle = {
     'AASU led a high-level Oxford-style debate examining education financing reforms for the AU Decade of Education and Skills (2025-2034).',
   image: '/images/web/au-education-2026.webp',
   imageAlt: 'AASU representative speaking at the Innovating Education in Africa 2026 Policy Dialogue at the African Union',
-  href: '#latest',
+  href: '/news/innovating-education-africa-2026-debate',
 }
 
 export const RECENT_NEWS: NewsArticle[] = [
@@ -459,7 +461,7 @@ export const RECENT_NEWS: NewsArticle[] = [
       "Highlighting AASU's mobilisation of African students for climate action and sustainable development at GSDC 2026.",
     image: '/images/web/the-sustainability-2026.webp',
     imageAlt: 'AASU feature page in the Times Higher Education Sustainability Impact Ratings 2026 publication',
-    href: '#latest',
+    href: '/news/times-higher-education-sustainability-2026',
   },
   {
     id: 'news-adolescence-360-health-2026',
@@ -470,7 +472,7 @@ export const RECENT_NEWS: NewsArticle[] = [
       'Through Adolescence 360, AASU hosted interactive outreach sessions at A.M.E. Zion "D" JHS, Winneba.',
     image: '/images/web/adol-360-winneba.webp',
     imageAlt: 'AASU Adolescence 360 Health Outreach Project team and students in Winneba',
-    href: '#latest',
+    href: '/news/adolescence-360-health-2026',
   },
   {
     id: 'news-african-child-day-liberia-2026',
@@ -481,7 +483,7 @@ export const RECENT_NEWS: NewsArticle[] = [
       'Student leaders, government officials and civil society convened on child rights and safe learning environments.',
     image: '/images/web/african-child-2026.webp',
     imageAlt: 'AASU Executive Committee representative addressing the Day of the African Child 2026 Strategic Dialogue in Liberia',
-    href: '#latest',
+    href: '/news/african-child-day-liberia-2026',
   },
 ]
 
@@ -494,7 +496,7 @@ export const OFFICIAL_STATEMENTS: OfficialStatement[] = [
     title: 'AASU Calls for Enhanced Protection of African Students in South Africa',
     excerpt:
       'Calling for urgent safeguards for African students and higher education communities.',
-    href: '#statements',
+    href: '/news/press-releases/protection-african-students-south-africa-2026',
   },
   {
     id: 'pr-nigeria-abductions-2026',
@@ -504,7 +506,7 @@ export const OFFICIAL_STATEMENTS: OfficialStatement[] = [
     title: 'AASU Demands Urgent Action to End the Abduction of Students and Educators in Nigeria',
     excerpt:
       'Expressing deep concern over insecurity affecting schools and communities.',
-    href: '#statements',
+    href: '/news/press-releases/end-abduction-students-educators-nigeria-2026',
   },
 ]
 
@@ -588,7 +590,7 @@ export const OPPORTUNITY_CATEGORIES: OpportunityCategory[] = [
     title: 'Events & Conferences',
     description: 'Explore upcoming summits, conferences, dialogues and other AASU engagements.',
     ctaLabel: 'Explore Events',
-    href: '#opportunities',
+    href: '/events',
     icon: 'calendar',
   },
   {
@@ -596,7 +598,7 @@ export const OPPORTUNITY_CATEGORIES: OpportunityCategory[] = [
     title: 'Scholarships & Fellowships',
     description: 'Find educational, research and professional development opportunities.',
     ctaLabel: 'Browse Scholarships',
-    href: '#opportunities',
+    href: '/opportunities/scholarships-fellowships',
     icon: 'award',
   },
   {
@@ -604,7 +606,7 @@ export const OPPORTUNITY_CATEGORIES: OpportunityCategory[] = [
     title: 'Training, Exchanges & Internships',
     description: 'Discover programmes that support learning, leadership, mobility and professional experience.',
     ctaLabel: 'View Programmes',
-    href: '#opportunities',
+    href: '/opportunities/conferences-training',
     icon: 'globe',
   },
 ]
@@ -631,24 +633,18 @@ export const STRATEGIC_INSTITUTIONAL_PARTNERS: InstitutionalPartnerText[] = [
 export const FOOTER_LINKS = {
   explore: [
     { label: 'About AASU', href: '/about' },
-    { label: 'Our Work', href: '/what-we-do' },
+    { label: 'What We Do', href: '/what-we-do' },
     { label: 'Membership', href: '/membership' },
-    { label: 'Member Unions Directory', href: '/membership/member-unions' },
-    { label: 'Regional Membership', href: '/membership/regions' },
     { label: 'News & Media', href: '/news' },
     { label: 'Events', href: '/events' },
-    { label: 'Press Releases', href: '/news/press-releases' },
-    { label: 'Media Gallery', href: '/news/gallery' },
     { label: 'Knowledge Hub', href: '/knowledge-hub' },
     { label: 'Opportunities', href: '/opportunities' },
   ],
   institutional: [
-    { label: 'Who We Are', href: '/about/who-we-are' },
     { label: 'History & Legacy', href: '/about/history-legacy' },
     { label: 'Governance', href: '/about/governance' },
-    { label: 'Membership & Affiliation', href: '/membership/affiliation' },
-    { label: 'Member Services', href: '/membership/services' },
-    { label: 'Media Centre', href: '/news/media-centre' },
+    { label: 'Executive Committee', href: '/about/governance#executive-committee' },
+    { label: 'Secretariat', href: '/about/governance#secretariat' },
     { label: 'Partners & Institutional Relations', href: '/about/partners' },
   ],
   connect: [

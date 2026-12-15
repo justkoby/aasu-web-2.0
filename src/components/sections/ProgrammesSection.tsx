@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Button, Reveal, SectionHeading } from '@/components/ui'
+import { AppLink } from '@/components/ui/AppLink'
 import { FEATURED_PROGRAMMES } from '@/data/homepage'
 
 export function ProgrammesSection() {
@@ -13,9 +14,10 @@ export function ProgrammesSection() {
         <Reveal>
           <SectionHeading
             title="Our Work. Across Africa and Beyond."
+            description="Explore some of the programmes, policy engagements and partnerships through which AASU is advancing its mandate."
             action={
               <Button href="/what-we-do/programmes" variant="outline" size="sm">
-                View All Programmes
+                View All Programmes &amp; Initiatives
               </Button>
             }
           />
@@ -24,9 +26,9 @@ export function ProgrammesSection() {
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {FEATURED_PROGRAMMES.map((programme, idx) => (
             <Reveal key={programme.id} delay={idx * 0.06}>
-              <a
+              <AppLink
                 href={programme.href}
-                className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-[#101114] text-aasu-white shadow-sm transition-shadow duration-300 hover:shadow-xl sm:min-h-[420px]"
+                className="group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-[#101114] text-aasu-white shadow-sm transition-shadow duration-300 hover:shadow-xl sm:min-h-[420px]"
               >
                 <img
                   src={programme.image}
@@ -48,9 +50,14 @@ export function ProgrammesSection() {
                     {programme.title}
                   </h3>
 
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-200">
-                    {programme.shortDescription}
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-200">
+                    {programme.description}
                   </p>
+                  {programme.secondaryText && (
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-200">
+                      {programme.secondaryText}
+                    </p>
+                  )}
 
                   <div className="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-aasu-white transition-colors group-hover:text-aasu-red">
                     <span>{programme.ctaLabel}</span>
@@ -60,7 +67,7 @@ export function ProgrammesSection() {
                     />
                   </div>
                 </div>
-              </a>
+              </AppLink>
             </Reveal>
           ))}
         </div>

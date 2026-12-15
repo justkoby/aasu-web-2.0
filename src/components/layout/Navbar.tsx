@@ -110,10 +110,10 @@ export function Navbar() {
           <nav
             aria-label="Primary Navigation"
             className={cn(
-              'mx-auto flex items-center justify-between gap-4 transition-all duration-300',
+              'mx-auto flex items-center justify-between gap-3 transition-all duration-300',
               scrolled
-                ? 'h-16 max-w-[1320px] px-4 sm:px-6 lg:px-8'
-                : 'h-16 px-4 sm:h-[68px] sm:px-7',
+                ? 'h-16 max-w-[1320px] px-4 sm:px-6 lg:px-8 xl:px-6'
+                : 'h-16 px-4 sm:h-[68px] sm:px-7 xl:px-5',
             )}
           >
             {/* Official AASU Logo: compact width, exact proportions, links to Home */}
@@ -133,8 +133,17 @@ export function Navbar() {
               />
             </AppLink>
 
-            {/* Desktop & Large Tablet Navigation (lg+, 1024px+): 4 spacious single-line categories */}
-            <ul className="hidden items-center gap-2 font-display lg:flex xl:gap-4">
+            {/* Desktop Navigation: Home, seven menu categories, then the Contact button */}
+            <ul className="hidden items-center font-display xl:flex">
+              <li className="shrink-0">
+                <AppLink
+                  href="/"
+                  onClick={closeMegaMenu}
+                  className="inline-flex whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium text-ink transition-colors hover:bg-ink/5 hover:text-aasu-red 2xl:px-3 2xl:text-sm"
+                >
+                  Home
+                </AppLink>
+              </li>
               {MEGA_MENU_CATEGORIES.map((category) => {
                 const isOpen = activeCategoryId === category.id
                 return (
@@ -145,7 +154,7 @@ export function Navbar() {
                       aria-expanded={isOpen}
                       aria-controls={`mega-menu-${category.id}`}
                       className={cn(
-                        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-medium tracking-normal transition-colors xl:text-sm cursor-pointer',
+                        'inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium tracking-normal transition-colors 2xl:gap-1 2xl:px-3 2xl:text-sm cursor-pointer',
                         isOpen
                           ? 'bg-ink text-surface'
                           : 'text-ink hover:bg-ink/5 hover:text-aasu-red',
@@ -154,7 +163,7 @@ export function Navbar() {
                       <span>{category.label}</span>
                       <ChevronDown
                         className={cn(
-                          'h-3.5 w-3.5 shrink-0 transition-transform duration-200',
+                          'h-3 w-3 shrink-0 transition-transform duration-200',
                           isOpen && 'rotate-180 text-aasu-red',
                         )}
                         aria-hidden="true"
@@ -196,7 +205,7 @@ export function Navbar() {
               <AppLink
                 href="/contact"
                 onClick={closeMegaMenu}
-                className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-aasu-red px-5 py-2.5 font-display text-[13.5px] font-medium tracking-tight text-aasu-white transition-colors hover:bg-aasu-red-dark md:inline-flex"
+                className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-aasu-red px-5 py-2.5 xl:px-4 2xl:px-5 font-display text-[13.5px] font-medium tracking-tight text-aasu-white transition-colors hover:bg-aasu-red-dark md:inline-flex"
               >
                 Contact
               </AppLink>
@@ -207,7 +216,7 @@ export function Navbar() {
                   setActiveCategoryId(null)
                   setMobileOpen((prev) => !prev)
                 }}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:border-ink lg:hidden cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink transition-colors hover:border-ink xl:hidden cursor-pointer"
                 aria-label={
                   mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
                 }
@@ -261,7 +270,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: AASU_EASE }}
-            className="fixed inset-0 z-50 flex flex-col bg-surface lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-surface xl:hidden"
           >
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border-subtle px-4 sm:px-6">
               <a

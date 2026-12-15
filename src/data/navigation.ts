@@ -101,8 +101,8 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     ],
   },
   {
-    id: 'our-work',
-    label: 'Our Work',
+    id: 'what-we-do',
+    label: 'What We Do',
     href: '/what-we-do',
     groups: [
       {
@@ -121,19 +121,19 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
             href: '/what-we-do/strategic-priorities/gender-equity-and-social-inclusion',
           },
           {
-            label: '04. Migration, Mobility & Exchanges',
-            href: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
+            label: '04. Climate Action & Environmental Sustainability',
+            href: '/what-we-do/strategic-priorities/climate-action-and-environmental-sustainability',
           },
           {
-            label: '05. Climate Action & Environmental Sustainability',
-            href: '/what-we-do/strategic-priorities/climate-action-and-environmental-sustainability',
+            label: '05. Migration, Mobility & Exchanges',
+            href: '/what-we-do/strategic-priorities/migration-mobility-and-exchanges',
           },
           {
             label: '06. Democracy, Good Governance, Peace & Security',
             href: '/what-we-do/strategic-priorities/democracy-good-governance-peace-and-security',
           },
           {
-            label: '07. Pan Africanism & African Culture',
+            label: '07. Pan-Africanism & African Culture',
             href: '/what-we-do/strategic-priorities/pan-africanism-and-african-culture',
           },
         ],
@@ -245,8 +245,8 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     ],
   },
   {
-    id: 'explore',
-    label: 'Explore',
+    id: 'news-media',
+    label: 'News & Media',
     href: '/news',
     groups: [
       {
@@ -259,6 +259,29 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { label: 'Media Centre', href: '/news/media-centre' },
         ],
       },
+    ],
+    featured: [
+      {
+        tag: 'Featured Story · 20 July 2026',
+        title: 'Sustainable Financing Reforms at Innovating Education in Africa 2026',
+        description:
+          'AASU led a high-level Oxford-style debate supporting the AU Decade of Education and Skills (2025-2034).',
+        href: '/news/innovating-education-africa-2026-debate',
+      },
+      {
+        tag: 'Official Statement · PR.SG.26.017',
+        title: 'AASU Calls for Enhanced Protection of African Students in South Africa',
+        description:
+          "The Union's public position on the safety and welfare of African students.",
+        href: '/news/press-releases/protection-african-students-south-africa-2026',
+      },
+    ],
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    href: '/events',
+    groups: [
       {
         heading: 'Events',
         links: [
@@ -267,6 +290,22 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { label: 'Past Events & Highlights', href: '/events/past' },
         ],
       },
+    ],
+    featured: [
+      {
+        tag: 'Events Calendar',
+        title: 'Summits, Conferences & Dialogues',
+        description:
+          'Browse upcoming and past AASU engagements across Africa and internationally.',
+        href: '/events',
+      },
+    ],
+  },
+  {
+    id: 'knowledge-hub',
+    label: 'Knowledge Hub',
+    href: '/knowledge-hub',
+    groups: [
       {
         heading: 'Knowledge Hub',
         links: [
@@ -278,6 +317,23 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { label: 'Institutional Documents', href: '/knowledge-hub/institutional-documents' },
         ],
       },
+    ],
+    featured: [
+      {
+        tag: '2026 Toolkit · PDF',
+        title: 'Toolkit on Greening Skills and Qualifications in Africa',
+        description:
+          'Developed by AASU and partners under the African Continental Qualifications Framework.',
+        href: '/documents/acqf-toolkit-greening-skills.pdf',
+        external: true,
+      },
+    ],
+  },
+  {
+    id: 'opportunities',
+    label: 'Opportunities',
+    href: '/opportunities',
+    groups: [
       {
         heading: 'Opportunities',
         links: [
@@ -291,19 +347,11 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     ],
     featured: [
       {
-        tag: 'Featured Story · 20 July 2026',
-        title: 'Sustainable Financing Reforms at Innovating Education in Africa 2026',
+        tag: 'Opportunities Portal',
+        title: 'Find Your Next Opportunity',
         description:
-          'AASU led a high-level Oxford-style debate supporting the AU Decade of Education and Skills (2025-2034).',
-        href: '/news/innovating-education-africa-2026-debate',
-      },
-      {
-        tag: '2026 Toolkit · PDF',
-        title: 'Toolkit on Greening Skills and Qualifications in Africa',
-        description:
-          'Developed by AASU and partners under the African Continental Qualifications Framework.',
-        href: '/documents/acqf-toolkit-greening-skills.pdf',
-        external: true,
+          'Scholarships, fellowships, training, exchanges and internships for students and young people.',
+        href: '/opportunities',
       },
     ],
   },
@@ -324,9 +372,9 @@ export const DISCOVERY_QUICK_GROUPS: DiscoveryQuickGroup[] = [
   {
     category: 'Programmes & Resources',
     links: [
-      { label: 'Greening Skills & Qualifications (ACQF)', href: '#programmes' },
-      { label: 'Next Level Skills for Student Leaders (NELS)', href: '#programmes' },
-      { label: 'AASU Inspire Tour', href: '#programmes' },
+      { label: 'Greening Skills & Qualifications (ACQF)', href: '/what-we-do/programmes' },
+      { label: 'Next Level Skills for Student Leaders (NELS)', href: '/what-we-do/programmes' },
+      { label: 'AASU Inspire Tour', href: '/what-we-do/programmes' },
       { label: 'Knowledge Hub & Publications', href: '/knowledge-hub' },
       { label: 'Official Statements & Press Releases', href: '/news/press-releases' },
       { label: 'Media Gallery & Media Centre', href: '/news/gallery' },
@@ -343,7 +391,7 @@ export const DISCOVERY_FEATURED: MegaMenuFeaturedCard[] = [
     title: 'Sustainable Financing Reforms at Innovating Education in Africa 2026',
     description:
       'AASU led a high-level Oxford-style debate examining financing reforms for the AU Decade of Education and Skills (2025-2034).',
-    href: '#latest',
+    href: '/news/innovating-education-africa-2026-debate',
   },
   {
     tag: '2026 Publication · PDF',
@@ -358,6 +406,6 @@ export const DISCOVERY_FEATURED: MegaMenuFeaturedCard[] = [
     title: 'AASU Calls for Enhanced Protection of African Students in South Africa',
     description:
       "Read the Union's official public position advocating for the safety and welfare of African students.",
-    href: '#statements',
+    href: '/news/press-releases/protection-african-students-south-africa-2026',
   },
 ]

@@ -68,6 +68,7 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span>
+                  <span className="block w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Headquarters</span>
                   No. 10 Asante Mireku Avenue, Westlands, Accra, Ghana
                 </span>
               </div>
@@ -78,6 +79,7 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <span className="block w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Email</span>
                   <a
                     href="mailto:info@aasuonline.org"
                     className="transition-colors hover:text-aasu-white"
@@ -93,6 +95,7 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <span className="block w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Telephone</span>
                   <a
                     href="tel:+233552594294"
                     className="transition-colors hover:text-aasu-white"
@@ -148,7 +151,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Connect & Official Social Channels (Recognisable Brand SVG Icons) */}
+          {/* Connect & Official Social Media Channels */}
           <div className="sm:col-span-4 lg:col-span-2">
             <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
               Connect
@@ -167,7 +170,7 @@ export function Footer() {
             </ul>
 
             <h3 className="mt-7 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#B7BBC3]">
-              Follow AASU
+              Official Social Media Channels
             </h3>
             <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
               {FOOTER_LINKS.social.map((item) => (

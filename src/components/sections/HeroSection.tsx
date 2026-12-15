@@ -92,6 +92,11 @@ export function HeroSection() {
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-200 sm:text-lg">
                 {activeSlide.subheading}
               </p>
+              {activeSlide.body && (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
+                  {activeSlide.body}
+                </p>
+              )}
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Button

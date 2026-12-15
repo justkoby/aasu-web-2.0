@@ -15,8 +15,6 @@ export function MegaMenuPanel({
   onClose,
   scrolled,
 }: MegaMenuPanelProps) {
-  const isExplore = category.groups.length >= 3
-
   return (
     <motion.div
       id={`mega-menu-${category.id}`}
@@ -55,11 +53,9 @@ export function MegaMenuPanel({
             {/* Grouped Navigation Columns */}
             <div
               className={
-                isExplore
-                  ? 'grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:col-span-8'
-                  : category.groups.length > 1
-                    ? 'grid gap-8 sm:grid-cols-2 lg:col-span-7'
-                    : 'lg:col-span-6'
+                category.groups.length > 1
+                  ? 'grid gap-8 sm:grid-cols-2 lg:col-span-7'
+                  : 'lg:col-span-6'
               }
             >
               {category.groups.map((group) => (
@@ -101,11 +97,7 @@ export function MegaMenuPanel({
             {/* Featured Content Column */}
             <div
               className={
-                isExplore
-                  ? 'lg:col-span-4'
-                  : category.groups.length > 1
-                    ? 'lg:col-span-5'
-                    : 'lg:col-span-6'
+                category.groups.length > 1 ? 'lg:col-span-5' : 'lg:col-span-6'
               }
             >
               <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">

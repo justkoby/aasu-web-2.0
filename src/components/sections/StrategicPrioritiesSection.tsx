@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { AppLink } from '@/components/ui/AppLink'
-import { Reveal, SectionHeading } from '@/components/ui'
+import { Button, Reveal, SectionHeading } from '@/components/ui'
 import { STRATEGIC_PRIORITIES } from '@/data/homepage'
 import { AASU_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -33,9 +33,18 @@ export function StrategicPrioritiesSection() {
         <Reveal>
           <SectionHeading
             id="priorities-heading"
-            title="Seven Priorities Guiding Our Continental Work."
-            description="Select a priority area to explore how AASU advances student rights, leadership and policy across Africa."
-          />
+            title="Advancing the Issues That Matter to African Students."
+            description="From access to quality education and student welfare to employment, climate action and democratic governance, AASU works with its members and partners to advance the interests of African students through advocacy, policy engagement, partnerships and programmes that address challenges across the continent."
+            action={
+              <Button href="/what-we-do/strategic-priorities" variant="outline" size="sm">
+                Explore Our Strategic Priorities
+              </Button>
+            }
+          >
+            <p className="font-semibold text-ink">
+              Our work is guided by seven strategic priorities.
+            </p>
+          </SectionHeading>
         </Reveal>
 
         {/* Mobile & Tablet Horizontal Selector (< lg) */}
@@ -233,7 +242,7 @@ export function StrategicPrioritiesSection() {
                 </div>
 
                 <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                  {activePriority.shortDescription}
+                  {activePriority.description}
                 </p>
 
                 <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3.5">

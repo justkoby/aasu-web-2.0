@@ -138,7 +138,7 @@ export function GovernancePage() {
       </section>
 
       {/* C. Executive Committee (2026-2029 Verified Leadership) */}
-      <section className="border-b border-border-subtle bg-surface-alt py-16 lg:py-22">
+      <section id="executive-committee" className="scroll-mt-24 border-b border-border-subtle bg-surface-alt py-16 lg:py-22">
         <Container>
           <Reveal>
             <SectionHeading
@@ -180,7 +180,7 @@ export function GovernancePage() {
       </section>
 
       {/* D. The Secretariat */}
-      <section className="border-b border-border-subtle bg-surface py-16 lg:py-20">
+      <section id="secretariat" className="scroll-mt-24 border-b border-border-subtle bg-surface py-16 lg:py-20">
         <Container>
           <div className="grid gap-8 rounded-3xl border border-border-subtle bg-surface-alt p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
