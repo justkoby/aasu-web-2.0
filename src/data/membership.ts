@@ -200,7 +200,7 @@ const RAW_MEMBER_UNIONS: RawUnionEntry[] = [
   { regionSlug: 'central-africa', name: 'Federação Nacional das Associações Académicas da Universidade de São Tomé e Príncipe', country: 'São Tomé and Príncipe', category: 'Full Member' },
   { regionSlug: 'central-africa', name: 'Universidade Lusíada de São Tomé e Príncipe', country: 'São Tomé and Príncipe', category: 'Associate Member' },
 
-  // EAST AFRICA (23 records)
+  // EAST AFRICA (24 records)
   { regionSlug: 'east-africa', name: 'Burundi National Students Union (BNSU)', country: 'Burundi', category: 'Full Member' },
   { regionSlug: 'east-africa', name: 'Union Nationale de Jeunesse et des Étudiants des Comores', country: 'Comoros', category: 'Full Member' },
   { regionSlug: 'east-africa', name: 'Union Nationale de Jeunesse et des Étudiants de Djibouti', country: 'Djibouti', category: 'Full Member' },
@@ -224,6 +224,7 @@ const RAW_MEMBER_UNIONS: RawUnionEntry[] = [
   { regionSlug: 'east-africa', name: "South Sudanese National Students' Union (SSNSU)", country: 'South Sudan', category: 'Full Member' },
   { regionSlug: 'east-africa', name: 'South Sudanese General Students Union (SSGSU)', country: 'South Sudan', category: 'Associate Member' },
   { regionSlug: 'east-africa', name: 'Tanzania Higher Learning Institution Students Organisation (TAHLISO)', country: 'Tanzania', category: 'Full Member' },
+  { regionSlug: 'east-africa', name: 'Uganda National Students Association (UNSA)', country: 'Uganda', category: 'Full Member' },
 
   // SOUTHERN AFRICA (17 records)
   { regionSlug: 'southern-africa', name: "Union Nationale des Étudiants d'Angola", country: 'Angola', category: 'Full Member' },
@@ -480,10 +481,7 @@ export const AFRICA_REGION_PROFILES: RegionProfile[] = [
       { name: 'South Sudan' },
       { name: 'Sudan' },
       { name: 'Tanzania' },
-      {
-        name: 'Uganda',
-        note: 'Verified member union directory record pending Secretariat confirmation.',
-      },
+      { name: 'Uganda' },
     ],
     activities: [
       {
