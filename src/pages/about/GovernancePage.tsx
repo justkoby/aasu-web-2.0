@@ -171,7 +171,7 @@ export function GovernancePage() {
             ))}
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {visibleExecutives.map((profile) => (
               <LeadershipCard key={profile.id} profile={profile} />
             ))}
@@ -232,7 +232,7 @@ export function GovernancePage() {
               Secretariat.
             </p>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {SECRETARIAT_TEAM.map((member) => {
                 const initials = member.name
                   .split(' ')
@@ -244,25 +244,25 @@ export function GovernancePage() {
                 return (
                   <article
                     key={member.id}
-                    className="flex items-center gap-3.5 rounded-2xl border border-border-subtle bg-surface-card p-4"
+                    className="flex min-w-0 flex-col items-start gap-2.5 rounded-2xl border border-border-subtle bg-surface-card p-3 sm:flex-row sm:items-center sm:gap-3.5 sm:p-4"
                   >
                     {member.portrait ? (
                       <img
                         src={member.portrait}
                         alt={member.name}
-                        className="h-14 w-14 shrink-0 rounded-full object-cover object-top"
+                        className="h-11 w-11 shrink-0 rounded-full object-cover object-top sm:h-14 sm:w-14"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-alt font-display text-sm font-bold text-aasu-red">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-alt font-display text-sm font-bold text-aasu-red sm:h-14 sm:w-14">
                         {initials}
                       </div>
                     )}
                     <div className="min-w-0">
-                      <h4 className="font-display text-sm font-bold leading-snug text-ink">
+                      <h4 className="font-display text-sm font-bold leading-snug break-words text-ink">
                         {member.name}
                       </h4>
-                      <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-ink-secondary">
+                      <p className="mt-1 text-xs leading-snug break-words text-ink-secondary">
                         {member.position}
                       </p>
                     </div>
