@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Mail, Search } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import { RelatedPagesNav } from '@/components/layout/RelatedPagesNav'
@@ -11,8 +11,6 @@ import {
   VERIFIED_PARTNERS_DIRECTORY,
 } from '@/data/about'
 import type { PartnerCategoryName } from '@/data/about'
-import { VERIFIED_PARTNER_LOGOS } from '@/data/homepage'
-import { cn } from '@/lib/utils'
 
 const PARTNER_CATEGORIES: ('All' | PartnerCategoryName)[] = [
   'All',
@@ -22,16 +20,33 @@ const PARTNER_CATEGORIES: ('All' | PartnerCategoryName)[] = [
   'Programme & Event Partners',
 ]
 
+const PARTNERS_PER_PAGE = 6
+const FILTER_CLASS = 'min-h-11 w-full rounded-xl border border-border-subtle bg-surface-card px-3 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aasu-red'
+
 export function PartnersPage() {
   const [selectedCategory, setSelectedCategory] =
     useState<'All' | PartnerCategoryName>('All')
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const resultsRef = useRef<HTMLParagraphElement>(null)
 
-  const visiblePartners =
-    selectedCategory === 'All'
-      ? VERIFIED_PARTNERS_DIRECTORY
-      : VERIFIED_PARTNERS_DIRECTORY.filter(
-          (p) => p.category === selectedCategory,
-        )
+  const searchTerms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const matchingPartners = VERIFIED_PARTNERS_DIRECTORY.filter((partner) => {
+    const searchableText = `${partner.name} ${partner.description} ${partner.collaboration}`.toLowerCase()
+    return (
+      (selectedCategory === 'All' || partner.category === selectedCategory) &&
+      searchTerms.every((term) => searchableText.includes(term))
+    )
+  })
+  const pageCount = Math.ceil(matchingPartners.length / PARTNERS_PER_PAGE)
+  const pageStart = (page - 1) * PARTNERS_PER_PAGE
+  const visiblePartners = matchingPartners.slice(pageStart, pageStart + PARTNERS_PER_PAGE)
+
+  function changePage(nextPage: number) {
+    setPage(nextPage)
+    resultsRef.current?.focus({ preventScroll: true })
+    resultsRef.current?.scrollIntoView({ block: 'start' })
+  }
 
   return (
     <>
@@ -51,44 +66,88 @@ export function PartnersPage() {
         ]}
       />
 
-      {/* Verified Partner Logo Strip */}
-      <section className="border-b border-border-subtle bg-surface py-14 lg:py-18">
+      <section className="border-b border-border-subtle bg-surface py-12 lg:py-18">
         <Container>
-          <Reveal>
-            <SectionHeading
-              title="Institutional Partnerships & Affiliations"
-              description="Verified academic, student-union and programme partner logos currently held in AASU's official brand repository."
-            />
+          <SectionHeading title="Partner Directory" />
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-              {VERIFIED_PARTNER_LOGOS.map((partner) => {
-                const tile = (
-                  <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:shadow-xs">
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      title={partner.name}
-                      className="max-h-9 w-auto max-w-full object-contain grayscale transition-all duration-200 hover:grayscale-0"
-                      loading="lazy"
-                    />
-                  </div>
-                )
-                return partner.href ? (
-                  <a
-                    key={partner.name}
-                    href={partner.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={partner.name}
-                  >
-                    {tile}
-                  </a>
-                ) : (
-                  <div key={partner.name}>{tile}</div>
-                )
-              })}
+          <div className="mt-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_17rem]">
+            <div className="relative">
+              <label htmlFor="partner-search" className="sr-only">Search partners</label>
+              <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-ink-muted" aria-hidden="true" />
+              <input
+                id="partner-search"
+                type="search"
+                placeholder="Search partners"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value)
+                  setPage(1)
+                }}
+                className={`${FILTER_CLASS} pl-9`}
+              />
             </div>
-          </Reveal>
+            <div>
+              <label htmlFor="partner-category" className="sr-only">Partner category</label>
+              <select
+                id="partner-category"
+                value={selectedCategory}
+                onChange={(event) => {
+                  const category = PARTNER_CATEGORIES.find((item) => item === event.target.value)
+                  setSelectedCategory(category ?? 'All')
+                  setPage(1)
+                }}
+                className={FILTER_CLASS}
+              >
+                {PARTNER_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {category === 'All' ? 'All categories' : category}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <p ref={resultsRef} tabIndex={-1} className="mt-4 scroll-mt-28 text-sm text-ink-secondary" role="status">
+            {matchingPartners.length === 0
+              ? 'No partners match your search.'
+              : `Showing ${pageStart + 1}–${pageStart + visiblePartners.length} of ${matchingPartners.length} partners`}
+          </p>
+
+          {visiblePartners.length > 0 && (
+            <ul className="mt-3 grid items-start gap-2 sm:grid-cols-2">
+              {visiblePartners.map((partner) => (
+                <li key={partner.name}>
+                  <PartnerCard partner={partner} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {pageCount > 1 && (
+            <nav aria-label="Partner directory pages" className="mt-4 flex items-center justify-between gap-2 sm:justify-end">
+              <Button
+                variant="outline"
+                type="button"
+                disabled={page === 1}
+                onClick={() => changePage(page - 1)}
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                Previous
+              </Button>
+              <span className="px-1 text-center text-sm text-ink-secondary">
+                {page} / {pageCount}
+              </span>
+              <Button
+                variant="outline"
+                type="button"
+                disabled={page === pageCount}
+                onClick={() => changePage(page + 1)}
+              >
+                Next
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </nav>
+          )}
         </Container>
       </section>
 
@@ -137,48 +196,6 @@ export function PartnersPage() {
                   </div>
                 </AppLink>
               </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Verified Institutional Partners Directory */}
-      <section className="border-b border-border-subtle bg-surface py-16 lg:py-22">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              title="Partner Directory"
-              description="Browse verified strategic, academic, development and programme partners."
-            />
-          </Reveal>
-
-          <div
-            role="tablist"
-            aria-label="Filter partners by category"
-            className="mt-8 flex flex-wrap gap-2"
-          >
-            {PARTNER_CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={selectedCategory === category}
-                onClick={() => setSelectedCategory(category)}
-                className={cn(
-                  'rounded-full px-4 py-2 font-display text-xs font-medium transition-colors cursor-pointer',
-                  selectedCategory === category
-                    ? 'bg-aasu-red text-aasu-white'
-                    : 'border border-border-subtle bg-surface-alt text-ink hover:border-ink/40',
-                )}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visiblePartners.map((partner) => (
-              <PartnerCard key={partner.name} partner={partner} />
             ))}
           </div>
         </Container>
