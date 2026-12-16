@@ -1,6 +1,6 @@
 import {
+  AnniversaryHero,
   AtAGlanceSection,
-  HeroSection,
   KnowledgeHubSection,
   LatestFromAasuSection,
   MembershipSection,
@@ -13,7 +13,7 @@ import {
 export function HomePage() {
   return (
     <>
-      <HeroSection />
+      <AnniversaryHero />
       <AtAGlanceSection />
       <StrategicPrioritiesSection />
       <MembershipSection />

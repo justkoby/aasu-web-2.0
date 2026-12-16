@@ -1,4 +1,5 @@
 export { AtAGlanceSection } from './AtAGlanceSection'
+export { AnniversaryHero } from './AnniversaryHero'
 export { HeroSection } from './HeroSection'
 export { KnowledgeHubSection } from './KnowledgeHubSection'
 export { LatestFromAasuSection } from './LatestFromAasuSection'
