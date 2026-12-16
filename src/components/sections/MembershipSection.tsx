@@ -8,10 +8,13 @@ import type { AfricaRegionId } from '@/types'
 import { cn } from '@/lib/utils'
 
 const AfricaGlobe = lazy(() => import('./AfricaGlobe'))
+const MOBILE_UNION_PREVIEW = 5
 
 export function MembershipSection() {
   const [activeRegionId, setActiveRegionId] = useState<AfricaRegionId>('west')
   const [unionQuery, setUnionQuery] = useState('')
+  // Phones show the first few unions with a "Show all" button instead of a scroll box inside the page
+  const [showAllUnions, setShowAllUnions] = useState(false)
 
   const activeRegion =
     AFRICA_REGIONS.find((r) => r.id === activeRegionId) ?? AFRICA_REGIONS[1]
@@ -85,7 +88,7 @@ export function MembershipSection() {
           </Reveal>
 
           {/* Right Column: 5-Region Selector + Verified Member Union Directory */}
-          <Reveal delay={0.06} className="lg:col-span-7">
+          <Reveal delay={0.06} className="min-w-0 lg:col-span-7">
             <div
               id="regional-explorer"
               className="rounded-3xl border border-white/12 bg-white/[0.04] p-5 sm:p-6"
@@ -93,7 +96,7 @@ export function MembershipSection() {
               <div
                 role="tablist"
                 aria-label="African Regions"
-                className="flex flex-wrap gap-2 border-b border-white/10 pb-4"
+                className="-mx-5 flex gap-2 overflow-x-auto border-b border-white/10 px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
               >
                 {AFRICA_REGIONS.map((region) => {
                   const selected = region.id === activeRegionId
@@ -106,9 +109,10 @@ export function MembershipSection() {
                       onClick={() => {
                         setActiveRegionId(region.id)
                         setUnionQuery('')
+                        setShowAllUnions(false)
                       }}
                       className={cn(
-                        'rounded-full px-3.5 py-1.5 font-display text-xs font-medium transition-colors cursor-pointer',
+                        'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 lg:min-h-0 font-display text-xs font-medium transition-colors cursor-pointer',
                         selected
                           ? 'bg-aasu-red text-aasu-white'
                           : 'border border-white/15 text-neutral-300 hover:border-white/40 hover:text-aasu-white',
@@ -133,9 +137,12 @@ export function MembershipSection() {
                   <input
                     type="search"
                     value={unionQuery}
-                    onChange={(e) => setUnionQuery(e.target.value)}
+                    onChange={(e) => {
+                      setUnionQuery(e.target.value)
+                      setShowAllUnions(false)
+                    }}
                     placeholder="Filter country or union..."
-                    className="w-full rounded-full border border-white/15 bg-[#101114]/80 py-1.5 pl-9 pr-3 text-xs text-aasu-white placeholder:text-neutral-500 focus:border-ink focus:outline-none"
+                    className="w-full rounded-full border border-white/15 bg-[#101114]/80 py-2.5 pl-9 lg:py-1.5 pr-3 text-xs text-aasu-white placeholder:text-neutral-500 focus:border-ink focus:outline-none"
                   />
                 </label>
               </div>
@@ -147,17 +154,20 @@ export function MembershipSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.18 }}
-                  className="mt-4 grid max-h-[290px] gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2"
+                  className="mt-2 grid divide-y divide-white/10 sm:mt-4 sm:max-h-[290px] sm:grid-cols-2 sm:gap-2.5 sm:divide-y-0 sm:overflow-y-auto sm:pr-1 sm:[scrollbar-color:rgba(255,255,255,0.22)_transparent] sm:[scrollbar-width:thin]"
                 >
                   {visibleUnions.length === 0 ? (
                     <p className="col-span-full py-6 text-center text-sm text-[#B7BBC3]">
                       No verified member unions match &ldquo;{unionQuery}&rdquo;.
                     </p>
                   ) : (
-                    visibleUnions.map((union) => (
+                    visibleUnions.map((union, idx) => (
                       <div
                         key={`${union.country}-${union.name}`}
-                        className="rounded-xl border border-white/10 bg-[#101114]/60 p-3.5 transition-colors"
+                        className={cn(
+                          'py-3 transition-colors sm:block sm:rounded-xl sm:border sm:border-white/10 sm:bg-[#101114]/60 sm:p-3.5',
+                          idx >= MOBILE_UNION_PREVIEW && !showAllUnions && !unionQuery && 'hidden',
+                        )}
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-neutral-200">
@@ -181,12 +191,22 @@ export function MembershipSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              {!showAllUnions && !unionQuery && visibleUnions.length > MOBILE_UNION_PREVIEW && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllUnions(true)}
+                  className="mt-1 min-h-11 w-full rounded-full border border-white/15 font-display text-xs font-medium text-neutral-200 transition-colors hover:border-white/40 hover:text-aasu-white sm:hidden cursor-pointer"
+                >
+                  Show all {visibleUnions.length} unions
+                </button>
+              )}
+
+              <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <span className="text-xs text-[#B7BBC3]">
                   {visibleUnions.length} verified union
                   {visibleUnions.length === 1 ? '' : 's'} in {activeRegion.name}
                 </span>
-                <Button href="/membership/member-unions" variant="primary" size="sm">
+                <Button href="/membership/member-unions" variant="primary" size="sm" className="w-full justify-center sm:w-auto">
                   <span>Find a Member Union</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>

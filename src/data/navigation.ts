@@ -359,28 +359,18 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
 
 export const DISCOVERY_QUICK_GROUPS: DiscoveryQuickGroup[] = [
   {
-    category: 'Institutional',
+    category: 'About & Membership',
     links: [
-      { label: 'About AASU & History (1972)', href: '/about' },
-      { label: 'Seven Strategic Priorities', href: '/what-we-do/strategic-priorities' },
-      { label: 'Member Unions Directory', href: '/membership/member-unions' },
-      { label: 'Regional Membership (5 Regions)', href: '/membership/regions' },
-      { label: 'Membership & Affiliation', href: '/membership/affiliation' },
-      { label: 'Partner With AASU', href: '/about/partners' },
+      { label: 'About AASU', href: '/about' },
+      { label: 'Member Unions', href: '/membership/member-unions' },
     ],
   },
   {
     category: 'Programmes & Resources',
     links: [
-      { label: 'Greening Skills & Qualifications (ACQF)', href: '/what-we-do/programmes' },
-      { label: 'Next Level Skills for Student Leaders (NELS)', href: '/what-we-do/programmes' },
-      { label: 'AASU Inspire Tour', href: '/what-we-do/programmes' },
-      { label: 'Knowledge Hub & Publications', href: '/knowledge-hub' },
-      { label: 'Official Statements & Press Releases', href: '/news/press-releases' },
-      { label: 'Media Gallery & Media Centre', href: '/news/gallery' },
-      { label: 'Events Calendar & Summits', href: '/events' },
-      { label: 'Opportunities Portal & Internships', href: '/opportunities' },
-      { label: 'Contact & Student Support', href: '/contact' },
+      { label: 'Programmes', href: '/what-we-do/programmes' },
+      { label: 'Knowledge Hub', href: '/knowledge-hub' },
+      { label: 'Opportunities', href: '/opportunities' },
     ],
   },
 ]

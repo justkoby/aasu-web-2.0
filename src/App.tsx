@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
-import { DevFontSwitcher } from '@/components/ui'
 import { HomePage } from '@/pages/HomePage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsOfUsePage } from '@/pages/TermsOfUsePage'
@@ -245,7 +244,6 @@ export function App() {
           </main>
 
           <Footer />
-          <DevFontSwitcher />
         </div>
       </BrowserRouter>
     </MotionConfig>

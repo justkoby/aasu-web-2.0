@@ -10,29 +10,29 @@ export function PublicationCard({ publication }: PublicationCardProps) {
   const detailHref = `/knowledge-hub/publications/${publication.slug}`
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group flex h-full flex-row overflow-hidden rounded-2xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:flex-col sm:rounded-3xl">
       {/* Original Extracted Cover Thumbnail */}
       <AppLink
         href={detailHref}
-        className="block overflow-hidden bg-[#101114] p-5 pb-0"
+        className="block w-24 shrink-0 overflow-hidden bg-[#101114] p-2.5 sm:w-auto sm:p-5 sm:pb-0"
       >
         {publication.coverImage ? (
           <img
             src={publication.coverImage}
             alt={`Original cover of ${publication.title}`}
-            className="aspect-[3/4] w-full rounded-t-xl object-cover object-top shadow-md transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[3/4] w-full rounded-md object-cover object-top shadow-md transition-transform duration-500 group-hover:scale-[1.03] sm:rounded-b-none sm:rounded-t-xl"
             loading="lazy"
           />
         ) : (
-          <div className="flex aspect-[3/4] w-full flex-col items-center justify-center rounded-t-xl border border-white/10 bg-[#181A1F] p-6 text-center text-aasu-white">
+          <div className="flex aspect-[3/4] w-full flex-col items-center justify-center rounded-md border border-white/10 bg-[#181A1F] p-2 text-center sm:rounded-b-none sm:rounded-t-xl sm:p-6 text-aasu-white">
             <FileText
-              className="h-9 w-9 text-aasu-red"
+              className="h-6 w-6 text-aasu-red sm:h-9 sm:w-9"
               aria-hidden="true"
             />
-            <p className="mt-3 font-display text-xs font-semibold text-neutral-300">
+            <p className="mt-3 hidden font-display text-xs font-semibold text-neutral-300 sm:block">
               {publication.subcategory}
             </p>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 hidden text-[11px] text-neutral-400 sm:block">
               Official PDF pending upload
             </p>
           </div>
@@ -40,7 +40,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
       </AppLink>
 
       {/* Metadata & Actions */}
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-5">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-display font-semibold text-aasu-red">
@@ -54,16 +54,16 @@ export function PublicationCard({ publication }: PublicationCardProps) {
             </span>
           </div>
 
-          <h3 className="mt-2 font-display text-base font-bold leading-snug text-ink transition-colors group-hover:text-aasu-red">
+          <h3 className="mt-1.5 font-display text-sm font-bold sm:mt-2 sm:text-base leading-snug text-ink transition-colors group-hover:text-aasu-red">
             <AppLink href={detailHref}>{publication.title}</AppLink>
           </h3>
 
-          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+          <p className="mt-2 hidden text-xs sm:line-clamp-2 leading-relaxed text-ink-secondary">
             {publication.summary}
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-xs">
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-2.5 text-xs sm:mt-4 sm:pt-3.5">
           <AppLink
             href={detailHref}
             className="inline-flex items-center gap-1 font-display font-semibold text-ink hover:text-aasu-red"

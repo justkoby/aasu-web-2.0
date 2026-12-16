@@ -19,7 +19,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-xs',
+  sm: 'min-h-11 px-4 py-2 text-xs lg:min-h-0',
   md: 'px-5 py-2.5 text-sm',
   lg: 'px-6 py-3.5 text-sm sm:text-base',
 }

@@ -32,7 +32,7 @@ export function KnowledgeHubSection() {
           </SectionHeading>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="swipe-row mt-10 grid gap-6 md:grid-cols-3">
           {FEATURED_PUBLICATIONS.map((pub, idx) => (
             <Reveal key={pub.id} delay={idx * 0.06}>
               <a

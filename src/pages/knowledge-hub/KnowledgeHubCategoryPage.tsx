@@ -56,7 +56,7 @@ export function KnowledgeHubCategoryPage({
               title="Institutional Annual Reports"
               description="Flagship annual institutional records distinct from thematic programme, conference and M&E reports."
             />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {annualReports.map((pub) => (
                 <PublicationCard key={pub.id} publication={pub} />
               ))}

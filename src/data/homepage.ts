@@ -1,3 +1,4 @@
+import { NEWS_ARTICLES } from './newsMedia'
 import type {
   AfricaRegion,
   GlancePhoto,
@@ -15,6 +16,11 @@ import type {
   StrategicPriority,
 } from '@/types'
 
+// Published news, newest first. Drives the hero and the "Latest from AASU" section.
+const PUBLISHED_NEWS = NEWS_ARTICLES.filter((a) => a.status === 'published').sort((a, b) =>
+  b.dateIso.localeCompare(a.dateIso),
+)
+
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'continental-voice',
@@ -30,54 +36,23 @@ export const HERO_SLIDES: HeroSlide[] = [
     primaryCta: { label: 'Discover AASU', href: '#at-a-glance' },
     secondaryCta: { label: 'Explore Our Work', href: '#priorities' },
   },
-  {
-    id: 'historical-legacy',
-    contextLabel: 'Kumasi 1972 to Today',
-    headline: 'Five Decades of African Student Solidarity',
-    subheading:
-      'Rooted in student unity, democratic governance and Pan-African purpose across five regions.',
-    image: '/images/web/inauguration-2026.webp',
-    imageAlt:
-      'All-Africa Students Union Executive leadership at the 2026 Inauguration and Honours Ceremony',
-    primaryCta: { label: 'Our Legacy', href: '#at-a-glance' },
-    secondaryCta: { label: 'Explore Membership', href: '#membership' },
-  },
-  {
-    id: 'climate-forward',
-    contextLabel: 'Climate Forward Summit · Green Economy',
-    headline: 'Student Leadership for a Sustainable Africa',
-    subheading:
-      'Advancing green skills, circular economies and environmental stewardship with continental partners.',
-    image: '/images/web/cfs-panel.webp',
-    imageAlt:
-      'Panelist speaking during the Climate Forward Summit on circular economy and clean energy',
-    primaryCta: { label: 'Featured Programmes', href: '#programmes' },
-    secondaryCta: { label: 'Knowledge Hub', href: '#knowledge-hub' },
-  },
-  {
-    id: 'leader-shift',
-    contextLabel: 'Leader-Shift Summit · Capacity Building',
-    headline: 'Empowering the Next Generation of Student Leaders',
-    subheading:
-      'Building institutional capacity, leadership skills and civic participation across campuses.',
-    image: '/images/web/leadershift-audience.webp',
-    imageAlt:
-      'Participants engaged in sessions at the AASU Leader-Shift Summit',
-    primaryCta: { label: 'Strategic Priorities', href: '#priorities' },
-    secondaryCta: { label: 'Latest from AASU', href: '#latest' },
-  },
-  {
-    id: 'environmental-action',
-    contextLabel: 'Youth Mobilisation · Environmental Action',
-    headline: 'From Policy Dialogues to Community Impact',
-    subheading:
-      'African students turning continental advocacy into practical action in schools and communities.',
-    image: '/images/web/beach-cleanup-group.webp',
-    imageAlt:
-      'AASU student volunteers after a coastal beach clean-up sustainability drive',
-    primaryCta: { label: 'Partner With AASU', href: '#partnerships' },
-    secondaryCta: { label: 'Explore Opportunities', href: '#opportunities' },
-  },
+  // Slides 2-4 are the three newest photo stories, so the hero always shows current activity.
+  ...PUBLISHED_NEWS.filter((a) => !a.featuredImageIsGraphic)
+    .slice(0, 3)
+    .map(
+      (a): HeroSlide => ({
+        id: `news-${a.slug}`,
+        variant: 'news',
+        contextLabel: a.category,
+        date: a.date,
+        headline: a.title,
+        subheading: a.excerpt,
+        image: a.featuredImage,
+        imageAlt: a.featuredImageAlt,
+        primaryCta: { label: 'Read the Story', href: `/news/${a.slug}` },
+        secondaryCta: { label: 'All News', href: '/news' },
+      }),
+    ),
 ]
 
 export const GLANCE_SEQUENCE: GlancePhoto[] = [
@@ -400,11 +375,9 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     title: 'Greening Skills and Qualifications in Africa',
     category: 'ACQF & ETF Partnership',
     shortDescription:
-      'Advancing green skills, qualification recognition and lifelong learning for sustainable economies.',
+      'AASU and its partners advance green skills, qualification recognition and lifelong learning.',
     description:
       'AASU has worked with the European Training Foundation and partners under the African Continental Qualifications Framework initiative to advance discussions on green skills, recognition of qualifications and lifelong learning.',
-    secondaryText:
-      "The work brings the experiences of learners, educators, employers and communities into conversations about Africa's transition towards sustainable economies.",
     ctaLabel: 'Explore the Initiative',
     href: '/what-we-do/programmes',
     image: '/images/web/cfs-panel.webp',
@@ -416,7 +389,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     title: 'Next Level Skills for Student Leaders',
     category: 'NELS Initiative',
     shortDescription:
-      'Strengthening student leadership through training, peer learning and international cooperation.',
+      'NELS helps student leaders build skills through training, peer learning and international collaboration.',
     description:
       'Through the NELS initiative, AASU and its partners are contributing to the development of student leadership through training, peer learning, research and international cooperation.',
     ctaLabel: 'Discover NELS',
@@ -429,7 +402,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     title: 'AASU Inspire Tour',
     category: 'Schools & Campus Outreach',
     shortDescription:
-      'Taking student leadership, mentorship and educational engagement directly to school communities.',
+      'The Inspire Tour brings leadership training and mentorship to schools and campuses.',
     description:
       'Taking student leadership, mentorship and educational engagement directly to schools and student communities.',
     ctaLabel: 'Explore the Inspire Tour',
@@ -439,53 +412,21 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
   },
 ]
 
-export const FEATURED_NEWS: NewsArticle = {
-  id: 'news-innovating-education-africa-2026-debate',
-  category: 'Education Policy',
-  date: '20 July 2026',
-  title: 'AASU Champions Sustainable Financing Reforms at Innovating Education in Africa 2026',
-  excerpt:
-    'AASU led a high-level Oxford-style debate examining education financing reforms for the AU Decade of Education and Skills (2025-2034).',
-  image: '/images/web/au-education-2026.webp',
-  imageAlt: 'AASU representative speaking at the Innovating Education in Africa 2026 Policy Dialogue at the African Union',
-  href: '/news/innovating-education-africa-2026-debate',
-}
+// Homepage news is drawn from the main news list, newest first, so new stories appear here automatically.
+const LATEST_NEWS: NewsArticle[] = PUBLISHED_NEWS.map((a) => ({
+  id: `news-${a.slug}`,
+  category: a.category,
+  date: a.date,
+  title: a.title,
+  excerpt: a.excerpt,
+  image: a.featuredImage,
+  imageAlt: a.featuredImageAlt,
+  href: `/news/${a.slug}`,
+}))
 
-export const RECENT_NEWS: NewsArticle[] = [
-  {
-    id: 'news-times-higher-education-sustainability-2026',
-    category: 'Climate & Sustainability',
-    date: '7 July 2026',
-    title: 'AASU Featured in Times Higher Education Sustainability Impact Ratings 2026',
-    excerpt:
-      "Highlighting AASU's mobilisation of African students for climate action and sustainable development at GSDC 2026.",
-    image: '/images/web/the-sustainability-2026.webp',
-    imageAlt: 'AASU feature page in the Times Higher Education Sustainability Impact Ratings 2026 publication',
-    href: '/news/times-higher-education-sustainability-2026',
-  },
-  {
-    id: 'news-adolescence-360-health-2026',
-    category: 'Student Welfare',
-    date: '24 June 2026',
-    title: 'AASU Engages JHS Students in Winneba on Adolescent Health & Wellbeing',
-    excerpt:
-      'Through Adolescence 360, AASU hosted interactive outreach sessions at A.M.E. Zion "D" JHS, Winneba.',
-    image: '/images/web/adol-360-winneba.webp',
-    imageAlt: 'AASU Adolescence 360 Health Outreach Project team and students in Winneba',
-    href: '/news/adolescence-360-health-2026',
-  },
-  {
-    id: 'news-african-child-day-liberia-2026',
-    category: "Students' Rights",
-    date: '22 June 2026',
-    title: 'AASU Convenes Strategic Dialogue in Liberia for Day of the African Child 2026',
-    excerpt:
-      'Student leaders, government officials and civil society convened on child rights and safe learning environments.',
-    image: '/images/web/african-child-2026.webp',
-    imageAlt: 'AASU Executive Committee representative addressing the Day of the African Child 2026 Strategic Dialogue in Liberia',
-    href: '/news/african-child-day-liberia-2026',
-  },
-]
+export const FEATURED_NEWS: NewsArticle = LATEST_NEWS[0]
+
+export const RECENT_NEWS: NewsArticle[] = LATEST_NEWS.slice(1, 4)
 
 export const OFFICIAL_STATEMENTS: OfficialStatement[] = [
   {

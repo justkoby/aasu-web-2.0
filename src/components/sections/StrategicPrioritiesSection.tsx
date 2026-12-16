@@ -63,7 +63,7 @@ export function StrategicPrioritiesSection() {
                 aria-selected={isSelected}
                 onClick={() => handleSelectPriority(idx)}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-display text-xs font-medium transition-colors cursor-pointer',
+                  'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 lg:min-h-0 font-display text-xs font-medium transition-colors cursor-pointer',
                   isSelected
                     ? 'border-transparent bg-aasu-red text-aasu-white'
                     : 'border-border-subtle bg-surface-card text-ink hover:border-ink/40',

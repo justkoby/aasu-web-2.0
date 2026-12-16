@@ -20,6 +20,10 @@ export interface HeroSlide {
   imageAlt: string
   primaryCta: { label: string; href: string }
   secondaryCta: { label: string; href: string }
+  /** News slides use a smaller headline because story titles are long. */
+  variant?: 'news'
+  /** Shown next to the category chip on news slides. */
+  date?: string
 }
 
 export interface GlancePhoto {
@@ -76,7 +80,6 @@ export interface ProgrammeItem {
   category: string
   shortDescription: string
   description: string
-  secondaryText?: string
   ctaLabel: string
   href: string
   image: string

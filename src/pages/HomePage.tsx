@@ -8,6 +8,7 @@ import {
   PartnershipsCtaSection,
   ProgrammesSection,
   StrategicPrioritiesSection,
+  VideosSection,
 } from '@/components/sections'
 
 export function HomePage() {
@@ -19,6 +20,7 @@ export function HomePage() {
       <MembershipSection />
       <ProgrammesSection />
       <LatestFromAasuSection />
+      <VideosSection />
       <KnowledgeHubSection />
       <OpportunitiesSection />
       <PartnershipsCtaSection />

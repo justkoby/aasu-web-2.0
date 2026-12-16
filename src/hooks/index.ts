@@ -1,7 +1,5 @@
 export { useEmailForm } from './useEmailForm'
 export type { EmailFormStatus } from './useEmailForm'
-export { useFontExperiment } from './useFontExperiment'
-export type { FontPair } from './useFontExperiment'
 export { usePageMeta } from './usePageMeta'
 export { useTheme } from './useTheme'
 export type { Theme } from './useTheme'

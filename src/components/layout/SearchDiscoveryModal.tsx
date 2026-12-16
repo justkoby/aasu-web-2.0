@@ -160,7 +160,11 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    inputRef.current?.focus()
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      dialogRef.current?.focus({ preventScroll: true })
+    } else {
+      inputRef.current?.focus({ preventScroll: true })
+    }
     return () => {
       document.body.style.overflow = previousOverflow
     }
@@ -175,15 +179,15 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
       }
 
       if (e.key === 'Tab' && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        )
+        )).filter((element) => element.getClientRects().length > 0)
         if (focusable.length === 0) return
 
         const first = focusable[0]
         const last = focusable[focusable.length - 1]
 
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
           e.preventDefault()
           last.focus()
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -234,6 +238,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
       <motion.div
         ref={dialogRef}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby="aasu-search-dialog-title"
         initial={{ opacity: 0, y: -14 }}
@@ -262,7 +267,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
             />
           </a>
 
-          <div className="relative flex flex-1 items-center rounded-full border-2 border-border-subtle bg-surface px-4 py-2.5 shadow-2xs focus-within:ring-2 focus-within:ring-aasu-red/25 sm:px-5 sm:py-3">
+          <div className="relative flex min-w-0 flex-1 items-center rounded-full border-2 border-border-subtle bg-surface px-4 py-2.5 shadow-2xs focus-within:ring-2 focus-within:ring-aasu-red/25 sm:px-5 sm:py-3">
             <Search
               className="mr-3 h-4 w-4 shrink-0 text-aasu-red sm:h-5 sm:w-5"
               aria-hidden="true"
@@ -276,9 +281,9 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                 setActiveIndex(-1)
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder="How can we help you today?"
+              placeholder="Search AASU"
               aria-label="Search AASU content"
-              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none sm:text-base"
+              className="w-full min-w-0 bg-transparent text-[16px] text-ink placeholder:text-ink-muted focus:outline-none"
             />
             {query && (
               <button
@@ -306,43 +311,31 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
           </button>
         </div>
 
-        {/* Honest Local Prototype Status Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle bg-surface-alt px-5 py-2.5 text-[11px] text-ink-secondary sm:px-8">
-          <span className="inline-flex items-center gap-2 font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-aasu-red" aria-hidden="true" />
-            <span>
-              Local search prototype: searches verified AASU homepage, sitemap,
-              member unions and 2026 publications.
-            </span>
-          </span>
-          <span className="hidden text-ink-muted sm:inline">
-            Press Esc to close
-          </span>
-        </div>
-
-        {/* Discovery Body */}
-        <div className="grid max-h-[72vh] gap-8 overflow-y-auto p-5 sm:p-8 lg:grid-cols-12 lg:gap-10">
+        <div className={cn(
+          'grid max-h-[72dvh] gap-6 overflow-y-auto p-5 sm:p-8',
+          !trimmedQuery && 'lg:grid-cols-12 lg:gap-10',
+        )}>
           <div className="lg:col-span-5">
             {!trimmedQuery ? (
               <div>
                 <h3 className="font-display text-sm font-semibold text-ink-muted">
-                  What are you looking for?
+                  Quick links
                 </h3>
 
-                <div className="mt-5 space-y-6">
+                <div className="mt-3 space-y-4">
                   {DISCOVERY_QUICK_GROUPS.map((group) => (
                     <div key={group.category}>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-aasu-red">
                         {group.category}
                       </p>
-                      <ul className="mt-2.5 space-y-1">
+                      <ul className="mt-1.5 space-y-1">
                         {group.links.map((item) => (
                           <li key={item.label}>
                             <AppLink
                               href={item.href}
                               external={item.external}
                               onClick={onClose}
-                              className="block rounded-lg px-2.5 py-2 font-display text-sm font-semibold text-ink transition-colors hover:bg-surface-card hover:text-aasu-red"
+                              className="block rounded-lg min-h-11 px-2.5 py-3 font-display text-sm font-semibold text-ink transition-colors hover:bg-surface-card hover:text-aasu-red"
                             >
                               {item.label}
                             </AppLink>
@@ -357,17 +350,14 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
               <div>
                 <h3 className="font-display text-sm font-semibold text-ink-muted">
                   {searchResults.length > 0
-                    ? `Local matches (${searchResults.length})`
-                    : 'No local matches found'}
+                    ? `Results (${searchResults.length})`
+                    : 'No results'}
                 </h3>
 
                 {searchResults.length === 0 ? (
                   <div className="mt-4 rounded-2xl border border-border-subtle bg-surface-card p-6">
                     <p className="font-display text-sm font-bold text-ink">
-                      No indexed AASU items match &ldquo;{query}&rdquo;.
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
-                      Try one of these verified AASU topics:
+                      Try a different search or one of these topics.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {SUGGESTED_QUERIES.map((term) => (
@@ -437,40 +427,42 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
             )}
           </div>
 
-          <div className="lg:col-span-7">
-            <h3 className="font-display text-sm font-semibold text-ink-muted">
-              Featured Content
-            </h3>
-            <div className="mt-4 space-y-4">
-              {DISCOVERY_FEATURED.map((card) => (
-                <AppLink
-                  key={card.title}
-                  href={card.href}
-                  external={card.external}
-                  onClick={onClose}
-                  className="group block rounded-2xl border border-border-subtle bg-surface-card p-6 shadow-2xs transition-all duration-200 hover:border-ink/25 hover:shadow-md"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-aasu-red">
-                        {card.tag}
-                      </span>
-                      <h4 className="mt-1.5 font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-aasu-red">
-                        {card.title}
-                      </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                        {card.description}
-                      </p>
+          {!trimmedQuery && (
+            <div className="lg:col-span-7">
+              <h3 className="font-display text-sm font-semibold text-ink-muted">
+                Featured Content
+              </h3>
+              <div className="mt-4 space-y-4">
+                {DISCOVERY_FEATURED.map((card) => (
+                  <AppLink
+                    key={card.title}
+                    href={card.href}
+                    external={card.external}
+                    onClick={onClose}
+                    className="group block rounded-2xl border border-border-subtle bg-surface-card p-6 shadow-2xs transition-all duration-200 hover:border-ink/25 hover:shadow-md"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-aasu-red">
+                          {card.tag}
+                        </span>
+                        <h4 className="mt-1.5 font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-aasu-red">
+                          {card.title}
+                        </h4>
+                        <p className="mt-2 hidden text-sm leading-relaxed text-ink-secondary sm:block">
+                          {card.description}
+                        </p>
+                      </div>
+                      <ArrowUpRight
+                        className="mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-aasu-red"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-aasu-red"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </AppLink>
-              ))}
+                  </AppLink>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </motion.div>
     </motion.div>

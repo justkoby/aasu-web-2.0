@@ -1,10 +1,44 @@
 import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { Button, Reveal, SectionHeading } from '@/components/ui'
-import {
-  STRATEGIC_INSTITUTIONAL_PARTNERS,
-  VERIFIED_PARTNER_LOGOS,
-} from '@/data/homepage'
+import { VERIFIED_PARTNERS_DIRECTORY } from '@/data/about'
+import type { InstitutionalPartnerRecord } from '@/data/about'
+
+// Same size for every partner: the logo when we have one, otherwise the name.
+// Logos sit on white so they never invert in dark mode.
+function PartnerTile({ partner, hidden }: { partner: InstitutionalPartnerRecord; hidden: boolean }) {
+  const tile = (
+    <div className="flex h-16 w-52 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white px-4 transition-shadow duration-200 hover:shadow-xs">
+      {partner.logo ? (
+        <img
+          src={partner.logo}
+          alt={partner.name}
+          title={partner.name}
+          className="max-h-9 w-auto max-w-full object-contain grayscale transition-all duration-200 hover:grayscale-0"
+          decoding="async"
+        />
+      ) : (
+        <span className="line-clamp-3 text-center font-display text-xs font-semibold leading-tight text-neutral-700">
+          {partner.name}
+        </span>
+      )}
+    </div>
+  )
+  return partner.url ? (
+    <a
+      href={partner.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={partner.logo ? partner.name : undefined}
+      tabIndex={hidden ? -1 : undefined}
+      className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aasu-red"
+    >
+      {tile}
+    </a>
+  ) : (
+    tile
+  )
+}
 
 export function PartnershipsCtaSection() {
   return (
@@ -39,49 +73,27 @@ export function PartnershipsCtaSection() {
             </p>
           </SectionHeading>
 
-          {/* Verified Partner Logos (always on light neutral tiles so logos never invert) */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {VERIFIED_PARTNER_LOGOS.map((partner) => {
-              const tile = (
-                <div className="flex h-16 items-center justify-center rounded-2xl border border-border-subtle bg-aasu-white p-3.5 transition-all duration-200 hover:shadow-xs">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    title={partner.name}
-                    className="max-h-9 w-auto max-w-full object-contain grayscale transition-all duration-200 hover:grayscale-0"
-                    loading="lazy"
-                  />
-                </div>
-              )
-
-              return partner.href ? (
-                <a
-                  key={partner.name}
-                  href={partner.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={partner.name}
-                >
-                  {tile}
-                </a>
-              ) : (
-                <div key={partner.name}>{tile}</div>
-              )
-            })}
-          </div>
-
-          {/* Key Strategic Institutional Partners Pills */}
-          <div className="mt-5 flex flex-wrap gap-2">
-            {STRATEGIC_INSTITUTIONAL_PARTNERS.map((partner) => (
-              <span
-                key={partner.name}
-                className="rounded-full border border-border-subtle bg-surface-card px-3.5 py-1.5 text-xs font-medium text-ink-secondary"
-              >
-                {partner.name}
-              </span>
-            ))}
-          </div>
         </Reveal>
+
+        {/* Every verified partner, given equal weight, in one endless strip.
+            The list is rendered twice so the -50% loop is seamless; the copy is hidden from assistive tech.
+            It pauses on hover/focus, and with reduced motion it stops and becomes a scrollable row. */}
+        <div
+          className="group/marquee mt-8 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+          aria-label="AASU partners"
+          role="region"
+        >
+          <ul className="flex w-max animate-[aasu-partner-marquee_70s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map((copy) =>
+              VERIFIED_PARTNERS_DIRECTORY.map((partner) => (
+                <li key={`${copy}-${partner.name}`} className="pr-3" aria-hidden={copy === 1 || undefined}>
+                  <PartnerTile partner={partner} hidden={copy === 1} />
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
+        <style>{'@keyframes aasu-partner-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}'}</style>
 
         {/* Integrated Bold AASU Red Contact / Membership CTA */}
         <Reveal delay={0.08} className="mt-12">

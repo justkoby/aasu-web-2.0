@@ -1,18 +1,17 @@
 import { useMemo, useState } from 'react'
 import {
-  ArrowUpRight,
   Calendar,
   ExternalLink,
   FolderOpen,
   Images,
   MapPin,
-  Play,
   Video,
 } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import { NewsMediaRelatedNav } from '@/components/layout/NewsMediaRelatedNav'
 import { MediaLightbox } from '@/components/news/MediaLightbox'
+import { VideoCard } from '@/components/news/VideoCard'
 import { AppLink } from '@/components/ui/AppLink'
 import { Reveal } from '@/components/ui'
 import {
@@ -39,7 +38,6 @@ export function MediaGalleryPage() {
   const [activeView, setActiveView] = useState<GalleryView>('albums')
   const [photoLimit, setPhotoLimit] = useState(PHOTOS_PER_PAGE)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const [loadedVideoId, setLoadedVideoId] = useState<string | null>(null)
 
   const visiblePhotos = allPhotos.slice(0, photoLimit)
 
@@ -261,65 +259,9 @@ export function MediaGalleryPage() {
           {activeView === 'videos' && (
             <div className="mt-9 space-y-8">
               <div className="grid gap-6 lg:grid-cols-2">
-                {VERIFIED_VIDEOS.map((video) => {
-                  const isPlaying = loadedVideoId === video.id
-                  return (
-                    <article
-                      key={video.id}
-                      className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-card"
-                    >
-                      <div className="aspect-video bg-[#101114]">
-                        {isPlaying ? (
-                          <iframe
-                            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1`}
-                            title={video.title}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            className="h-full w-full border-0"
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setLoadedVideoId(video.id)}
-                            className="group relative flex h-full w-full cursor-pointer items-center justify-center overflow-hidden"
-                          >
-                            <img
-                              src={video.posterImage}
-                              alt={video.posterAlt}
-                              className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-[1.03]"
-                              loading="lazy"
-                            />
-                            <span className="absolute inline-flex items-center gap-2 rounded-full bg-aasu-red px-5 py-3 font-display text-xs font-semibold text-aasu-white shadow-xl">
-                              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                              <span>Play Video</span>
-                            </span>
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="p-6">
-                        <span className="font-display text-xs font-semibold text-aasu-red">
-                          {video.date} · {video.location}
-                        </span>
-                        <h2 className="mt-2 font-display text-lg font-bold text-ink">
-                          {video.title}
-                        </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                          {video.description}
-                        </p>
-                        <a
-                          href={video.watchUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-4 inline-flex items-center gap-1.5 font-display text-xs font-semibold text-ink hover:text-aasu-red"
-                        >
-                          <span>Open on YouTube</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-aasu-red" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </article>
-                  )
-                })}
+                {VERIFIED_VIDEOS.map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
 
                 <div className="flex flex-col justify-center rounded-3xl border border-dashed border-border-subtle bg-surface-alt p-8">
                   <Video className="h-7 w-7 text-aasu-red" aria-hidden="true" />

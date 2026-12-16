@@ -46,6 +46,10 @@ export function AccessibilityPage() {
             reduce motion.
           </li>
           <li>
+            The homepage slideshow has a pause button. It also pauses while you
+            point at it or move into it with the keyboard.
+          </li>
+          <li>
             You can switch between light and dark mode with the button at the
             top of every page.
           </li>
@@ -54,12 +58,6 @@ export function AccessibilityPage() {
 
       <Section title="Known limitations">
         <ul className={LIST}>
-          <li>
-            The homepage slideshow moves to the next slide every seven seconds.
-            It pauses while you point at it or move into it with the keyboard,
-            and stays still if your device is set to reduce motion, but it does
-            not yet have its own pause button.
-          </li>
           <li>
             Some publications are PDF documents that may not work well with
             screen readers. If you need one in another format, please ask us.

@@ -30,6 +30,8 @@ export interface NewsArticleRecord {
   featuredImage: string
   featuredImageAlt: string
   featuredImageCaption?: string
+  /** True when the featured image is a flyer or cover rather than a photo; such stories are left out of the homepage hero. */
+  featuredImageIsGraphic?: boolean
   excerpt: string
   body: string[]
   relatedImages?: { src: string; alt: string; caption?: string }[]
@@ -188,9 +190,156 @@ export const NEWS_MEDIA_NAV_CARDS = [
 // Verified AASU news articles imported directly from AASU's institutional news archive
 export const NEWS_ARTICLES: NewsArticleRecord[] = [
   {
+    slug: 'anti-corruption-day-webinar-2026',
+    status: 'published',
+    title:
+      'AASU Webinar Marks International Anti-Corruption Day 2026: From Awareness to Accountability',
+    date: '9 December 2026',
+    dateIso: '2026-12-09',
+    category: 'Governance & Democracy',
+    authorOrDepartment: 'Democracy, Good Governance, Peace and Security Unit',
+    featuredImage: '/images/news/anti-corruption-day-webinar-2026.webp',
+    featuredImageIsGraphic: true,
+    featuredImageAlt:
+      'Flyer for the AASU International Anti-Corruption Day 2026 webinar showing the host, moderator and three speakers',
+    featuredImageCaption:
+      'Official flyer for the webinar, hosted on Zoom and livestreamed on 9 December 2026.',
+    excerpt:
+      'Marking International Anti-Corruption Day 2026, AASU organised a webinar on youth-led action for integrity and public trust in Africa, with experts from Transparency International Ghana, CDD-Ghana and UNDP.',
+    body: [
+      'Corruption does more than weaken public institutions. It affects access to education, employment and essential services, while undermining the trust citizens place in systems meant to serve them.',
+      'For young Africans, these consequences raise an important question: how can students and youth leaders move beyond recognising corruption to actively promoting integrity and holding institutions accountable?',
+      'As part of activities marking International Anti-Corruption Day 2026, the All-Africa Students Union (AASU), through its Democracy, Good Governance, Peace and Security Unit, organised a webinar under the theme “From Awareness to Accountability: Youth-Led Action for Integrity and Public Trust in Africa”. The virtual session took place on Wednesday, 9 December 2026, from 10:00 to 11:00 a.m. GMT on Zoom, with a livestream.',
+      'The discussion brought together three experts to examine practical approaches to strengthening transparency, ethical leadership and public accountability across Africa: Mr Michael Boadi, Communications and Fundraising Manager, Transparency International Ghana; Dr John Osae-Kwapong, Democracy and Governance Expert, CDD-Ghana; and Dr Edward Ampratwum, Head of the Transformative Governance Cluster, United Nations Development Programme (UNDP).',
+      'The engagement was hosted by the AASU Secretary-General, Mr Divine Kwadzodeh, and moderated by Ms Eunice Kaanye, Programme Officer at AASU. Students, youth leaders, young professionals and other stakeholders were invited to explore how young people can contribute to more accountable institutions.',
+      'Building a culture of integrity begins with the responsibility we accept in our own institutions and communities.',
+    ],
+  },
+  {
+    slug: 'enqa-quality-assurance-transnational-education-report',
+    status: 'published',
+    title:
+      'Quality Must Keep Pace with Access: ENQA Mapping Report on Transnational Education',
+    date: 'December 2026',
+    dateIso: '2026-12-01',
+    category: 'Education Policy',
+    authorOrDepartment: 'AASU Secretariat',
+    featuredImage: '/images/news/enqa-tne-mapping-report.webp',
+    featuredImageIsGraphic: true,
+    featuredImageAlt:
+      'Cover of the ROQA TNE report Policy and practice in quality assurance of transnational education: a mapping report',
+    excerpt:
+      'AASU highlights a new ENQA mapping report on quality assurance of transnational education and what it means for Africa’s expanding, increasingly cross-border higher education systems.',
+    body: [
+      'Access to higher education is important, but access alone does not guarantee quality. As universities expand their programmes and educational opportunities increasingly extend across national borders, ensuring consistent academic standards and protecting students’ interests become even more essential.',
+      'The European Association for Quality Assurance in Higher Education (ENQA) has published a report titled “Policy and Practice in Quality Assurance of Transnational Education: A Mapping Report”, examining approaches to quality assurance in education delivered across national boundaries.',
+      'The report explores existing policies, institutional practices and international cooperation in maintaining academic standards, promoting transparency and strengthening oversight of transnational education.',
+      'For Africa, where higher education systems continue to evolve through international partnerships, student mobility and cross-border academic programmes, these discussions offer valuable perspectives on ensuring that educational expansion is accompanied by credible quality assurance mechanisms.',
+      'The All-Africa Students Union (AASU) recognises the importance of such research in informing policy discussions and strengthening efforts towards accessible, inclusive and quality higher education across the continent.',
+      'As educational opportunities expand, the quality and recognition of qualifications, institutional accountability and the protection of students’ interests must remain central to higher education development.',
+    ],
+    downloads: [
+      {
+        title: 'Policy and Practice in Quality Assurance of Transnational Education: A Mapping Report (ENQA)',
+        fileUrl: 'https://www.enqa.eu/publications/policy-and-practice-in-quality-assurance-of-transnational-education-a-mapping-report/',
+        format: 'External',
+        externalUrl: 'https://www.enqa.eu/publications/policy-and-practice-in-quality-assurance-of-transnational-education-a-mapping-report/',
+      },
+    ],
+  },
+  {
+    slug: 'inspire-tour-tadzewu-tree-planting-2026',
+    status: 'published',
+    title:
+      'Inspire Tour 2026: AASU Plants Trees and Champions Climate Action at Law Memorial EP Basic School, Tadzewu',
+    date: '27 November 2026',
+    dateIso: '2026-11-27',
+    category: 'Climate & Sustainability',
+    authorOrDepartment: 'Climate Action and Environmental Sustainability Unit',
+    featuredImage: '/images/news/inspire-tour-tadzewu-tree-planting-2026.webp',
+    featuredImageAlt:
+      'Guests planting a tree seedling at Law Memorial EP Basic School, Tadzewu, during the AASU Inspire Tour 2026',
+    featuredImageCaption:
+      'Tree planting at Law Memorial EP Basic School, Tadzewu, as part of the AASU Inspire Tour 2026.',
+    excerpt:
+      'As part of the Inspire Tour 2026, AASU’s Climate Action and Environmental Sustainability Unit organised a tree-planting and advocacy exercise at Law Memorial EP Basic School, Tadzewu, Ghana.',
+    body: [
+      'As part of the Inspire Tour 2026 organised on 27 November, the All-Africa Students Union (AASU), through its Climate Action and Environmental Sustainability Unit, organised a tree-planting and advocacy exercise at Law Memorial EP Basic School, Tadzewu, Ghana.',
+      'The initiative brought together students, school authorities, the Hon. Eric Edem Agbana, Member of Parliament for Ketu North, traditional leaders, development partners and other stakeholders in a collective effort to promote environmental awareness and climate action.',
+      'AASU planted tree seedlings, including lemon, mango, royal palm and shade trees, at the school compound. The exercise saw the participation of the Member of Parliament, the Headmaster and traditional leaders, alongside students who actively took part in planting the seedlings.',
+      'The initiative reinforced an important message: environmental sustainability cannot be achieved by one institution or individual alone. It requires collaboration among political leaders, traditional authorities, educational institutions, young people and development partners.',
+      'As we continue to empower young Africans to become champions of sustainability, we recognise that every tree planted represents an investment in a healthier environment, a greener Africa and a more sustainable future.',
+      'Let’s not just plant trees; let’s nurture them, protect them and create a generation that understands the value of the environment.',
+    ],
+    relatedImages: [
+      { src: '/images/news/inspire-tour-tadzewu-1.webp', alt: 'A guest planting a seedling during the Inspire Tour at Tadzewu' },
+      { src: '/images/news/inspire-tour-tadzewu-2.webp', alt: 'Traditional leaders and guests at the Inspire Tour 2026 in Tadzewu' },
+      { src: '/images/news/inspire-tour-tadzewu-3.webp', alt: 'Pupils of Law Memorial EP Basic School holding tree seedlings' },
+      { src: '/images/news/inspire-tour-tadzewu-4.webp', alt: 'Pupils at the Inspire Tour 2026 programme in Tadzewu' },
+    ],
+  },
+  {
+    slug: 'deputy-president-angola-tvet-fair-2026',
+    status: 'published',
+    title:
+      'AASU Deputy President Participates in National Technical and Vocational Education Fair in Angola',
+    date: '26 November 2026',
+    dateIso: '2026-11-26',
+    category: 'Capacity Building',
+    authorOrDepartment: 'AASU Secretariat',
+    featuredImage: '/images/news/angola-tvet-fair-2026.webp',
+    featuredImageAlt:
+      'AASU Deputy President Augusta Maravilha Kapaia at Angola’s National Technical and Vocational Education Fair',
+    featuredImageCaption:
+      'AASU Deputy President Augusta Maravilha Kapaia at the Feira Nacional do Ensino Técnico-Profissional.',
+    excerpt:
+      'AASU Deputy President Augusta Maravilha Kapaia took part in Angola’s National Technical and Vocational Education Fair, which showcased student projects, innovation and practical skills.',
+    body: [
+      'On Thursday, 26 November 2026, the Deputy President of the All-Africa Students Union (AASU), Augusta Maravilha Kapaia, participated in Angola’s National Technical and Vocational Education Fair (Feira Nacional do Ensino Técnico-Profissional), which brought together students, educators and institutions to showcase achievements in technical education, vocational training and innovation.',
+      'The Fair featured student projects, technological innovations and practical skills developed by young people from different provinces of Angola, highlighting the importance of technical and vocational education in preparing young people for employment and entrepreneurship.',
+      'Maravilha, who also serves as the Chief Executive Officer of the OPAIA Foundation, contributed to the recognition of outstanding educators at the event through the presentation of a vehicle to the Best Teacher of the Year, sponsored by her organisation.',
+      'The gesture recognised the contribution of teachers to developing the skills, knowledge and capabilities of young people, particularly in technical and vocational education.',
+      'For AASU, the Fair speaks directly to our strategic priority on Capacity Building, Skills Development and Employability. Strengthening technical and vocational education, improving the links between training and industry, and recognising the contributions of educators are important to expanding opportunities for Africa’s growing youth population.',
+      'We commend our Deputy President for her participation and for her continued commitment to education, skills development and youth empowerment in Angola and across the continent.',
+    ],
+    relatedImages: [
+      { src: '/images/news/angola-tvet-fair-2.webp', alt: 'AASU Deputy President with participants at the Fair in Luanda' },
+      { src: '/images/news/angola-tvet-fair-3.webp', alt: 'Students presenting technical projects at the Fair' },
+    ],
+  },
+  {
+    slug: 'book-launch-entrepreneurship-seminar-2026',
+    status: 'published',
+    title:
+      'AASU Partners Prof. S. D. Boateng for Book Launch and Entrepreneurship Seminar',
+    date: '21 November 2026',
+    dateIso: '2026-11-21',
+    category: 'Capacity Building',
+    authorOrDepartment: 'AASU Secretariat',
+    featuredImage: '/images/news/book-launch-madina-2026.webp',
+    featuredImageAlt:
+      'Unveiling at the launch of How to Create Your Own Small Business in Madina, Accra',
+    featuredImageCaption:
+      'Official launch of How to Create Your Own Small Business at the Church of Pentecost, Madina Central Assembly Auditorium, Accra.',
+    excerpt:
+      'AASU was official partner for the launch of Prof. S. D. Boateng’s book, How to Create Your Own Small Business, preceded by an entrepreneurship seminar for students, graduates and aspiring entrepreneurs.',
+    body: [
+      'The All-Africa Students Union (AASU) partnered with Prof. S. D. Boateng of the University of Ghana for the official launch of his book, How to Create Your Own Small Business: A Practical Handbook for Artisans, Businessmen and Businesswomen, and Young Graduates.',
+      'For many young people, entrepreneurship offers a pathway to economic independence and employment. Yet turning a business idea into a viable enterprise requires practical knowledge, preparation and an understanding of how businesses operate.',
+      'Ahead of the book launch, Prof. Boateng, himself an accomplished entrepreneur, led a seminar on “How to Create Your Own Small Business”, offering practical insights for aspiring entrepreneurs, students, graduates and anyone interested in establishing or growing a business.',
+      'The seminar and launch took place on Saturday, 21 November 2026 at the Church of Pentecost, Madina Central Assembly Auditorium, Accra.',
+      'At AASU, we recognise the importance of equipping young Africans with the knowledge and skills to create opportunities for themselves and others, and we were delighted to support this initiative and encourage students, young graduates and aspiring entrepreneurs to take part.',
+    ],
+    relatedImages: [
+      { src: '/images/news/book-launch-madina-1.webp', alt: 'Audience at the book launch and entrepreneurship seminar' },
+      { src: '/images/news/book-launch-madina-2.webp', alt: 'A speaker addressing the entrepreneurship seminar' },
+      { src: '/images/news/book-launch-madina-3.webp', alt: 'Participants following the seminar' },
+      { src: '/images/news/book-launch-madina-4.webp', alt: 'A guest receiving a gift at the book launch' },
+    ],
+  },
+  {
     slug: 'acqf-greening-skills-qualifications-2026',
     status: 'published',
-    featured: true,
     title:
       'AASU & ETF Release Key Deliverables for ACQF Pilot II on Greening Skills and Qualifications in Africa',
     date: '29 July 2026',
@@ -1153,6 +1302,26 @@ export const VERIFIED_VIDEOS: VideoMediaRecord[] = [
     posterImage: '/images/news/mco-london-2025.webp',
     posterAlt: "MCO Anniversary 2025 at King's College London session poster",
   },
+]
+
+export interface InstagramReel {
+  id: string
+  title: string
+  account: string
+  date: string
+  url: string
+  thumbnail: string
+}
+
+// Newest first. Cards link out to Instagram; thumbnails are saved locally because Instagram's image links expire.
+export const INSTAGRAM_REELS: InstagramReel[] = [
+  { id: 'DgfDDghtGas', title: 'African Youth Gender & Climate Conference 2026', account: 'aygccofficial', date: '3 December 2026', url: 'https://www.instagram.com/reel/DgfDDghtGas/', thumbnail: '/images/videos/ig-DgfDDghtGas.webp' },
+  { id: 'DeROWznNlAG', title: 'AASU Joins the Reformation Community Leadership Summit, Nairobi', account: 'aasu_1972', date: '9 October 2026', url: 'https://www.instagram.com/reel/DeROWznNlAG/', thumbnail: '/images/videos/ig-DeROWznNlAG.webp' },
+  { id: 'DeHH14st3oz', title: 'Youth-Led Climate Action: Eco Ambassadors Workshop 2026', account: 'aasu_1972', date: '5 October 2026', url: 'https://www.instagram.com/reel/DeHH14st3oz/', thumbnail: '/images/videos/ig-DeHH14st3oz.webp' },
+  { id: 'DbaUp7uNVnG', title: 'Students Shaping Higher Education at GSD Congress 2026', account: 'sos_dot_earth', date: '30 July 2026', url: 'https://www.instagram.com/reel/DbaUp7uNVnG/', thumbnail: '/images/videos/ig-DbaUp7uNVnG.webp' },
+  { id: 'DbDYHF0I1cQ', title: 'GGEM School Tour 2026', account: 'ggem.gh', date: '21 July 2026', url: 'https://www.instagram.com/reel/DbDYHF0I1cQ/', thumbnail: '/images/videos/ig-DbDYHF0I1cQ.webp' },
+  { id: 'DVpS5UqjITQ', title: "International Women's Day: Habiba Mohamed Mohamed on Leadership", account: 'aasu_1972', date: '8 March 2026', url: 'https://www.instagram.com/reel/DVpS5UqjITQ/', thumbnail: '/images/videos/ig-DVpS5UqjITQ.webp' },
+  { id: 'DMxcsw9NbIL', title: 'Eco Ambassadors Workshop 2025: Advocacy Needs Energy', account: 'aasu_1972', date: '31 July 2025', url: 'https://www.instagram.com/reel/DMxcsw9NbIL/', thumbnail: '/images/videos/ig-DMxcsw9NbIL.webp' },
 ]
 
 export const BRAND_LOGO_DOWNLOADS: BrandAssetDownload[] = [

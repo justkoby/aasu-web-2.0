@@ -28,7 +28,7 @@ export function OpportunitiesSection() {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="swipe-row mt-10 grid gap-6 md:grid-cols-3">
           {OPPORTUNITY_CATEGORIES.map((category, idx) => (
             <Reveal key={category.id} delay={idx * 0.06}>
               <AppLink

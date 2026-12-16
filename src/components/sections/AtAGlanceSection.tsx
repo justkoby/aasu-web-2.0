@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CalendarDays, Globe2, GraduationCap, Users } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { AnimatedStatCounter } from '@/components/membership/AnimatedStatCounter'
 import { Container } from '@/components/layout/Container'
 import { Button, Reveal, SectionHeading } from '@/components/ui'
 import { CONTINENTAL_STATS, GLANCE_SEQUENCE } from '@/data/homepage'
 import { AASU_EASE } from '@/lib/motion'
 
 const SEQUENCE_INTERVAL_MS = 6000
+
+const STAT_ICONS: Record<string, LucideIcon> = {
+  'African Countries': Globe2,
+  'National & Sub-national Member Unions': Users,
+  'Students Represented': GraduationCap,
+  'Year Established': CalendarDays,
+}
 
 export function AtAGlanceSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -48,8 +57,29 @@ export function AtAGlanceSection() {
                   key={stat.label}
                   className="rounded-2xl border border-border-subtle bg-surface-alt p-5"
                 >
-                  <dd className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                    <span>{stat.value}</span>
+                  {(() => {
+                    const Icon = STAT_ICONS[stat.label]
+                    return Icon ? (
+                      <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-aasu-red/10 text-aasu-red">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                    ) : null
+                  })()}
+                  <dd className="font-display text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
+                    {(() => {
+                      // "300M+" counts 0→300 then keeps "M+"; screen readers get the final value only
+                      const match = /^(\d+)(.*)$/.exec(stat.value)
+                      return match ? (
+                        <>
+                          <span className="sr-only">{stat.value}</span>
+                          <span aria-hidden="true">
+                            <AnimatedStatCounter value={Number(match[1])} suffix={match[2]} />
+                          </span>
+                        </>
+                      ) : (
+                        <span>{stat.value}</span>
+                      )
+                    })()}
                     {stat.needsConfirmation && (
                       <span
                         className="ml-0.5 align-super text-xs font-semibold text-aasu-red"
@@ -152,12 +182,16 @@ export function AtAGlanceSection() {
                       onClick={() => setPhotoIndex(idx)}
                       aria-label={`View photo ${idx + 1}: ${item.caption}`}
                       aria-current={idx === photoIndex ? 'true' : undefined}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        idx === photoIndex
-                          ? 'w-5 bg-aasu-red'
-                          : 'w-1.5 bg-ink-muted/40 hover:bg-ink-muted'
-                      }`}
-                    />
+                      className="group flex h-10 min-w-8 items-center justify-center cursor-pointer"
+                    >
+                      <span
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === photoIndex
+                            ? 'w-5 bg-aasu-red'
+                            : 'w-1.5 bg-ink-muted/40 group-hover:bg-ink-muted'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </figcaption>

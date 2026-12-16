@@ -420,15 +420,6 @@ export const EXECUTIVE_COMMITTEE: LeadershipProfile[] = [
     term: '2026-2029',
   },
   {
-    id: 'alistar-pfunye',
-    name: 'Alistar Pfunye',
-    position: 'Deputy Secretary General',
-    country: 'Zimbabwe',
-    region: 'Continental Leadership',
-    portrait: '/images/leadership/4-01.webp',
-    term: '2026-2029',
-  },
-  {
     id: 'jaber-maataoui',
     name: 'Jaber Maataoui',
     position: 'Vice President for North Africa',

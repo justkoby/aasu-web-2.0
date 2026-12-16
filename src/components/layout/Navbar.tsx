@@ -373,7 +373,7 @@ export function Navbar() {
                                           href={link.href}
                                           external={link.external}
                                           onClick={() => setMobileOpen(false)}
-                                          className="block py-1.5 text-sm font-normal text-ink-secondary hover:text-aasu-red"
+                                          className="block py-2.5 text-[15px] font-normal text-ink-secondary hover:text-aasu-red"
                                         >
                                           {link.label}
                                         </AppLink>

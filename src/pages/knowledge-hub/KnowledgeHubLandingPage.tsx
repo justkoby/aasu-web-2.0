@@ -131,7 +131,7 @@ export function KnowledgeHubLandingPage() {
             />
           </Reveal>
 
-          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {featured.map((pub) => (
               <PublicationCard key={pub.id} publication={pub} />
             ))}

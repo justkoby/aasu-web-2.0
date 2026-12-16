@@ -415,7 +415,7 @@ export function PublicationDetailPage() {
             <h2 className="font-display text-2xl font-bold text-ink">
               Related Publications
             </h2>
-            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {relatedPublications.map((item) => (
                 <PublicationCard key={item.id} publication={item} />
               ))}
