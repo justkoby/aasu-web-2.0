@@ -1,3 +1,4 @@
+import { MEMBER_UNIONS } from './membership'
 import { NEWS_ARTICLES } from './newsMedia'
 import type {
   AfricaRegion,
@@ -271,7 +272,14 @@ export const STRATEGIC_PRIORITIES: StrategicPriority[] = [
   },
 ]
 
-// Verified member unions sourced directly from AASU's existing institutional directory (MembershipPage.jsx)
+// Same records as the Member Unions directory, so the homepage globe and the directory always agree
+const unionsIn = (regionId: AfricaRegion['id']) =>
+  MEMBER_UNIONS.filter((u) => u.regionId === regionId).map((u) => ({
+    name: u.name,
+    country: u.country,
+    membershipType: u.category,
+  }))
+
 export const AFRICA_REGIONS: AfricaRegion[] = [
   {
     id: 'north',
@@ -279,16 +287,7 @@ export const AFRICA_REGIONS: AfricaRegion[] = [
     coordinates: [30.0444, 31.2357],
     hubLabel: 'Cairo, Tunis, Rabat & Algiers',
     summary: 'Connecting national student unions and university representative councils across North Africa.',
-    unions: [
-      { name: 'Union Nationale des Étudiants Algériens (NES)', country: 'Algeria', membershipType: 'Full Member' },
-      { name: 'Students Representative Council of Alexandria University', country: 'Egypt', membershipType: 'Associate Member' },
-      { name: 'Students Representative Council of Cairo University', country: 'Egypt', membershipType: 'Associate Member' },
-      { name: 'American University in Cairo (AUC) Student Government', country: 'Egypt', membershipType: 'Associate Member' },
-      { name: 'General Union of Libya Students (GULS)', country: 'Libya', membershipType: 'Full Member' },
-      { name: 'Union Nationale des Étudiants Mauritaniens', country: 'Mauritania', membershipType: 'Full Member' },
-      { name: 'Union Nationale des Étudiants Marocains', country: 'Morocco', membershipType: 'Full Member' },
-      { name: 'Union Générale Tunisienne des Étudiants (UGTE)', country: 'Tunisia', membershipType: 'Full Member' },
-    ],
+    unions: unionsIn('north'),
   },
   {
     id: 'west',
@@ -296,20 +295,7 @@ export const AFRICA_REGIONS: AfricaRegion[] = [
     coordinates: [5.6037, -0.187],
     hubLabel: 'Accra Secretariat & Kumasi (1972)',
     summary: "Home to AASU's founding in Kumasi (1972) and its continental Secretariat in Accra, Ghana.",
-    unions: [
-      { name: 'National Union of Ghana Students (NUGS)', country: 'Ghana', membershipType: 'Full Member' },
-      { name: 'Graduate Students Association of Ghana (GRASAG)', country: 'Ghana', membershipType: 'Associate Member' },
-      { name: 'National Association of Nigerian Students (NANS)', country: 'Nigeria', membershipType: 'Full Member' },
-      { name: 'La Fédération Nationale des Étudiants du Bénin (FNEB)', country: 'Benin', membershipType: 'Full Member' },
-      { name: "La Fédération Estudiantine et Scolaire de Côte d'Ivoire (FESCI)", country: "Côte d'Ivoire", membershipType: 'Full Member' },
-      { name: 'National Union of Gambia Students (NUGS)', country: 'Gambia', membershipType: 'Full Member' },
-      { name: "Liberia National Students' Union (LINSU)", country: 'Liberia', membershipType: 'Full Member' },
-      { name: 'Association des Élèves et Étudiants du Mali (AEEM)', country: 'Mali', membershipType: 'Full Member' },
-      { name: 'National Union of Sierra Leone Students (NUSS)', country: 'Sierra Leone', membershipType: 'Full Member' },
-      { name: 'Union Nationale des Étudiants du Togo (UNETO)', country: 'Togo', membershipType: 'Full Member' },
-      { name: "Students' Representative Council, Cheikh Anta Diop University", country: 'Senegal', membershipType: 'Associate Member' },
-      { name: 'Federação Nacional de Estudantes e Desporto Universitário', country: 'Cape Verde', membershipType: 'Full Member' },
-    ],
+    unions: unionsIn('west'),
   },
   {
     id: 'central',
@@ -317,16 +303,7 @@ export const AFRICA_REGIONS: AfricaRegion[] = [
     coordinates: [3.848, 11.5021],
     hubLabel: 'Yaoundé, Kinshasa & Libreville',
     summary: 'Advancing student solidarity, academic freedom and regional cooperation across Central Africa.',
-    unions: [
-      { name: "Association des Étudiants de l'Université de Yaoundé", country: 'Cameroon', membershipType: 'Associate Member' },
-      { name: 'Association Nationale des Étudiants de Centrafrique', country: 'Central African Republic', membershipType: 'Full Member' },
-      { name: 'Union Nationale des Étudiants Tchadiens (UNET)', country: 'Chad', membershipType: 'Full Member' },
-      { name: 'Représentation des Étudiants du Congo (R.E.C/RDC)', country: 'DR Congo', membershipType: 'Full Member' },
-      { name: 'Mouvement des Élèves et Étudiants du Congo (MEEC)', country: 'Republic of Congo', membershipType: 'Associate Member' },
-      { name: 'Union Nationale des Étudiants du Gabon (UNEG)', country: 'Gabon', membershipType: 'Full Member' },
-      { name: 'La Universidad Nacional de Guinea Ecuatorial', country: 'Equatorial Guinea', membershipType: 'Full Member' },
-      { name: 'Federação Nacional das Associações Académicas da USTP', country: 'São Tomé and Príncipe', membershipType: 'Full Member' },
-    ],
+    unions: unionsIn('central'),
   },
   {
     id: 'east',
@@ -334,18 +311,7 @@ export const AFRICA_REGIONS: AfricaRegion[] = [
     coordinates: [-1.2921, 36.8219],
     hubLabel: 'Nairobi, Addis Ababa & Dar es Salaam',
     summary: 'Uniting higher education student unions and youth representatives across Eastern Africa and the Indian Ocean.',
-    unions: [
-      { name: 'Kenya University Students Organisation (KUSO)', country: 'Kenya', membershipType: 'Full Member' },
-      { name: 'Tanzania Higher Learning Institution Students Organisation (TAHLISO)', country: 'Tanzania', membershipType: 'Full Member' },
-      { name: 'Ethiopian Higher Education Institutes Students Union (EHEISU)', country: 'Ethiopia', membershipType: 'Full Member' },
-      { name: 'Rwanda National Students Association', country: 'Rwanda', membershipType: 'Full Member' },
-      { name: 'Burundi National Students Union (BNSU)', country: 'Burundi', membershipType: 'Full Member' },
-      { name: 'General Sudanese Students Union (GSSU)', country: 'Sudan', membershipType: 'Full Member' },
-      { name: "South Sudanese National Students' Union (SSNSU)", country: 'South Sudan', membershipType: 'Full Member' },
-      { name: 'Somalia Higher Education Students Union', country: 'Somalia', membershipType: 'Full Member' },
-      { name: 'Council of Students & Youth Movement of Mauritius (COSYM)', country: 'Mauritius', membershipType: 'Full Member' },
-      { name: 'Comité Démocratique des Jeunes et des Étudiants de Madagascar', country: 'Madagascar', membershipType: 'Full Member' },
-    ],
+    unions: unionsIn('east'),
   },
   {
     id: 'southern',
@@ -353,19 +319,7 @@ export const AFRICA_REGIONS: AfricaRegion[] = [
     coordinates: [-25.7479, 28.2293],
     hubLabel: 'Pretoria, Harare, Lusaka & Windhoek',
     summary: 'Building on a proud legacy of student mobilisation and educational justice across Southern Africa.',
-    unions: [
-      { name: 'South African Students Congress (SASCO)', country: 'South Africa', membershipType: 'Full Member' },
-      { name: 'South African Union of Students (SAUS)', country: 'South Africa', membershipType: 'Associate Member' },
-      { name: 'Zimbabwe National Students Union (ZINASU)', country: 'Zimbabwe', membershipType: 'Full Member' },
-      { name: 'Zambia National Students Union (ZANASU)', country: 'Zambia', membershipType: 'Full Member' },
-      { name: 'Namibian National Students Organisation (NANSO)', country: 'Namibia', membershipType: 'Full Member' },
-      { name: 'Botswana United Students Association (BUSA)', country: 'Botswana', membershipType: 'Full Member' },
-      { name: 'Malawi National Students Union (MANASU)', country: 'Malawi', membershipType: 'Full Member' },
-      { name: 'União dos Estudantes Moçambicanos', country: 'Mozambique', membershipType: 'Full Member' },
-      { name: 'United Lesotho Students Association (ULSA)', country: 'Lesotho', membershipType: 'Full Member' },
-      { name: 'Swaziland National Union of Students (SNUS)', country: 'Eswatini', membershipType: 'Full Member' },
-      { name: "Union Nationale des Étudiants d'Angola", country: 'Angola', membershipType: 'Full Member' },
-    ],
+    unions: unionsIn('southern'),
   },
 ]
 
