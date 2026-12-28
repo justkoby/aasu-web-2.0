@@ -1,6 +1,6 @@
 import { ArrowUpRight, FileText, Newspaper } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { Button, Reveal, SectionHeading } from '@/components/ui'
+import { Button, Reveal } from '@/components/ui'
 import { AppLink } from '@/components/ui/AppLink'
 import { FEATURED_NEWS, OFFICIAL_STATEMENTS, RECENT_NEWS } from '@/data/homepage'
 
@@ -10,24 +10,38 @@ export function LatestFromAasuSection() {
   return (
     <section
       id="latest"
+      aria-labelledby="latest-heading"
       className="border-b border-border-subtle bg-surface-alt py-16 lg:py-22"
     >
       <Container>
         <Reveal>
-          <SectionHeading
-            title="The Latest from Africa's Student Movement."
-            description="Follow AASU's latest institutional engagements, policy contributions, official statements and activities across the continent and internationally."
-            action={
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <h2
+                id="latest-heading"
+                className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                The Latest from Africa&apos;s Student Movement.
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-secondary">
+                Follow AASU&apos;s latest institutional engagements, policy
+                contributions, official statements and activities across the
+                continent and internationally.
+              </p>
               <div className="flex flex-wrap gap-2.5">
                 <Button href="/news" variant="dark" size="sm">
-                  All News
+                  <span>All News</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button href="/news/press-releases" variant="outline" size="sm">
-                  Press Releases &amp; Statements
+                  <span>Press Releases &amp; Statements</span>
                 </Button>
               </div>
-            }
-          />
+            </div>
+          </div>
         </Reveal>
 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-12">

@@ -85,14 +85,14 @@ export function HistoryLegacyPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+              <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                 <img
                   src="/images/web/inauguration-2026.webp"
                   alt="All-Africa Students Union Executive leadership at the 2026 Inauguration and Honours Ceremony"
                   className="aspect-[16/10] w-full object-cover object-top"
                   loading="lazy"
                 />
-                <figcaption className="px-5 py-3.5 text-xs text-ink-secondary">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-5 pb-4 pt-14 text-xs text-neutral-200">
                   Connecting five decades of student leadership from Kumasi 1972
                   to the 2026-2029 administration
                 </figcaption>
@@ -224,7 +224,7 @@ export function HistoryLegacyPage() {
             {visiblePhotos.map((photo) => (
               <figure
                 key={photo.id}
-                className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-card"
+                className="relative overflow-hidden rounded-2xl border border-border-subtle bg-[#101114]"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-[#101114]">
                   <img
@@ -234,14 +234,14 @@ export function HistoryLegacyPage() {
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="p-4">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/95 via-[#101114]/65 to-transparent px-4 pb-3.5 pt-14">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold uppercase tracking-[0.12em] text-aasu-red">
+                    <span className="font-semibold uppercase tracking-[0.12em] text-white/90">
                       {photo.period}
                     </span>
-                    <span className="text-ink-muted">{photo.year}</span>
+                    <span className="text-neutral-300">{photo.year}</span>
                   </div>
-                  <p className="mt-1.5 text-sm font-medium text-ink">
+                  <p className="mt-1 text-sm font-medium text-aasu-white">
                     {photo.caption}
                   </p>
                 </figcaption>

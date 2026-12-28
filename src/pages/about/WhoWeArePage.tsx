@@ -40,14 +40,14 @@ export function WhoWeArePage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+              <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                 <img
                   src="/images/web/au-education-2026.webp"
                   alt="AASU representative addressing the Innovating Education in Africa 2026 Policy Dialogue in Addis Ababa"
                   className="aspect-[4/3] w-full object-cover object-top"
                   loading="lazy"
                 />
-                <figcaption className="px-5 py-3.5 text-xs text-ink-secondary">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-5 pb-4 pt-14 text-xs text-neutral-200">
                   AASU policy representation at the African Union, Addis Ababa
                 </figcaption>
               </figure>

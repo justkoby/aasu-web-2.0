@@ -90,10 +90,29 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const CONTINENTAL_STATS: StatItem[] = [
-  { value: '54', label: 'African Countries', needsConfirmation: true },
-  { value: '85+', label: 'National & Sub-national Member Unions', needsConfirmation: true },
-  { value: '300M+', label: 'Students Represented', needsConfirmation: true },
-  { value: '1972', label: 'Year Established' },
+  {
+    value: '54',
+    label: 'African Countries',
+    href: '/membership/member-unions',
+    needsConfirmation: true,
+  },
+  {
+    value: '85+',
+    label: 'National & Sub-national Member Unions',
+    href: '/membership/member-unions',
+    needsConfirmation: true,
+  },
+  {
+    value: '300M+',
+    label: 'Students Represented',
+    href: '/membership/our-membership',
+    needsConfirmation: true,
+  },
+  {
+    value: '1972',
+    label: 'Year Established',
+    href: '/about/history-legacy',
+  },
 ]
 
 // Official AASU Strategic Priorities in exact approved order and naming.

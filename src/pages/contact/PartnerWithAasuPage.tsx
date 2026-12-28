@@ -65,19 +65,19 @@ export function PartnerWithAasuPage() {
             </Reveal>
 
             <Reveal delay={0.05} className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+              <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                 <img
                   src="/images/web/nels-consortium.webp"
                   alt="African and European consortium partners at the NELS Strategic Partners Meeting"
                   className="aspect-[4/3] w-full object-cover object-top"
                   loading="lazy"
                 />
-                <figcaption className="px-5 py-3.5 text-xs text-ink-secondary">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/60 to-transparent px-5 pb-4 pt-16 text-xs text-neutral-200">
                   Consortium collaboration between AASU, African universities
                   and European partners.{' '}
                   <AppLink
                     href="/about/partners"
-                    className="font-semibold text-aasu-red hover:underline"
+                    className="font-semibold text-aasu-white underline decoration-aasu-red underline-offset-2 transition-colors hover:text-aasu-red"
                   >
                     View current partners
                   </AppLink>

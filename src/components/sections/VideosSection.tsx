@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { VideoCard } from "@/components/news/VideoCard";
-import { Button, Reveal, SectionHeading } from "@/components/ui";
+import { Button, Reveal } from "@/components/ui";
 import { INSTAGRAM_REELS, VERIFIED_VIDEOS } from "@/data/newsMedia";
 
 const VIDEOS = VERIFIED_VIDEOS.filter((v) => v.status === "published").slice(
@@ -23,28 +23,41 @@ export function VideosSection() {
   return (
     <section
       id="watch"
+      aria-labelledby="watch-heading"
       className="border-b border-border-subtle bg-surface-alt py-16 lg:py-22"
     >
       <Container>
         <Reveal>
-          <SectionHeading
-            title="Watch AASU in Action."
-            description="Addresses, panels and highlights from AASU's work with students, institutions and partners."
-            action={
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <h2
+                id="watch-heading"
+                className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                Watch AASU in Action.
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-secondary">
+                Addresses, panels and highlights from AASU&apos;s work with
+                students, institutions and partners.
+              </p>
               <div className="flex flex-wrap gap-2.5">
                 <Button
                   href="https://www.instagram.com/aasu_1972/"
                   variant="dark"
                   size="sm"
                 >
-                  Follow on Instagram
+                  <span>Follow on Instagram</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button href="/news/gallery" variant="outline" size="sm">
-                  Media Gallery
+                  <span>Media Gallery</span>
                 </Button>
               </div>
-            }
-          />
+            </div>
+          </div>
         </Reveal>
 
         {/* Reels: one swipeable row at every size, opening on Instagram */}

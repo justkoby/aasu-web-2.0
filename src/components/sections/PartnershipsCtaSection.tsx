@@ -1,6 +1,6 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { Button, Reveal, SectionHeading } from '@/components/ui'
+import { Button, Reveal } from '@/components/ui'
 import { VERIFIED_PARTNERS_DIRECTORY } from '@/data/about'
 import type { InstitutionalPartnerRecord } from '@/data/about'
 
@@ -42,44 +42,55 @@ function PartnerTile({ partner, hidden }: { partner: InstitutionalPartnerRecord;
 
 export function PartnershipsCtaSection() {
   return (
-    <section id="partnerships" className="bg-surface-alt py-16 lg:py-22">
+    <section
+      id="partnerships"
+      aria-labelledby="partnerships-heading"
+      className="bg-surface py-16 lg:py-22"
+    >
       <Container>
-        {/* Partner Strip */}
+        {/* Balanced 2-Column Editorial Header (Flush Top & Same Height) */}
         <Reveal>
-          <SectionHeading
-            title="Partnering for the Future of African Education."
-            description="AASU works with governments, the African Union, educational institutions, regional and international organisations, and development partners on shared priorities affecting African students."
-            action={
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <h2
+                id="partnerships-heading"
+                className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                Partnering for the Future of African Education.
+              </h2>
+              <p className="font-display text-base font-semibold text-ink">
+                We welcome partnerships that advance the interests of African
+                students and strengthen their participation in Africa&apos;s
+                future.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start justify-between gap-5 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-secondary">
+                AASU works with governments, the African Union, educational
+                institutions, regional and international organisations, and
+                development partners to bring student perspectives into policy
+                processes and build initiatives addressing Africa&apos;s
+                education and development priorities.
+              </p>
               <div className="flex flex-wrap gap-2.5">
                 <Button href="/about/partners" variant="dark" size="sm">
-                  Our Partners
+                  <span>Our Partners</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button href="/contact/partner" variant="outline" size="sm">
-                  Partner With AASU
+                  <span>Partner With AASU</span>
                 </Button>
               </div>
-            }
-          >
-            <p>
-              Through these relationships, the Union contributes student
-              perspectives to policy processes, supports institutional
-              cooperation and develops initiatives addressing education and
-              development challenges.
-            </p>
-            <p>
-              We welcome partnerships that advance the interests of African
-              students and strengthen their participation in Africa&apos;s
-              future.
-            </p>
-          </SectionHeading>
-
+            </div>
+          </div>
         </Reveal>
 
         {/* Every verified partner, given equal weight, in one endless strip.
             The list is rendered twice so the -50% loop is seamless; the copy is hidden from assistive tech.
             It pauses on hover/focus, and with reduced motion it stops and becomes a scrollable row. */}
         <div
-          className="group/marquee mt-8 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+          className="group/marquee mt-10 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
           aria-label="AASU partners"
           role="region"
         >

@@ -237,7 +237,7 @@ export function PriorityDetailPage() {
             {/* Accompanying Authentic Photograph */}
             {priority.policyImage && (
               <Reveal delay={0.06} className="lg:col-span-5">
-                <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+                <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                   <img
                     src={priority.policyImage}
                     alt={priority.policyImageAlt ?? priority.title}
@@ -245,7 +245,7 @@ export function PriorityDetailPage() {
                     loading="lazy"
                   />
                   {priority.policyImageCaption && (
-                    <figcaption className="px-5 py-3 text-xs text-ink-secondary">
+                    <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-5 pb-4 pt-14 text-xs text-neutral-200">
                       {priority.policyImageCaption}
                     </figcaption>
                   )}

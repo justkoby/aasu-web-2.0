@@ -75,14 +75,14 @@ export function NewsArticlePage() {
 
             {/* Featured Photograph */}
             <Reveal className="mt-8">
-              <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+              <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                 <img
                   src={article.featuredImage}
                   alt={article.featuredImageAlt}
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
                 {article.featuredImageCaption && (
-                  <figcaption className="px-5 py-3 text-xs text-ink-secondary">
+                  <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-5 pb-4 pt-14 text-xs text-neutral-200">
                     {article.featuredImageCaption}
                   </figcaption>
                 )}
@@ -102,7 +102,7 @@ export function NewsArticlePage() {
                 {article.relatedImages.map((img) => (
                   <figure
                     key={img.src}
-                    className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-alt"
+                    className="relative overflow-hidden rounded-2xl border border-border-subtle bg-[#101114]"
                   >
                     <img
                       src={img.src}
@@ -111,7 +111,7 @@ export function NewsArticlePage() {
                       loading="lazy"
                     />
                     {img.caption && (
-                      <figcaption className="px-4 py-2.5 text-xs text-ink-secondary">
+                      <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-4 pb-3 pt-12 text-xs text-neutral-200">
                         {img.caption}
                       </figcaption>
                     )}

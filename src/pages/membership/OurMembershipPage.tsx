@@ -122,14 +122,14 @@ export function OurMembershipPage() {
             </Reveal>
 
             <Reveal delay={0.06} className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-alt">
+              <figure className="relative overflow-hidden rounded-3xl border border-border-subtle bg-[#101114]">
                 <img
                   src="/images/web/hero-asw.webp"
                   alt="AASU representatives on stage during Africa Skills Week alongside African Union and Ghana flags"
                   className="aspect-[4/3] w-full object-cover object-top"
                   loading="lazy"
                 />
-                <figcaption className="px-6 py-3.5 text-xs text-ink-secondary">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/55 to-transparent px-6 pb-4 pt-14 text-xs text-neutral-200">
                   AASU representing African student unions during continental
                   skills and education dialogues.
                 </figcaption>

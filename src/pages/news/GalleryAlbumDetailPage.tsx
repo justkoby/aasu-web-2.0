@@ -74,7 +74,7 @@ export function GalleryAlbumDetailPage() {
             {album.assets.map((asset, idx) => (
               <figure
                 key={asset.id}
-                className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-card"
+                className="relative overflow-hidden rounded-2xl border border-border-subtle bg-[#101114]"
               >
                 <button
                   type="button"
@@ -88,9 +88,9 @@ export function GalleryAlbumDetailPage() {
                     loading="lazy"
                   />
                 </button>
-                <figcaption className="px-4 py-3 text-xs text-ink-secondary">
-                  <p className="font-medium text-ink">{asset.caption}</p>
-                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101114]/92 via-[#101114]/60 to-transparent px-4 pb-3.5 pt-14 text-xs text-neutral-200">
+                  <p className="font-medium text-aasu-white">{asset.caption}</p>
+                  <p className="mt-0.5 text-[11px] text-neutral-300">
                     Credit: {asset.credit}
                   </p>
                 </figcaption>

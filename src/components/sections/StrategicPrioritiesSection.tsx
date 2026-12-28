@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { AppLink } from '@/components/ui/AppLink'
-import { Button, Reveal, SectionHeading } from '@/components/ui'
+import { Button, Reveal } from '@/components/ui'
 import { STRATEGIC_PRIORITIES } from '@/data/homepage'
 import { AASU_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -30,21 +30,39 @@ export function StrategicPrioritiesSection() {
       className="border-b border-border-subtle bg-surface-alt py-16 lg:py-22"
     >
       <Container>
+        {/* Balanced 2-Column Editorial Header */}
         <Reveal>
-          <SectionHeading
-            id="priorities-heading"
-            title="Advancing the Issues That Matter to African Students."
-            description="From access to quality education and student welfare to employment, climate action and democratic governance, AASU works with its members and partners to advance the interests of African students through advocacy, policy engagement, partnerships and programmes that address challenges across the continent."
-            action={
-              <Button href="/what-we-do/strategic-priorities" variant="outline" size="sm">
-                Explore Our Strategic Priorities
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <h2
+                id="priorities-heading"
+                className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                Advancing the Issues That Matter to African Students.
+              </h2>
+              <p className="font-display text-base font-semibold text-ink">
+                Our work is guided by seven strategic priorities.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-secondary">
+                From access to quality education and student welfare to
+                employment, climate action and democratic governance, AASU works
+                with its members and partners to advance the interests of
+                African students through advocacy, policy engagement,
+                partnerships and programmes across the continent.
+              </p>
+              <Button
+                href="/what-we-do/strategic-priorities"
+                variant="outline"
+                size="sm"
+              >
+                <span>Explore Our Strategic Priorities</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-            }
-          >
-            <p className="font-semibold text-ink">
-              Our work is guided by seven strategic priorities.
-            </p>
-          </SectionHeading>
+            </div>
+          </div>
         </Reveal>
 
         {/* Mobile & Tablet Horizontal Selector (< lg) */}
@@ -85,13 +103,13 @@ export function StrategicPrioritiesSection() {
           })}
         </div>
 
-        {/* Balanced Split Editorial Layout */}
-        <div className="mt-6 grid items-start gap-6 lg:mt-10 lg:grid-cols-12 lg:gap-8">
+        {/* Aligned Split Editorial Stage */}
+        <div className="mt-6 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-8">
           {/* Desktop Selectable List of All 7 Official Priorities */}
           <div
             role="tablist"
             aria-label="AASU Strategic Priorities"
-            className="hidden space-y-2 lg:col-span-5 lg:block"
+            className="hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:gap-2"
           >
             {STRATEGIC_PRIORITIES.map((priority, idx) => {
               const isSelected = idx === selectedIndex
@@ -105,8 +123,8 @@ export function StrategicPrioritiesSection() {
                   className={cn(
                     'group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 cursor-pointer',
                     isSelected
-                      ? 'border-ink bg-surface-card shadow-xs'
-                      : 'border-transparent bg-transparent hover:border-border-subtle hover:bg-surface-card/60',
+                      ? 'border-aasu-red/40 bg-surface-card shadow-xs'
+                      : 'border-transparent bg-surface-card/40 hover:border-border-subtle hover:bg-surface-card',
                   )}
                 >
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-aasu-white p-1">
@@ -153,77 +171,77 @@ export function StrategicPrioritiesSection() {
             })}
           </div>
 
-          {/* Featured Photograph & Priority Detail Stage (Proportioned to Match Left Column) */}
+          {/* Full-Bleed Featured Photograph Stage with Gradient Content Overlay */}
           <div
             role="tabpanel"
             aria-label={activePriority.title}
             className="lg:col-span-7"
           >
-            <div className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-card shadow-xs">
-              {/* Featured Photograph with Compact Overlay Thumbnails */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#101114]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={`${activePriority.number}-${activePhoto.src}`}
-                    src={activePhoto.src}
-                    alt={activePhoto.alt}
-                    initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.4,
-                      ease: AASU_EASE,
-                    }}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </AnimatePresence>
-
-                <div
-                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101114]/90 via-[#101114]/40 to-transparent px-5 pb-3.5 pt-14"
-                  aria-hidden="true"
+            <div className="relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-3xl border border-border-subtle bg-[#101114] shadow-xs sm:min-h-[490px] lg:h-full">
+              {/* Background Crossfade Photograph */}
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={`${activePriority.number}-${activePhoto.src}`}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.4,
+                    ease: AASU_EASE,
+                  }}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
                 />
+              </AnimatePresence>
 
-                <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-4 sm:inset-x-5">
-                  <p className="line-clamp-1 text-xs font-medium text-neutral-200">
-                    {activePhoto.caption}
-                  </p>
+              {/* Top Subtle Scrim for Caption Pill & Thumbnails */}
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#101114]/70 via-[#101114]/25 to-transparent"
+                aria-hidden="true"
+              />
 
-                  {activePriority.photos.length > 1 && (
-                    <div className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#101114]/70 p-1 backdrop-blur-xs">
-                      {activePriority.photos.map((photo, idx) => {
-                        const isCurrent = idx === photoIndex
-                        return (
-                          <button
-                            key={photo.src}
-                            type="button"
-                            onClick={() => setPhotoIndex(idx)}
-                            aria-label={`View photo ${idx + 1} for ${activePriority.title}`}
-                            aria-pressed={isCurrent}
-                            className={cn(
-                              'h-9 w-12 overflow-hidden rounded-lg border-2 transition-all cursor-pointer',
-                              isCurrent
-                                ? 'border-ink opacity-100'
-                                : 'border-transparent opacity-65 hover:opacity-100',
-                            )}
-                          >
-                            <img
-                              src={photo.src}
-                              alt={photo.alt}
-                              className="h-full w-full object-cover object-top"
-                              loading="lazy"
-                            />
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
-                </div>
+              {/* Top Row: Photo Caption Pill + Compact Thumbnail Switcher */}
+              <div className="relative z-10 flex items-start justify-between gap-3 p-4 sm:p-5">
+                <p className="max-w-[70%] rounded-full bg-[#101114]/65 px-3 py-1.5 text-xs font-medium text-neutral-100 backdrop-blur-xs">
+                  {activePhoto.caption}
+                </p>
+
+                {activePriority.photos.length > 1 && (
+                  <div className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#101114]/70 p-1 backdrop-blur-xs">
+                    {activePriority.photos.map((photo, idx) => {
+                      const isCurrent = idx === photoIndex
+                      return (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setPhotoIndex(idx)}
+                          aria-label={`View photo ${idx + 1} for ${activePriority.title}`}
+                          aria-pressed={isCurrent}
+                          className={cn(
+                            'h-9 w-12 overflow-hidden rounded-lg border-2 transition-all cursor-pointer',
+                            isCurrent
+                              ? 'border-aasu-white opacity-100'
+                              : 'border-transparent opacity-65 hover:opacity-100',
+                          )}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            className="h-full w-full object-cover object-top"
+                            loading="lazy"
+                          />
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
 
-              {/* Compact Priority Detail Body */}
-              <div className="p-5 sm:p-6">
-                <div className="flex items-start gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-aasu-white p-1">
+              {/* Bottom Gradient Overlay with Priority Identity, Summary & CTA */}
+              <div className="relative z-10 mt-auto bg-gradient-to-t from-[#101114]/95 via-[#101114]/80 to-transparent px-5 pb-6 pt-28 sm:px-7 sm:pb-7">
+                <div className="flex items-center gap-3.5">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-aasu-white p-1.5 shadow-xs">
                     <img
                       src={activePriority.iconPath}
                       alt=""
@@ -235,20 +253,20 @@ export function StrategicPrioritiesSection() {
                     <span className="font-display text-xs font-semibold tracking-[0.14em] text-aasu-red">
                       Priority {activePriority.number}
                     </span>
-                    <h3 className="mt-0.5 font-display text-lg font-bold leading-snug text-ink sm:text-xl">
+                    <h3 className="mt-0.5 font-display text-xl font-bold leading-snug text-aasu-white sm:text-2xl">
                       {activePriority.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-200 sm:text-[15px]">
                   {activePriority.description}
                 </p>
 
-                <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3.5">
+                <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
                   <AppLink
                     href={activePriority.futureRoute}
-                    className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-ink transition-colors hover:text-aasu-red"
+                    className="inline-flex items-center gap-2 font-display text-sm font-semibold text-aasu-white transition-colors hover:text-aasu-red"
                   >
                     <span>Explore {activePriority.title}</span>
                     <ArrowUpRight

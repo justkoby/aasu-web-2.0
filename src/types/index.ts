@@ -37,6 +37,7 @@ export interface GlancePhoto {
 export interface StatItem {
   value: string
   label: string
+  href?: string
   needsConfirmation?: boolean
 }
 

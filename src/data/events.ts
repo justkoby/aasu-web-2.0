@@ -677,51 +677,6 @@ export const VERIFIED_EVENTS: EventRecord[] = [
     ],
     registrationNote: 'Forum completed on 27 November 2025.',
   },
-  {
-    id: 'event-mco-anniversary-2025',
-    slug: 'mco-anniversary-2025-kings-college-london',
-    workflowStatus: 'published',
-    lifecycleStatus: 'completed',
-    title: "MCO Anniversary 2025: Future-Generations Strategy (King's College London)",
-    eventType: 'Institutional Engagements',
-    summitClassification: 'International Forum & Convening',
-    programmeTag: 'Global Higher Education Governance',
-    prioritySlug: 'education-and-students-rights',
-    dateDisplay: '11 November 2025',
-    timeDisplay: 'Global Higher Education Session',
-    timezone: 'GMT (UTC+0)',
-    startIso: '2025-11-11T10:00:00Z',
-    endIso: '2025-11-11T16:00:00Z',
-    year: '2025',
-    monthKey: '2025-11',
-    format: 'Hybrid',
-    venue: "Bush House, Strand Campus, King's College London",
-    cityOrPlatform: 'London',
-    country: 'United Kingdom',
-    region: 'International',
-    coverImage: '/images/news/mco-london-2025.webp',
-    coverImageAlt:
-      "MCO Anniversary 2025 session at King's College London featuring AASU",
-    shortDescription:
-      'AASU Secretary-General addressed global university leaders on strengthening student engagement and value-driven higher education.',
-    overview: [
-      "As part of the Magna Charta Universitatum (MCO) Anniversary 2025 at King's College London, AASU's Secretary-General contributed to the Future-Generations Strategy session examining what universities are for and how student representation strengthens institutional accountability.",
-    ],
-    speakers: [
-      {
-        name: 'Secretary-General of AASU',
-        role: 'All-Africa Students Union',
-      },
-    ],
-    organisersAndPartners: [
-      'Magna Charta Observatory (MCO)',
-      "King's College London",
-      'All-Africa Students Union (AASU)',
-    ],
-    relatedSpeechSlug: 'mco-anniversary-2025-kings-college-london',
-    relatedVideoId: 'mco-anniversary-2025',
-    registrationNote: 'Completed on 11 November 2025. Official recording available.',
-  },
 ]
 
 export function getPublishedEvents(): EventRecord[] {

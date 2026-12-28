@@ -1016,28 +1016,6 @@ export const SPEECHES_AND_ADDRESSES: SpeechRecord[] = [
     ],
   },
   {
-    slug: 'mco-anniversary-2025-kings-college-london',
-    status: 'published',
-    kind: 'Address',
-    title:
-      'MCO Future-Generations Strategy: What Are Universities For? Address at King\u2019s College London',
-    speaker: 'Secretary-General of the All-Africa Students Union',
-    positionAtTime: 'Secretary-General, AASU',
-    event: 'Magna Charta Universitatum (MCO) Anniversary 2025',
-    date: '11 November 2025',
-    dateIso: '2025-11-11',
-    location: "Bush House, Strand Campus, King's College London, United Kingdom",
-    photograph: '/images/news/mco-london-2025.webp',
-    photographAlt:
-      "MCO Anniversary 2025 session at King's College London featuring AASU leadership",
-    summary:
-      'As part of the session on the MCO Future-Generations Strategy, the Secretary-General of AASU shared African student perspectives on strengthening student engagement, fostering future-focused leadership, and ensuring universities remain responsible, value-driven institutions.',
-    transcriptStatusNote:
-      'Full verbatim transcript has not yet been released by the AASU Secretariat archive. The verified official session recording is available below.',
-    videoUrl: 'https://www.youtube.com/watch?v=be_h_cIM_jI',
-    videoEmbedId: 'be_h_cIM_jI',
-  },
-  {
     slug: 'candlelight-tribute-dr-murtala-mohammed-2025',
     status: 'published',
     kind: 'Memorial Tribute',
@@ -1286,23 +1264,7 @@ export const EXTERNAL_GALLERY_ARCHIVES: ExternalArchiveAlbum[] = [
   },
 ]
 
-export const VERIFIED_VIDEOS: VideoMediaRecord[] = [
-  {
-    id: 'mco-anniversary-2025',
-    status: 'published',
-    title: "MCO Anniversary 2025: Future-Generations Strategy (King's College London)",
-    event: 'Magna Charta Universitatum Anniversary 2025',
-    date: '11 November 2025',
-    location: 'London, United Kingdom',
-    speaker: 'Secretary-General, All-Africa Students Union',
-    description:
-      "Official recorded livestream of the MCO Future-Generations Strategy session at King's College London featuring AASU's perspectives on student engagement and responsible universities.",
-    youtubeId: 'be_h_cIM_jI',
-    watchUrl: 'https://www.youtube.com/watch?v=be_h_cIM_jI',
-    posterImage: '/images/news/mco-london-2025.webp',
-    posterAlt: "MCO Anniversary 2025 at King's College London session poster",
-  },
-]
+export const VERIFIED_VIDEOS: VideoMediaRecord[] = []
 
 export interface InstagramReel {
   id: string

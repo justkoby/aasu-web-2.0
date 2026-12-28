@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { Button, Reveal, SectionHeading } from '@/components/ui'
+import { Button, Reveal } from '@/components/ui'
 import { AppLink } from '@/components/ui/AppLink'
 import { FEATURED_PROGRAMMES } from '@/data/homepage'
 
@@ -8,19 +8,32 @@ export function ProgrammesSection() {
   return (
     <section
       id="programmes"
+      aria-labelledby="programmes-heading"
       className="border-b border-border-subtle bg-surface py-16 lg:py-22"
     >
       <Container>
         <Reveal>
-          <SectionHeading
-            title="Our Work. Across Africa and Beyond."
-            description="Explore some of the programmes, policy engagements and partnerships through which AASU is advancing its mandate."
-            action={
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <h2
+                id="programmes-heading"
+                className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                Our Work. Across Africa and Beyond.
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6">
+              <p className="text-base leading-relaxed text-ink-secondary">
+                Explore some of the programmes, policy engagements and
+                partnerships through which AASU is advancing its mandate.
+              </p>
               <Button href="/what-we-do/programmes" variant="outline" size="sm">
-                View All Programmes &amp; Initiatives
+                <span>View All Programmes &amp; Initiatives</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-            }
-          />
+            </div>
+          </div>
         </Reveal>
 
         <div className="swipe-row mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
