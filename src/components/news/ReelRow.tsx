@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import type { InstagramReel } from '@/data/newsMedia'
 
-/** Swipeable row of reels that play here in Instagram's own player. Nothing loads from Instagram until one is opened. */
-export function ReelRow({ reels }: { reels: InstagramReel[] }) {
+/** Swipeable row of reels that play here in Instagram's own player. Nothing loads from Instagram until one is opened.
+    `open` is the id of a reel to start with. */
+export function ReelRow({ reels, open }: { reels: InstagramReel[]; open?: string | null }) {
   const row = useRef<HTMLUListElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const [playing, setPlaying] = useState<InstagramReel | null>(null)
+  const [playing, setPlaying] = useState<InstagramReel | null>(() => reels.find((r) => r.id === open) ?? null)
 
   useEffect(() => {
     if (!playing) return

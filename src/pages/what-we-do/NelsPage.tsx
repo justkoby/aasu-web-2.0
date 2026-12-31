@@ -5,7 +5,7 @@ import { Container } from '@/components/layout/Container'
 import { SectionHeading } from '@/components/ui'
 import { AppLink } from '@/components/ui/AppLink'
 import { PhotoDrift } from '@/components/ui/PhotoDrift'
-import { NELS_DISCLAIMER, NELS_EMAIL, NELS_FAQ, NELS_JOURNEY, NELS_PARTNERS, NELS_PHOTOS, NELS_SITE, NELS_SUMMARY, NELS_TERMS, NELS_VOICES } from '@/data/nels'
+import { NELS_DISCLAIMER, NELS_EMAIL, NELS_FAQ, NELS_JOURNEY, NELS_PARTNERS, NELS_PHOTOS, NELS_RECOGNITION, NELS_SITE, NELS_SUMMARY, NELS_TERMS, NELS_VOICES } from '@/data/nels'
 import { usePageMeta } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { CardCarousel, SectionNav, Stat } from '../annual-report/shared'
@@ -121,14 +121,12 @@ export function NelsPage() {
           <div>
             <SectionHeading title="What you earn" />
             <dl className="mt-6 divide-y divide-border-subtle">
-              <div className="py-6">
-                <dt className="font-display text-2xl font-bold text-ink">A digital badge</dt>
-                <dd className="mt-2 text-lg text-ink-secondary">for each single session you join.</dd>
-              </div>
-              <div className="py-6">
-                <dt className="font-display text-2xl font-bold text-ink">A 3 ECTS micro-credential</dt>
-                <dd className="mt-2 text-lg text-ink-secondary">for the full course: the welcome session, all five training sessions and the required work. Issued by the University of Applied Sciences Upper Austria.</dd>
-              </div>
+              {NELS_RECOGNITION.map((r) => (
+                <div key={r.title} className="py-6">
+                  <dt className="font-display text-2xl font-bold text-ink">{r.title}</dt>
+                  <dd className="mt-2 text-lg text-ink-secondary">{r.text}</dd>
+                </div>
+              ))}
             </dl>
             <AppLink href="/documents/aasu-nels-syllabus-2025.pdf" external className="mt-2 inline-flex min-h-11 items-center gap-2 font-display text-base font-semibold text-ink underline underline-offset-4 hover:text-aasu-red">
               <Download className="h-4 w-4" aria-hidden="true" /> Syllabus (PDF)

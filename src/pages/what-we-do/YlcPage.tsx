@@ -76,6 +76,7 @@ function Tracks() {
 export function YlcPage() {
   usePageMeta('Youth Leadership Cohort (YLC)', YLC_SUMMARY)
   const [photo, setPhoto] = useState<number | null>(null)
+  const reel = useSearchParams()[0].get('reel') // search results link to a single reel
 
   return (
     <>
@@ -119,7 +120,7 @@ export function YlcPage() {
               </a>
             }
           />
-          <div className="mt-8"><ReelRow reels={YLC_REELS} /></div>
+          <div className="mt-8"><ReelRow key={reel} reels={YLC_REELS} open={reel} /></div>
         </Container>
       </section>
 

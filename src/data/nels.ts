@@ -53,6 +53,11 @@ export const NELS_TERMS = [
   },
 ]
 
+export const NELS_RECOGNITION = [
+  { title: 'A digital badge', text: 'for each single session you join.' },
+  { title: 'A 3 ECTS micro-credential', text: 'for the full course: the welcome session, all five training sessions and the required work. Issued by the University of Applied Sciences Upper Austria.' },
+]
+
 export const NELS_JOURNEY = [
   { when: 'Autumn 2025', title: 'First cycle', text: 'Over 130 student leaders join from Africa and Europe.' },
   { when: 'February 2026', title: 'Partners meet in Accra', text: 'About 50 representatives plan the next cycles at UPSA.' },
