@@ -10,6 +10,7 @@ import {
   ProgrammesSection,
   StrategicPrioritiesSection,
   VideosSection,
+  VoicesSection,
   YlcSection,
 } from '@/components/sections'
 
@@ -23,6 +24,7 @@ export function HomePage() {
       <StrategicPrioritiesSection />
       <MembershipSection />
       <ProgrammesSection />
+      <VoicesSection />
       <LatestFromAasuSection />
       <VideosSection />
       <KnowledgeHubSection />

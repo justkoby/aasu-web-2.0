@@ -1,23 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { PlayerDialog } from '@/components/ui/PlayerDialog'
 import type { InstagramReel } from '@/data/newsMedia'
 
 /** Swipeable row of reels that play here in Instagram's own player. Nothing loads from Instagram until one is opened.
     `open` is the id of a reel to start with. */
 export function ReelRow({ reels, open }: { reels: InstagramReel[]; open?: string | null }) {
   const row = useRef<HTMLUListElement>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
   const [playing, setPlaying] = useState<InstagramReel | null>(() => reels.find((r) => r.id === open) ?? null)
-
-  useEffect(() => {
-    if (!playing) return
-    dialog.current?.showModal()
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = overflow
-    }
-  }, [playing])
 
   const scroll = (dir: number) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: 'smooth' })
 
@@ -62,25 +52,17 @@ export function ReelRow({ reels, open }: { reels: InstagramReel[]; open?: string
       ))}
 
       {playing && (
-        <dialog
-          ref={dialog}
-          aria-label={playing.title}
+        <PlayerDialog
+          title={playing.title}
           onClose={() => setPlaying(null)}
-          onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-          className="m-auto w-[min(26rem,calc(100vw-2rem))] overflow-hidden rounded-3xl bg-[#101114] p-0 text-white backdrop:bg-black/80"
+          header={
+            <a href={playing.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-display text-sm font-semibold hover:underline">
+              Open on Instagram <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          }
         >
-          <div className="flex h-[min(52rem,90svh)] flex-col">
-            <div className="flex items-center justify-between gap-3 py-2 pl-5 pr-2">
-              <a href={playing.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-display text-sm font-semibold hover:underline">
-                Open on Instagram <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full hover:bg-white/15">
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <iframe src={`${playing.url}embed/`} title={playing.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen className="min-h-0 w-full flex-1 border-0 bg-white" />
-          </div>
-        </dialog>
+          <iframe src={`${playing.url}embed/`} title={playing.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen className="h-[48rem] min-h-0 w-full border-0 bg-white" />
+        </PlayerDialog>
       )}
     </div>
   )

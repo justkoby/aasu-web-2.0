@@ -17,6 +17,7 @@ import { WhoWeArePage } from '@/pages/about/WhoWeArePage'
 import { CampaignsAdvocacyPage } from '@/pages/what-we-do/CampaignsAdvocacyPage'
 import { PolicyEngagementPage } from '@/pages/what-we-do/PolicyEngagementPage'
 import { PriorityDetailPage } from '@/pages/what-we-do/PriorityDetailPage'
+import { StudentVoicesPage } from '@/pages/news/StudentVoicesPage'
 import { NelsPage } from '@/pages/what-we-do/NelsPage'
 import { ProgrammesPage } from '@/pages/what-we-do/ProgrammesPage'
 import { ResultsImpactPage } from '@/pages/what-we-do/ResultsImpactPage'
@@ -99,6 +100,7 @@ export function App() {
                 element={<PriorityDetailPage />}
               />
               <Route path="/what-we-do/programmes" element={<ProgrammesPage />} />
+              <Route path="/news/student-voices" element={<StudentVoicesPage />} />
               <Route path="/what-we-do/programmes/ylc" element={<YlcPage />} />
               <Route path="/what-we-do/programmes/nels" element={<NelsPage />} />
               <Route

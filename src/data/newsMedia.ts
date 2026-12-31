@@ -172,6 +172,12 @@ export const NEWS_MEDIA_NAV_CARDS = [
     href: '/news/speeches',
   },
   {
+    id: 'student-voices',
+    title: 'Student Voices',
+    description: 'Students and young leaders across Africa, in their own words.',
+    href: '/news/student-voices',
+  },
+  {
     id: 'gallery',
     title: 'Media Gallery',
     description:

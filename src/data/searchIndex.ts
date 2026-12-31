@@ -14,6 +14,7 @@ import { AFRICA_REGION_PROFILES, AFFILIATION_STEPS, MEMBER_SERVICES, MEMBER_UNIO
 import { MEGA_MENU_CATEGORIES } from './navigation'
 import * as news from './newsMedia'
 import { getPublishedOpportunities } from './opportunities'
+import { VOICE_THEMES, VOICES, VOICES_PATH, VOICES_SUMMARY } from './studentVoices'
 import { getPublicPublications, PRIORITY_LABELS } from './publications'
 import { CAMPAIGNS_DATA, IMPACT_STORIES, POLICY_PILLARS, PRIORITY_DETAILS, PROGRAMMES_CATALOG } from './whatWeDo'
 
@@ -104,6 +105,9 @@ function buildIndex(): Entry[] {
     ...news.getPublishedAlbums().map((a) =>
       entry('Photo Album', a.title, `/news/gallery/${a.slug}`, `${a.date} · ${a.location}`, a.description, a.assets.map((x) => x.caption))),
     ...news.EXTERNAL_GALLERY_ARCHIVES.map((a) => entry('Photo Album', a.title, a.url, `${a.year} · ${a.category}`)),
+    entry('Student Voices', 'Student Voices', VOICES_PATH, VOICES_SUMMARY, 'student stories interviews testimonials videos', VOICES.map((v) => v.name)),
+    entry('Student Voices', 'Share your story', `${VOICES_PATH}#share`, 'Send AASU a video, a photo, a poem or a few lines from your campus'),
+    ...VOICES.map((v) => entry('Student Voices · Video', v.slug === 'day-of-the-african-child' ? 'Day of the African Child: school visit in Accra' : v.name, `${VOICES_PATH}?watch=${v.slug}`, `${v.line} ${v.role}`, VOICE_THEMES.find((t) => t.slug === v.theme)?.label)),
     ...news.YLC_REELS.map((r) => entry('Video', r.title, `${YLC_PATH}?reel=${r.id}#watch`, `YLC reel · ${r.date}`, `@${r.account}`)),
     ...news.INSTAGRAM_REELS.filter((r) => !news.YLC_REELS.includes(r)).map((r) => entry('Video', r.title, r.url, `${r.account} · Reel · ${r.date}`)),
     ...news.PRESS_RESOURCES.map((r) => entry('Media Centre', r.title, r.fileUrl, r.description, `${r.category} ${r.year}`)),
