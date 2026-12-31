@@ -27,6 +27,8 @@ export interface PublicationRecord {
   keywords: string[]
   coverImage?: string
   pdfUrl?: string
+  /** The web version of this publication; its cards open this instead of the details page. */
+  interactiveUrl?: string
   externalUrl?: string
   fileSize?: string
   pageCount?: number
@@ -260,6 +262,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-annual-report-2026',
     slug: 'aasu-annual-report-2026',
+    interactiveUrl: '/annual-report/2026',
     title: 'AASU Annual Report 2026',
     summary:
       'Activities, achievements and lessons of AASU’s seven programme working units within the first year of the CESA 2026–2035 implementation period.',
@@ -279,7 +282,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
     ],
     coverImage: '/images/publications/cover-annual-report-2026.webp',
     pdfUrl: '/documents/aasu-annual-report-2026.pdf',
-    fileSize: '8.0 MB',
+    fileSize: '7.9 MB',
     pageCount: 76,
     version: '2026 Edition',
     approvalStatus: 'published',
@@ -293,6 +296,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-annual-report-2025',
     slug: 'aasu-annual-report-2025',
+    interactiveUrl: '/annual-report/2025',
     title: 'AASU Annual Report 2025',
     summary:
       'Official institutional annual report of the All-Africa Students Union covering 2025 continental programmes, policy representation, partnerships and governance milestones.',
@@ -326,6 +330,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-annual-report-2024',
     slug: 'aasu-annual-report-2024',
+    interactiveUrl: '/annual-report/2024',
     title: 'AASU Annual Report 2024',
     summary:
       'Partnerships to transform education in Africa: the 2024 work of AASU\u2019s seven working groups and its engagement in global education policy.',
@@ -897,6 +902,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-annual-programme-2027',
     slug: 'aasu-2027-annual-programme',
+    interactiveUrl: '/annual-programme/2027',
     title: 'AASU Annual Programme 2027',
     summary:
       'The 2027 annual programme setting out planned continental initiatives, strategic priority activities and institutional milestones for the year of AASU’s 55th anniversary.',

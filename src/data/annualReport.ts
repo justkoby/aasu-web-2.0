@@ -1,8 +1,7 @@
 import report from './annualReport2026.json'
 
 // annualReport2026.json holds the report text from the Word version (30 December 2026), with photos
-// and page numbers from the PDF. The PDF repeats a neighbouring activity's paragraph by mistake in
-// 1.4, 3.3, 4.5 and 6.3, so its text differs there.
+// and page numbers from the PDF (updated 31 December 2026).
 
 /** [file name, width, height] */
 export type ReportImage = [string, number, number]
@@ -266,7 +265,7 @@ export const REPORT_DOWNLOADS = [
   { title: 'Adolescence 360 Report', href: '/documents/aasu-adolescent-360.pdf' },
   { title: 'Toolkit on Greening Skills and Qualifications', href: '/documents/acqf-toolkit-greening-skills.pdf' },
   { title: 'Book of Good Practices', href: '/documents/acqf-book-of-good-practices.pdf' },
-  { title: 'AASU 2027 Annual Programme', href: '/documents/aasu-2027-annual-programme.pdf' },
+  { title: 'Annual Programme 2027 (interactive)', href: '/annual-programme/2027' },
   { title: 'Annual Report 2025 (interactive)', href: '/annual-report/2025' },
   { title: 'Annual Report 2024 (interactive)', href: '/annual-report/2024' },
 ]

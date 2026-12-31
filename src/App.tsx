@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { HomePage } from '@/pages/HomePage'
+import { AnnualProgramme2027Page } from '@/pages/AnnualProgramme2027Page'
 import { SearchPage } from '@/pages/SearchPage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsOfUsePage } from '@/pages/TermsOfUsePage'
@@ -251,6 +252,7 @@ export function App() {
                 element={<StudentSupportPage />}
               />
 
+              <Route path="/annual-programme/2027" element={<AnnualProgramme2027Page />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/terms" element={<TermsOfUsePage />} />

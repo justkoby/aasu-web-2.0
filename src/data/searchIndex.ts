@@ -1,4 +1,5 @@
 import * as about from './about'
+import { activityId, PRIORITIES_2027, PROGRAMME_PATH, PROGRAMME_THEME, PROGRAMME_UNITS, THEME_TEXT } from './annualProgramme2027'
 import { EXECUTIVE_ENGAGEMENTS, REPORT_2026, REPORT_OBJECTIVES, REPORT_PARTNERSHIPS, type AnnualReport } from './annualReport'
 import * as r2026 from './annualReport'
 import * as r2025 from './annualReport2025'
@@ -120,6 +121,12 @@ function buildIndex(): Entry[] {
     ...statements(2025, r2025.STATEMENTS),
     ...statements(2024, r2024.STATEMENTS),
 
+    entry('Annual Programme 2027', 'Annual Programme 2027', PROGRAMME_PATH, PROGRAMME_THEME, THEME_TEXT.map((t) => t.text), PRIORITIES_2027),
+    ...PROGRAMME_UNITS.flatMap((u) =>
+      u.activities.map((a) =>
+        entry(`Annual Programme 2027 · ${u.title}`, a.title, `${PROGRAMME_PATH}#${activityId(a.num)}`, undefined, a.aim, a.plan, a.host, a.format, a.lead, a.partners, a.needs)),
+    ),
+
     entry('About AASU', 'Who We Are', '/about/who-we-are', about.WHO_WE_ARE_DATA.heroSubtitle, about.WHO_WE_ARE_DATA.overviewParagraphs,
       `Vision: ${about.WHO_WE_ARE_DATA.vision}`, `Mission: ${about.WHO_WE_ARE_DATA.mission}`,
       [...about.WHO_WE_ARE_DATA.coreValues, ...about.WHO_WE_ARE_DATA.mandatePillars].map((v) => `${v.title}: ${v.description}`)),
@@ -166,7 +173,7 @@ export function searchGroup({ href, category }: SearchItem): (typeof SEARCH_GROU
   if (category === 'Photo Album' || category === 'Video' || href.startsWith('/news/gallery')) return 'Photos & Videos'
   if (href.startsWith('/news')) return 'News & Statements'
   if (href.startsWith('/events') || category === 'Event') return 'Events'
-  if (href.startsWith('/what-we-do')) return 'Programmes & Priorities'
+  if (href.startsWith('/what-we-do') || href.startsWith('/annual-programme')) return 'Programmes & Priorities'
   if (href.startsWith('/knowledge-hub') || href.startsWith('/documents')) return 'Publications'
   if (href.startsWith('/opportunities') || category === 'Opportunity' || category === 'Pathway') return 'Opportunities'
   if (href.startsWith('/membership')) return 'Membership'
