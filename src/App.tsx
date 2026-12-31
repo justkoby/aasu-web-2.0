@@ -17,10 +17,12 @@ import { WhoWeArePage } from '@/pages/about/WhoWeArePage'
 import { CampaignsAdvocacyPage } from '@/pages/what-we-do/CampaignsAdvocacyPage'
 import { PolicyEngagementPage } from '@/pages/what-we-do/PolicyEngagementPage'
 import { PriorityDetailPage } from '@/pages/what-we-do/PriorityDetailPage'
+import { NelsPage } from '@/pages/what-we-do/NelsPage'
 import { ProgrammesPage } from '@/pages/what-we-do/ProgrammesPage'
 import { ResultsImpactPage } from '@/pages/what-we-do/ResultsImpactPage'
 import { StrategicPrioritiesLandingPage } from '@/pages/what-we-do/StrategicPrioritiesLandingPage'
 import { WhatWeDoLandingPage } from '@/pages/what-we-do/WhatWeDoLandingPage'
+import { YlcPage } from '@/pages/what-we-do/YlcPage'
 import { MemberServicesPage } from '@/pages/membership/MemberServicesPage'
 import { MemberUnionProfilePage } from '@/pages/membership/MemberUnionProfilePage'
 import { MemberUnionsDirectoryPage } from '@/pages/membership/MemberUnionsDirectoryPage'
@@ -42,6 +44,7 @@ import { EventDetailPage } from '@/pages/events/EventDetailPage'
 import { EventsLandingPage } from '@/pages/events/EventsLandingPage'
 import { PastEventsPage } from '@/pages/events/PastEventsPage'
 import { SummitsConferencesPage } from '@/pages/events/SummitsConferencesPage'
+import { GreeningToolkitPage } from '@/pages/knowledge-hub/GreeningToolkitPage'
 import { KnowledgeHubCategoryPage } from '@/pages/knowledge-hub/KnowledgeHubCategoryPage'
 import { KnowledgeHubLandingPage } from '@/pages/knowledge-hub/KnowledgeHubLandingPage'
 import { PublicationDetailPage } from '@/pages/knowledge-hub/PublicationDetailPage'
@@ -96,6 +99,8 @@ export function App() {
                 element={<PriorityDetailPage />}
               />
               <Route path="/what-we-do/programmes" element={<ProgrammesPage />} />
+              <Route path="/what-we-do/programmes/ylc" element={<YlcPage />} />
+              <Route path="/what-we-do/programmes/nels" element={<NelsPage />} />
               <Route
                 path="/what-we-do/campaigns-advocacy"
                 element={<CampaignsAdvocacyPage />}
@@ -252,6 +257,7 @@ export function App() {
                 element={<StudentSupportPage />}
               />
 
+              <Route path="/knowledge-hub/greening-skills-toolkit" element={<GreeningToolkitPage />} />
               <Route path="/annual-programme/2027" element={<AnnualProgramme2027Page />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />

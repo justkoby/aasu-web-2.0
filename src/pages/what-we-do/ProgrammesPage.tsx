@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import { WhatWeDoRelatedNav } from '@/components/layout/WhatWeDoRelatedNav'
 import { Reveal, SectionHeading } from '@/components/ui'
+import { AppLink } from '@/components/ui/AppLink'
 import { PROGRAMMES_CATALOG } from '@/data/whatWeDo'
 import type { ProgrammeBucket } from '@/data/whatWeDo'
 import { cn } from '@/lib/utils'
@@ -124,6 +125,11 @@ export function ProgrammesPage() {
 
                   <div className="mt-5 border-t border-border-subtle pt-4 text-xs font-medium text-ink-muted">
                     {prog.impact}
+                    {prog.href && (
+                      <AppLink href={prog.href} aria-label={`Explore ${prog.title}`} className="mt-3 flex min-h-11 items-center gap-2 font-display text-base font-semibold text-ink hover:text-aasu-red">
+                        Explore the programme <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </AppLink>
+                    )}
                   </div>
                 </div>
               </article>

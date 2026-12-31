@@ -137,6 +137,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-acqf-toolkit-2026',
     slug: 'toolkit-on-greening-skills-and-qualifications-in-africa',
+    interactiveUrl: '/knowledge-hub/greening-skills-toolkit',
     title: 'Toolkit on Greening Skills and Qualifications in Africa',
     summary:
       'A practical stakeholder toolkit developed under the ACQF Pilot II initiative guiding national qualifications authorities, educators and student unions in embedding green skills into African education and training systems.',

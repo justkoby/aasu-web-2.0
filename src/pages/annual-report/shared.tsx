@@ -76,7 +76,7 @@ export function CardCarousel({ title, description, label, children }: { title: s
           </div>
         }
       />
-      <ul ref={track} tabIndex={0} aria-label={`${title}, scrollable`} className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none]">
+      <ul ref={track} tabIndex={0} aria-label={`${title}, scrollable`} className="relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none]">
         {children}
       </ul>
     </>
@@ -86,7 +86,7 @@ export function CardCarousel({ title, description, label, children }: { title: s
 /** Sticky in-page links under the hero. */
 export function SectionNav({ items }: { items: string[][] }) {
   return (
-    <nav aria-label="Report sections" className="sticky top-16 z-30 border-y border-border-subtle bg-surface/95 backdrop-blur-md">
+    <nav aria-label="On this page" className="sticky top-16 z-30 border-y border-border-subtle bg-surface/95 backdrop-blur-md">
       <Container className="flex gap-6 overflow-x-auto [scrollbar-width:none]">
         {items.map(([id, label]) => (
           <a key={id} href={`#${id}`} className="shrink-0 py-3.5 font-display text-sm font-medium text-ink-secondary hover:text-aasu-red focus-visible:-outline-offset-2!">

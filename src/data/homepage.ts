@@ -352,7 +352,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     description:
       'AASU has worked with the European Training Foundation and partners under the African Continental Qualifications Framework initiative to advance discussions on green skills, recognition of qualifications and lifelong learning.',
     ctaLabel: 'Explore the Initiative',
-    href: '/what-we-do/programmes',
+    href: '/knowledge-hub/greening-skills-toolkit',
     image: '/images/web/cfs-panel.webp',
     imageAlt: 'Climate Forward Summit panel on green skills and circular economy in Africa',
     featured: true,
@@ -366,7 +366,7 @@ export const FEATURED_PROGRAMMES: ProgrammeItem[] = [
     description:
       'Through the NELS initiative, AASU and its partners are contributing to the development of student leadership through training, peer learning, research and international cooperation.',
     ctaLabel: 'Discover NELS',
-    href: '/what-we-do/programmes',
+    href: '/what-we-do/programmes/nels',
     image: '/images/web/nels-breakout.webp',
     imageAlt: 'Partners collaborating during the NELS 3rd Strategic Partners Meeting in Ghana',
   },

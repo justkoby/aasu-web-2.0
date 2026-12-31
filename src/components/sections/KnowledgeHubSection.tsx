@@ -55,7 +55,7 @@ export function KnowledgeHubSection() {
               <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg">
                 {/* Framed Original Publication Cover */}
                 <AppLink
-                  href={`/knowledge-hub/publications/${pub.slug}`}
+                  href={pub.interactiveUrl ?? `/knowledge-hub/publications/${pub.slug}`}
                   className="relative flex aspect-[4/3] items-end justify-center overflow-hidden bg-surface-alt px-6 pt-6"
                 >
                   <span className="absolute right-4 top-4 z-10 rounded-full border border-border-subtle bg-surface-card/90 px-2.5 py-0.5 font-display text-[11px] font-bold text-ink backdrop-blur-xs">
@@ -84,7 +84,7 @@ export function KnowledgeHubSection() {
                     </div>
                     <h3 className="mt-2 font-display text-base font-bold leading-snug text-ink">
                       <AppLink
-                        href={`/knowledge-hub/publications/${pub.slug}`}
+                        href={pub.interactiveUrl ?? `/knowledge-hub/publications/${pub.slug}`}
                         className="transition-colors hover:text-aasu-red"
                       >
                         {pub.title}
@@ -94,7 +94,7 @@ export function KnowledgeHubSection() {
 
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-border-subtle pt-3.5 text-xs font-semibold">
                     <AppLink
-                      href={`/knowledge-hub/publications/${pub.slug}`}
+                      href={pub.interactiveUrl ?? `/knowledge-hub/publications/${pub.slug}`}
                       className="inline-flex items-center gap-1.5 font-display text-ink transition-colors hover:text-aasu-red"
                     >
                       <BookOpen
@@ -102,7 +102,7 @@ export function KnowledgeHubSection() {
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
-                      <span>Read Publication</span>
+                      <span>{pub.interactiveUrl ? 'Interactive version' : 'Read Publication'}</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-aasu-red"
                         aria-hidden="true"
