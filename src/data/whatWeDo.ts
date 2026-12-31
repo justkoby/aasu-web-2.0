@@ -59,6 +59,8 @@ export interface ProgrammeCatalogItem {
   impact: string
   image: string
   imageAlt: string
+  /** The programme's own page, if it has one. */
+  href?: string
 }
 
 export type CampaignBucket =
@@ -745,6 +747,23 @@ export const PRIORITY_DETAILS: PriorityDetailRecord[] = [
 
 export const PROGRAMMES_CATALOG: ProgrammeCatalogItem[] = [
   {
+    id: 'youth-leadership-cohort',
+    title: 'Youth Leadership Cohort (YLC)',
+    bucket: 'Flagship Programmes',
+    priorityArea: 'Capacity Building, Skills Development & Employability',
+    summary:
+      'Seven weeks of diplomacy, policy and leadership training for young Africans, ending in a Model United Nations General Assembly.',
+    focusPoints: [
+      'Diplomacy and international affairs',
+      'Governance and public policy',
+      'Youth innovation and social impact',
+    ],
+    impact: 'Over 2,800 applications, 450 admissions and about 300 graduates in 2026.',
+    image: '/images/gallery/youth-leadership-cohort/photo-01.webp',
+    imageAlt: 'Youth Leadership Cohort fellows on stage holding up country placards',
+    href: '/what-we-do/programmes/ylc',
+  },
+  {
     id: 'greening-skills-acqf',
     title: 'Greening Skills and Qualifications in Africa',
     bucket: 'Joint & Collaborative Initiatives',
@@ -775,6 +794,7 @@ export const PROGRAMMES_CATALOG: ProgrammeCatalogItem[] = [
     impact: 'Multiple student leadership cohorts trained and 3rd Strategic Partners Meeting hosted in Ghana.',
     image: '/images/web/nels-breakout.webp',
     imageAlt: 'NELS 3rd Strategic Partners Meeting breakout collaboration in Ghana',
+    href: '/what-we-do/programmes/nels',
   },
   {
     id: 'aasu-inspire-tour',

@@ -1,9 +1,12 @@
 import * as about from './about'
 import { activityId, PRIORITIES_2027, PROGRAMME_PATH, PROGRAMME_THEME, PROGRAMME_UNITS, THEME_TEXT } from './annualProgramme2027'
+import { FOCUS_AREAS, GREEN_SKILLS, ROADMAP, TOOLKIT_CASES, TOOLKIT_INTRO, TOOLKIT_PATH, TOOLKIT_ROLES } from './greeningToolkit'
 import { EXECUTIVE_ENGAGEMENTS, REPORT_2026, REPORT_OBJECTIVES, REPORT_PARTNERSHIPS, type AnnualReport } from './annualReport'
 import * as r2026 from './annualReport'
 import * as r2025 from './annualReport2025'
 import * as r2024 from './annualReport2024'
+import { NELS_FAQ, NELS_JOURNEY, NELS_PARTNERS, NELS_PATH, NELS_RECOGNITION, NELS_SUMMARY, NELS_TERMS, NELS_VOICES } from './nels'
+import { YLC_FUNNEL, YLC_NEXT, YLC_PARTNERS, YLC_PATH, YLC_SUMMARY, YLC_TRACKS, YLC_WEEKS } from './ylc'
 import { DEPARTMENTAL_CONTACTS, PARTNERSHIP_TRACKS, SECRETARIAT_CONTACT, STUDENT_RIGHTS_GUIDANCE } from './contact'
 import { getPublishedEvents } from './events'
 import { VERIFIED_OPPORTUNITIES } from './homepage'
@@ -32,9 +35,10 @@ interface Entry extends SearchItem {
   hay: [string, string, string[]]
 }
 
-/** Lower case, no accents or apostrophes, other punctuation as spaces, "clean-up" as "cleanup", with a space at each end. */
+/** Lower case, no accents or apostrophes, other punctuation as spaces, "clean-up" as "cleanup", YLC and MUN spelled out, with a space at each end. */
 const normalise = (s: string) =>
-  ` ${s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\bclean up/g, 'cleanup').trim()} `
+  ` ${s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\bclean up/g, 'cleanup')
+    .replace(/\bylc\b/g, 'youth leadership cohort').replace(/\bmun\b|\bmodel un\b/g, 'model united nations').trim()} `
 
 const STOP_WORDS = new Set('a an the of in on at to for and or by with is are was were what how who when where about'.split(' '))
 
@@ -73,7 +77,17 @@ function buildIndex(): Entry[] {
     list.map((s) => entry(`Annual Report ${year} · Statement`, s.title, `/annual-report/${year}#statements`, `${s.tag} · ${s.date} ${year}`))
 
   return [
-    ...PROGRAMMES_CATALOG.map((p) => entry('Programme', p.title, `/what-we-do/programmes#${p.id}`, p.summary, p.focusPoints, p.impact, p.priorityArea)),
+    // The pages themselves come first, so they win ties; the catalogue's copies of the same page are dropped as duplicates
+    entry('YLC', 'Youth Leadership Cohort (YLC)', YLC_PATH, YLC_SUMMARY, YLC_FUNNEL.map((f) => `${f.prefix ?? ''}${f.value.toLocaleString('en')}${f.suffix ?? ''} ${f.label}`), `Run by AASU with ${YLC_PARTNERS.join(', ')}`),
+    entry('NELS', 'Next Level Skills for Student Leaders (NELS)', NELS_PATH, NELS_SUMMARY, 'NELS dates and registration', `NELS partners: ${NELS_PARTNERS.map((p) => p.name).join(', ')}`),
+    entry('NELS', 'What you earn with NELS', `${NELS_PATH}#recognition`, NELS_RECOGNITION.map((r) => `${r.title} ${r.text}`).join(' ')),
+    ...PROGRAMMES_CATALOG.map((p) => entry('Programme', p.title, p.href ?? `/what-we-do/programmes#${p.id}`, p.summary, p.focusPoints, p.impact, p.priorityArea)),
+    entry('Youth Leadership Cohort', 'Seven weeks of YLC', `${YLC_PATH}#weeks`, YLC_SUMMARY, YLC_WEEKS.map((w) => `${w.title}: ${w.text}`)),
+    ...YLC_TRACKS.map((t) => entry('Youth Leadership Cohort · Track', t.title, `${YLC_PATH}?track=${t.slug}#tracks`, undefined, t.explore.join(', '), t.careers.join(', '))),
+    entry('Youth Leadership Cohort', 'Join the 2027 cohort', `${YLC_PATH}#next`, YLC_NEXT.map((n) => `${n.what}: ${n.when}`).join(' · ')),
+    ...NELS_TERMS.flatMap((t) => t.topics.map((x) => entry('NELS · Topic', x.title, `${NELS_PATH}?term=${t.slug}#topics`, x.text))),
+    ...NELS_VOICES.map((v) => entry('Video', `NELS: ${v.title}`, `${NELS_PATH}#voices`, `${v.who}, ${v.role}`)),
+    entry('NELS', 'NELS questions and answers', `${NELS_PATH}#questions`, NELS_SUMMARY, NELS_FAQ.map((f) => `${f.q} ${f.a}`), NELS_JOURNEY.map((j) => `${j.when}: ${j.title}. ${j.text}`)),
     ...CAMPAIGNS_DATA.map((c) => entry('Campaign', c.title, `/what-we-do/campaigns-advocacy#${c.id}`, c.summary, c.keyFocus, c.bucket)),
     ...PRIORITY_DETAILS.map((p) =>
       entry('Strategic Priority', p.title, `/what-we-do/strategic-priorities/${p.slug}`, p.overview, p.objectives,
@@ -90,7 +104,8 @@ function buildIndex(): Entry[] {
     ...news.getPublishedAlbums().map((a) =>
       entry('Photo Album', a.title, `/news/gallery/${a.slug}`, `${a.date} · ${a.location}`, a.description, a.assets.map((x) => x.caption))),
     ...news.EXTERNAL_GALLERY_ARCHIVES.map((a) => entry('Photo Album', a.title, a.url, `${a.year} · ${a.category}`)),
-    ...news.INSTAGRAM_REELS.map((r) => entry('Video', r.title, r.url, `${r.account} · ${r.date}`)),
+    ...news.YLC_REELS.map((r) => entry('Video', r.title, `${YLC_PATH}?reel=${r.id}#watch`, `YLC reel · ${r.date}`, `@${r.account}`)),
+    ...news.INSTAGRAM_REELS.filter((r) => !news.YLC_REELS.includes(r)).map((r) => entry('Video', r.title, r.url, `${r.account} · Reel · ${r.date}`)),
     ...news.PRESS_RESOURCES.map((r) => entry('Media Centre', r.title, r.fileUrl, r.description, `${r.category} ${r.year}`)),
     ...news.BRAND_LOGO_DOWNLOADS.map((b) => entry('Media Centre', b.title, '/news/media-centre', b.description)),
 
@@ -121,6 +136,15 @@ function buildIndex(): Entry[] {
     ...statements(2025, r2025.STATEMENTS),
     ...statements(2024, r2024.STATEMENTS),
 
+    entry('Greening Skills Toolkit', 'Greening Skills Toolkit: interactive version', TOOLKIT_PATH, 'Guidance by role, case studies, focus areas and a roadmap you can tick off', TOOLKIT_INTRO),
+    entry('Greening Skills Toolkit', 'What are green skills?', `${TOOLKIT_PATH}#green-skills`, GREEN_SKILLS.definition, GREEN_SKILLS.types.map((t) => t.text), GREEN_SKILLS.qualifications),
+    ...TOOLKIT_ROLES.flatMap((r) =>
+      r.guidelines.map((g, i) =>
+        entry(`Greening Skills Toolkit · ${r.label}`, g.title, `${TOOLKIT_PATH}?role=${r.slug}&guideline=${i + 1}#guidance`, undefined, g.what, g.actions, g.why, g.challenges, g.solutions)),
+    ),
+    ...TOOLKIT_CASES.map((c) => entry('Greening Skills Toolkit · Case study', `${c.name}, ${c.country}`, `${TOOLKIT_PATH}#cases`, undefined, c.text)),
+    ...FOCUS_AREAS.map((f, i) => entry('Greening Skills Toolkit · Focus area', f.title, `${TOOLKIT_PATH}?focus=${i + 1}#focus`, undefined, f.purpose, f.blocks.map((b) => [b.title, b.items]), f.impact)),
+    ...ROADMAP.map((s, i) => entry('Greening Skills Toolkit · Roadmap', `Step ${i + 1}: ${s.title}`, `${TOOLKIT_PATH}#step-${i + 1}`, undefined, s.tasks.map((t) => [t.title, t.intro, t.items, t.outro]))),
     entry('Annual Programme 2027', 'Annual Programme 2027', PROGRAMME_PATH, PROGRAMME_THEME, THEME_TEXT.map((t) => t.text), PRIORITIES_2027),
     ...PROGRAMME_UNITS.flatMap((u) =>
       u.activities.map((a) =>
@@ -158,7 +182,7 @@ function buildIndex(): Entry[] {
 
 let index: Entry[] | undefined
 
-export const SUGGESTED_QUERIES = ['Education Financing', 'Green Skills', 'Student Rights', 'NELS', 'Annual Report']
+export const SUGGESTED_QUERIES = ['Education Financing', 'Green Skills', 'Student Rights', 'NELS', 'YLC', 'Annual Report']
 
 export const searchPath = (query: string) => `/search?q=${encodeURIComponent(query)}`
 

@@ -152,6 +152,16 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
             description: 'Flagship, ongoing, completed and joint initiatives',
           },
           {
+            label: 'Youth Leadership Cohort (YLC)',
+            href: '/what-we-do/programmes/ylc',
+            description: 'Seven weeks of diplomacy, policy and leadership training',
+          },
+          {
+            label: 'Next Level Skills (NELS)',
+            href: '/what-we-do/programmes/nels',
+            description: 'Free live training for student leaders in Africa and Europe',
+          },
+          {
             label: 'Campaigns & Advocacy',
             href: '/what-we-do/campaigns-advocacy',
             description: 'Student rights, welfare and education policy advocacy',
@@ -322,12 +332,11 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     ],
     featured: [
       {
-        tag: '2026 Toolkit · PDF',
+        tag: '2026 Toolkit · Interactive',
         title: 'Toolkit on Greening Skills and Qualifications in Africa',
         description:
           'Developed by AASU and partners under the African Continental Qualifications Framework.',
-        href: '/documents/acqf-toolkit-greening-skills.pdf',
-        external: true,
+        href: '/knowledge-hub/greening-skills-toolkit',
       },
     ],
   },
@@ -386,12 +395,11 @@ export const DISCOVERY_FEATURED: MegaMenuFeaturedCard[] = [
     href: '/news/innovating-education-africa-2026-debate',
   },
   {
-    tag: '2026 Publication · PDF',
+    tag: '2026 Publication · Interactive',
     title: 'Toolkit on Greening Skills and Qualifications in Africa',
     description:
       'Read the official ACQF & AASU resource supporting sustainable education and qualification systems across Africa.',
-    href: '/documents/acqf-toolkit-greening-skills.pdf',
-    external: true,
+    href: '/knowledge-hub/greening-skills-toolkit',
   },
   {
     tag: 'Official Statement · PR.SG.26.017',

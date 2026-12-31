@@ -1106,8 +1106,48 @@ function buildAlbumAssets(
   })
 }
 
+const YLC_PHOTO_ALTS = [
+  'Fellows on stage holding up country placards',
+  'Fellows cheering on stage with placards in the air',
+  'Three fellows holding United Nations and Mozambique placards',
+  'Three fellows wearing Youth Leadership Cohort stoles',
+  'A fellow taking a selfie with the crowd',
+  'Group photo of fellows on stage',
+  'Two fellows smiling in the audience',
+  'A delegate for Jamaica seated in the assembly hall',
+  'Fellows posing together in front of the cohort banner',
+  'A speaker addressing the hall with a microphone',
+  'A fellow receiving a certificate on stage',
+  'A graduate wearing a kente stole over a turquoise dress',
+  'A graduate wearing a kente stole',
+  'Three fellows smiling together',
+  'Four fellows in suits, one wearing a graduation stole',
+  'A graduate in a kente stole beside the cohort banner',
+  'Fellows arriving at the registration desk',
+  'The registration team welcoming a fellow',
+]
+
 // Curated Photo & Event Albums strictly from reliably identified local AASU event folders
 export const MEDIA_ALBUMS: MediaAlbumRecord[] = [
+  {
+    slug: 'youth-leadership-cohort',
+    status: 'published',
+    title: 'Youth Leadership Cohort 2026',
+    category: 'Capacity Building',
+    date: 'October 2026',
+    location: 'Accra, Ghana',
+    description:
+      'Fellows of the first Youth Leadership Cohort at their Model United Nations General Assembly and graduation.',
+    coverThumb: '/images/gallery/youth-leadership-cohort/photo-01-thumb.webp',
+    coverFull: '/images/gallery/youth-leadership-cohort/photo-01.webp',
+    coverAlt: 'Youth Leadership Cohort fellows on stage holding up country placards',
+    assets: buildAlbumAssets(
+      'youth-leadership-cohort',
+      YLC_PHOTO_ALTS.length,
+      'Youth Leadership Cohort 2026',
+      'Accra, Ghana',
+    ).map((asset, i) => ({ ...asset, alt: YLC_PHOTO_ALTS[i] })),
+  },
   {
     slug: 'leader-shift-summit',
     status: 'published',
@@ -1275,8 +1315,22 @@ export interface InstagramReel {
   thumbnail: string
 }
 
-// Newest first. Cards link out to Instagram; thumbnails are saved locally because Instagram's image links expire.
+// Youth Leadership Cohort reels, strongest first. The homepage shows the first four, the YLC page all of them.
+export const YLC_REELS: InstagramReel[] = [
+  { id: 'De7LgV_OU5u', title: 'Graduation Day: The Highlights', account: 'theyouthleadershipcohort', date: '25 October 2026', url: 'https://www.instagram.com/reel/De7LgV_OU5u/', thumbnail: '/images/videos/ig-De7LgV_OU5u.webp' },
+  { id: 'De7dxMTuWSp', title: 'Model UN from the ECOSOC Chair’s Seat', account: 'theyouthleadershipcohort', date: '25 October 2026', url: 'https://www.instagram.com/reel/De7dxMTuWSp/', thumbnail: '/images/videos/ig-De7dxMTuWSp.webp' },
+  { id: 'DfRuNQROU0N', title: 'Hear It from the Delegates', account: 'theyouthleadershipcohort', date: '3 November 2026', url: 'https://www.instagram.com/reel/DfRuNQROU0N/', thumbnail: '/images/videos/ig-DfRuNQROU0N.webp' },
+  { id: 'DeeatoNu-Qz', title: 'Meet the UNHRC', account: 'theyouthleadershipcohort', date: '14 October 2026', url: 'https://www.instagram.com/reel/DeeatoNu-Qz/', thumbnail: '/images/videos/ig-DeeatoNu-Qz.webp' },
+  { id: 'DehFJ-fO78X', title: 'Meet the ECOSOC', account: 'theyouthleadershipcohort', date: '15 October 2026', url: 'https://www.instagram.com/reel/DehFJ-fO78X/', thumbnail: '/images/videos/ig-DehFJ-fO78X.webp' },
+  { id: 'DfWaaxBuZIt', title: 'The Conversation Continues', account: 'theyouthleadershipcohort', date: '5 November 2026', url: 'https://www.instagram.com/reel/DfWaaxBuZIt/', thumbnail: '/images/videos/ig-DfWaaxBuZIt.webp' },
+  { id: 'DemnG4WOJPY', title: 'Spotlight on Cohort Members', account: 'theyouthleadershipcohort', date: '17 October 2026', url: 'https://www.instagram.com/reel/DemnG4WOJPY/', thumbnail: '/images/videos/ig-DemnG4WOJPY.webp' },
+  { id: 'DeXbRfPu8eO', title: 'Training Highlights: UNHRC in Action', account: 'theyouthleadershipcohort', date: '11 October 2026', url: 'https://www.instagram.com/reel/DeXbRfPu8eO/', thumbnail: '/images/videos/ig-DeXbRfPu8eO.webp' },
+  { id: 'DgIapO0tL6j', title: 'Priscilla Atta Peters on Leading with Purpose', account: 'priscilla_atta_peters', date: '24 November 2026', url: 'https://www.instagram.com/reel/DgIapO0tL6j/', thumbnail: '/images/videos/ig-DgIapO0tL6j.webp' },
+]
+
+// Cards play Instagram's own embed; thumbnails are saved locally because Instagram's image links expire.
 export const INSTAGRAM_REELS: InstagramReel[] = [
+  ...YLC_REELS.slice(0, 4),
   { id: 'DgfDDghtGas', title: 'African Youth Gender & Climate Conference 2026', account: 'aygccofficial', date: '3 December 2026', url: 'https://www.instagram.com/reel/DgfDDghtGas/', thumbnail: '/images/videos/ig-DgfDDghtGas.webp' },
   { id: 'DeROWznNlAG', title: 'AASU Joins the Reformation Community Leadership Summit, Nairobi', account: 'aasu_1972', date: '9 October 2026', url: 'https://www.instagram.com/reel/DeROWznNlAG/', thumbnail: '/images/videos/ig-DeROWznNlAG.webp' },
   { id: 'DeHH14st3oz', title: 'Youth-Led Climate Action: Eco Ambassadors Workshop 2026', account: 'aasu_1972', date: '5 October 2026', url: 'https://www.instagram.com/reel/DeHH14st3oz/', thumbnail: '/images/videos/ig-DeHH14st3oz.webp' },

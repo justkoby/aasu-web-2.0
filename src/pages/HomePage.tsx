@@ -10,6 +10,7 @@ import {
   ProgrammesSection,
   StrategicPrioritiesSection,
   VideosSection,
+  YlcSection,
 } from '@/components/sections'
 
 export function HomePage() {
@@ -17,6 +18,7 @@ export function HomePage() {
     <>
       <AnniversaryHero />
       <AtAGlanceSection />
+      <YlcSection />
       <AnnualReportSection />
       <StrategicPrioritiesSection />
       <MembershipSection />

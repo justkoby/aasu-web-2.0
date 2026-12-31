@@ -183,3 +183,25 @@ html.dark {
     transform: scaleX(1);
   }
 }
+
+/* PhotoDrift: each track holds its photos twice, so half its length is one full loop */
+@keyframes photo-drift-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes photo-drift-y {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-drift-x {
+    animation: photo-drift-x linear infinite;
+  }
+  .photo-drift-y {
+    animation: photo-drift-y linear infinite;
+  }
+}
