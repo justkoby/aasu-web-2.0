@@ -312,6 +312,7 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { label: 'Knowledge Hub Overview', href: '/knowledge-hub' },
           { label: 'Research & Policy Papers', href: '/knowledge-hub/research' },
           { label: 'Annual Report 2026', href: '/annual-report/2026' },
+          { label: 'Annual Report 2025', href: '/annual-report/2025' },
           { label: 'Reports & Annual Reports', href: '/knowledge-hub/reports' },
           { label: 'Policy Briefs & Position Papers', href: '/knowledge-hub/policy-briefs' },
           { label: 'Toolkits & Guides', href: '/knowledge-hub/resources' },

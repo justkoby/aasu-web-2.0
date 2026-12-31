@@ -13,12 +13,13 @@ export interface ReportEngagement {
   page: number
   summary: string[]
   reachLabel: string
-  reach?: string
-  outcomes?: string
+  reach?: string | string[]
+  outcomes?: string | string[]
+  lessons?: string[]
   evidence?: string
   partners?: string
   partnersImage?: ReportImage
-  people?: { label: string; text: string }
+  people?: { label: string; text: string | string[] }
   images: ReportImage[]
 }
 
@@ -40,6 +41,17 @@ export interface ReportUnit {
   stats: ReportStat[]
 }
 
+/** What the shared unit page needs to know about one year's report. */
+export interface AnnualReport {
+  year: number
+  path: string
+  pdf: string
+  unitNoun: string
+  units: ReportUnit[]
+  engagements: ReportEngagement[]
+  image: (name: string) => string
+}
+
 export const REPORT_PATH = '/annual-report/2026'
 export const REPORT_PDF = '/documents/aasu-annual-report-2026.pdf'
 export const REPORT_COVER = '/images/publications/cover-annual-report-2026.webp'
@@ -51,7 +63,6 @@ const ENGAGEMENTS = report.engagements as unknown as ReportEngagement[]
 export const ENGAGEMENT_COUNT = ENGAGEMENTS.length
 export const engagementsFor = (unit: ReportUnit) =>
   ENGAGEMENTS.filter((e) => e.num.startsWith(`${unit.number}.`))
-export const engagementId = (num: string) => `activity-${num.replace('.', '-')}`
 
 export const REPORT_UNITS: ReportUnit[] = [
   {
@@ -159,6 +170,16 @@ export const REPORT_UNITS: ReportUnit[] = [
   },
 ]
 
+export const REPORT_2026: AnnualReport = {
+  year: 2026,
+  path: REPORT_PATH,
+  pdf: REPORT_PDF,
+  unitNoun: 'unit',
+  units: REPORT_UNITS,
+  engagements: ENGAGEMENTS,
+  image: reportImage,
+}
+
 export const REPORT_HIGHLIGHTS: { label: string; note?: string; stats: ReportStat[] }[] = [
   {
     label: 'Learning & leadership',
@@ -245,4 +266,5 @@ export const REPORT_DOWNLOADS = [
   { title: 'Toolkit on Greening Skills and Qualifications', href: '/documents/acqf-toolkit-greening-skills.pdf' },
   { title: 'Book of Good Practices', href: '/documents/acqf-book-of-good-practices.pdf' },
   { title: 'AASU 2027 Annual Programme', href: '/documents/aasu-2027-annual-programme.pdf' },
+  { title: 'Annual Report 2025 (interactive)', href: '/annual-report/2025' },
 ]

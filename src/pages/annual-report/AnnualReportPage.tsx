@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ChevronDown, Download, Handshake, Megaphone, MessagesSquare, Sprout, Users } from 'lucide-react'
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, Download, Handshake, Megaphone, MessagesSquare, Sprout, Users } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
-import { AnimatedStatCounter } from '@/components/membership/AnimatedStatCounter'
 import { Button, Reveal, SectionHeading } from '@/components/ui'
 import { AppLink } from '@/components/ui/AppLink'
 import {
@@ -21,11 +20,11 @@ import {
   REPORT_UNITS,
   engagementsFor,
   reportImage,
-  type ReportStat,
 } from '@/data/annualReport'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { AASU_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
+import { CardCarousel, ReadMore, ScrollQuote, SectionNav, Stat } from './shared'
 
 const NAV = [
   ['foreword', 'Foreword'],
@@ -43,55 +42,6 @@ const QUOTE =
   'Students must be recognised not simply as recipients of educational reforms, but as partners in their design, implementation and accountability.'
 
 const OBJECTIVE_ICONS = [Megaphone, MessagesSquare, Users, Sprout, Handshake]
-
-function Stat({ stat, className }: { stat: ReportStat; className?: string }) {
-  return (
-    <span className={cn('block font-display font-semibold tracking-tight tabular-nums', className)}>
-      {stat.prefix}
-      <AnimatedStatCounter value={stat.value} suffix={stat.suffix} grouped />
-    </span>
-  )
-}
-
-function ReadMore({ label, paragraphs }: { label: string; paragraphs: string[] }) {
-  return (
-    <details className="group">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-3 font-display text-sm font-semibold [&::-webkit-details-marker]:hidden">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-aasu-red text-white">
-          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-        </span>
-        {label}
-      </summary>
-      <div className="mt-6 max-w-prose space-y-4 text-base leading-relaxed opacity-90">
-        {paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
-    </details>
-  )
-}
-
-function QuoteWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.3, 1])
-  return <motion.span style={{ opacity }}>{word} </motion.span>
-}
-
-/** Quote whose words light up as it scrolls into view. */
-function ScrollQuote() {
-  const ref = useRef<HTMLQuoteElement>(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
-  const words = QUOTE.split(' ')
-  return (
-    <blockquote ref={ref} className="font-display text-2xl font-medium leading-snug sm:text-3xl lg:text-[2.6rem] lg:leading-[1.2]">
-      {reduced
-        ? QUOTE
-        : words.map((w, i) => (
-            <QuoteWord key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-          ))}
-    </blockquote>
-  )
-}
 
 function Hero() {
   const reduced = useReducedMotion()
@@ -252,26 +202,14 @@ function Units() {
 }
 
 function ExecutiveEngagements() {
-  const track = useRef<HTMLUListElement>(null)
-  const move = (dir: number) =>
-    track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' })
   return (
     <section id="executive" className="scroll-mt-28 bg-surface py-16 lg:py-24">
       <Container>
-        <SectionHeading
+        <CardCarousel
           title="Executive engagements"
+          label="engagements"
           description="AASU executives advanced the Union’s representative mandate through diplomatic engagement, policy advocacy, institutional partnerships and regional student leadership."
-          action={
-            <div className="flex gap-2">
-              {([[-1, 'Previous engagements', ArrowLeft], [1, 'Next engagements', ArrowRight]] as const).map(([dir, label, Icon]) => (
-                <button key={label} type="button" aria-label={label} onClick={() => move(dir)} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-border-subtle text-ink hover:border-ink">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          }
-        />
-        <ul ref={track} tabIndex={0} aria-label="Executive engagements, scrollable" className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none]">
+        >
           {EXECUTIVE_ENGAGEMENTS.map((e) => (
             <li key={e.title} className="w-[82%] shrink-0 snap-start sm:w-[340px]">
               {e.image && <img src={reportImage(e.image)} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-2xl bg-surface-alt object-cover object-top" />}
@@ -282,7 +220,7 @@ function ExecutiveEngagements() {
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{e.text}</p>
             </li>
           ))}
-        </ul>
+        </CardCarousel>
       </Container>
     </section>
   )
@@ -298,15 +236,7 @@ export function AnnualReportPage() {
     <>
       <Hero />
 
-      <nav aria-label="Report sections" className="sticky top-16 z-30 border-y border-border-subtle bg-surface/95 backdrop-blur-md">
-        <Container className="flex gap-6 overflow-x-auto [scrollbar-width:none]">
-          {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="shrink-0 py-3.5 font-display text-sm font-medium text-ink-secondary hover:text-aasu-red focus-visible:-outline-offset-2!">
-              {label}
-            </a>
-          ))}
-        </Container>
-      </nav>
+      <SectionNav items={NAV} />
 
       {/* Foreword */}
       <section id="foreword" className="scroll-mt-28 bg-[#6b0c13] text-white">
@@ -320,7 +250,7 @@ export function AnnualReportPage() {
           </figure>
           <div className="flex flex-col justify-center">
             <h2 className="mb-6 font-display text-lg font-medium text-white/85">Foreword from the Secretary-General</h2>
-            <ScrollQuote />
+            <ScrollQuote quote={QUOTE} />
             <p className="mb-8 mt-8 max-w-prose text-base leading-relaxed text-white/90">{FOREWORD[0]}</p>
             <ReadMore label="Read the full foreword" paragraphs={FOREWORD.slice(1)} />
           </div>
@@ -465,14 +395,17 @@ export function AnnualReportPage() {
             </span>
           </AppLink>
           <ul className="grid content-start gap-x-10 sm:grid-cols-2">
-            {REPORT_DOWNLOADS.map((d) => (
+            {REPORT_DOWNLOADS.map((d) => {
+              const Icon = d.href.endsWith('.pdf') ? Download : ArrowRight
+              return (
               <li key={d.href} className="border-b border-current/15">
                 <AppLink href={d.href} className="flex items-center justify-between gap-4 py-4 text-sm font-medium hover:underline">
                   {d.title}
-                  <Download className="h-4 w-4 shrink-0 text-aasu-red dark:text-[#ff8f88]" aria-hidden="true" />
+                  <Icon className="h-4 w-4 shrink-0 text-aasu-red dark:text-[#ff8f88]" aria-hidden="true" />
                 </AppLink>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </Container>
       </section>

@@ -48,6 +48,9 @@ import { OpportunitiesLandingPage } from '@/pages/opportunities/OpportunitiesLan
 import { OpportunityDetailPage } from '@/pages/opportunities/OpportunityDetailPage'
 import { ContactPage } from '@/pages/contact/ContactPage'
 import { PartnerWithAasuPage } from '@/pages/contact/PartnerWithAasuPage'
+import { REPORT_2026 } from '@/data/annualReport'
+import { REPORT_2025 } from '@/data/annualReport2025'
+import { AnnualReport2025Page } from '@/pages/annual-report/AnnualReport2025Page'
 import { AnnualReportPage } from '@/pages/annual-report/AnnualReportPage'
 import { AnnualReportUnitPage } from '@/pages/annual-report/AnnualReportUnitPage'
 import { StudentSupportPage } from '@/pages/contact/StudentSupportPage'
@@ -194,9 +197,11 @@ export function App() {
                 element={<PublicationDetailPage />}
               />
 
-              {/* Annual Report microsite */}
+              {/* Annual Report microsites */}
               <Route path="/annual-report/2026" element={<AnnualReportPage />} />
-              <Route path="/annual-report/2026/:unit" element={<AnnualReportUnitPage />} />
+              <Route path="/annual-report/2026/:unit" element={<AnnualReportUnitPage report={REPORT_2026} />} />
+              <Route path="/annual-report/2025" element={<AnnualReport2025Page />} />
+              <Route path="/annual-report/2025/:unit" element={<AnnualReportUnitPage report={REPORT_2025} />} />
 
               {/* Opportunities */}
               <Route

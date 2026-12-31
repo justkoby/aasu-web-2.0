@@ -2,19 +2,12 @@ import { Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronRight, FileText } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { AppLink } from '@/components/ui/AppLink'
-import {
-  REPORT_PATH,
-  REPORT_PDF,
-  REPORT_UNITS,
-  engagementId,
-  engagementsFor,
-  reportImage,
-  type ReportEngagement,
-  type ReportUnit,
-} from '@/data/annualReport'
+import type { AnnualReport, ReportEngagement, ReportUnit } from '@/data/annualReport'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
-function Activity({ item, color }: { item: ReportEngagement; color: string }) {
+const engagementId = (num: string) => `activity-${num.replace('.', '-')}`
+
+function Activity({ item, color, report }: { item: ReportEngagement; color: string; report: AnnualReport }) {
   return (
     <article id={engagementId(item.num)} className="scroll-mt-24 border-t border-border-subtle py-12 first:border-t-0 first:pt-0 lg:py-16">
       <h2 className="flex items-start gap-4 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
@@ -28,7 +21,7 @@ function Activity({ item, color }: { item: ReportEngagement; color: string }) {
           {item.images.map(([name, w, h], i) => (
             <img
               key={name}
-              src={reportImage(name)}
+              src={report.image(name)}
               width={w}
               height={h}
               alt={`${item.title}, photo ${i + 1} of ${item.images.length}`}
@@ -48,17 +41,28 @@ function Activity({ item, color }: { item: ReportEngagement; color: string }) {
       </div>
 
       <dl className="mt-8 grid gap-6 rounded-2xl bg-surface-alt p-6 sm:p-8 md:grid-cols-2">
-        {[
+        {([
           [item.reachLabel, item.reach],
           ['Programme evidence discussed', item.evidence],
-          ['Outcomes and lessons', item.outcomes],
+          [item.lessons ? 'Key outcomes' : 'Outcomes and lessons', item.outcomes],
+          ['Lessons', item.lessons],
           [item.people?.label, item.people?.text],
           ['Partners', item.partnersImage ? undefined : item.partners],
-        ].map(([label, text]) =>
+        ] as [string | undefined, string | string[] | undefined][]).map(([label, text]) =>
           text ? (
             <div key={label}>
               <dt className="font-display font-bold text-ink">{label}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{text}</dd>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                {Array.isArray(text) ? (
+                  <ul className="list-disc space-y-2 pl-4">
+                    {text.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  text
+                )}
+              </dd>
             </div>
           ) : null,
         )}
@@ -68,7 +72,7 @@ function Activity({ item, color }: { item: ReportEngagement; color: string }) {
             {item.partners && <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{item.partners}</dd>}
             <dd className="mt-4 rounded-xl bg-white p-4">
               <img
-                src={reportImage(item.partnersImage[0])}
+                src={report.image(item.partnersImage[0])}
                 width={item.partnersImage[1]}
                 height={item.partnersImage[2]}
                 alt=""
@@ -81,19 +85,19 @@ function Activity({ item, color }: { item: ReportEngagement; color: string }) {
         )}
       </dl>
 
-      <a href={`${REPORT_PDF}#page=${item.page}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink-secondary hover:text-ink hover:underline">
+      <a href={`${report.pdf}#page=${item.page}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink-secondary hover:text-ink hover:underline">
         <FileText className="h-4 w-4" aria-hidden="true" /> See this in the PDF, page {item.page}
       </a>
     </article>
   )
 }
 
-function UnitReport({ unit }: { unit: ReportUnit }) {
-  usePageMeta(`${unit.title}, Annual Report 2026`, unit.intro)
-  const items = engagementsFor(unit)
-  const index = REPORT_UNITS.indexOf(unit)
-  const prev = REPORT_UNITS[index - 1]
-  const next = REPORT_UNITS[index + 1]
+function UnitReport({ unit, report }: { unit: ReportUnit; report: AnnualReport }) {
+  usePageMeta(`${unit.title}, Annual Report ${report.year}`, unit.intro)
+  const items = report.engagements.filter((e) => e.num.startsWith(`${unit.number}.`))
+  const index = report.units.indexOf(unit)
+  const prev = report.units[index - 1]
+  const next = report.units[index + 1]
 
   return (
     <>
@@ -101,7 +105,7 @@ function UnitReport({ unit }: { unit: ReportUnit }) {
         <div className="lg:grid lg:grid-cols-[1.3fr_1fr]">
           <div className="px-4 pb-12 pt-28 sm:px-6 lg:pb-16 lg:pl-8 lg:pr-14 lg:pt-36 xl:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-white/85">
-              <AppLink href={REPORT_PATH} className="hover:underline">Annual Report 2026</AppLink>
+              <AppLink href={report.path} className="hover:underline">Annual Report {report.year}</AppLink>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span aria-current="page">{unit.title}</span>
             </nav>
@@ -117,7 +121,7 @@ function UnitReport({ unit }: { unit: ReportUnit }) {
             </dl>
           </div>
           <div className="relative h-80 sm:h-[28rem] lg:h-auto">
-            <img src={reportImage(unit.image)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+            <img src={report.image(unit.image)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -125,7 +129,7 @@ function UnitReport({ unit }: { unit: ReportUnit }) {
       <section className="bg-surface py-12 lg:py-20">
         <Container className={items.length > 1 ? 'grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-16' : undefined}>
           {items.length > 1 && (
-            <nav aria-label="Activities in this unit" className="self-start lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+            <nav aria-label="Activities in this section" className="self-start lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
               <ol className="divide-y divide-border-subtle border-y border-border-subtle">
                 {items.map((e) => (
                   <li key={e.num}>
@@ -140,19 +144,19 @@ function UnitReport({ unit }: { unit: ReportUnit }) {
           )}
           <div className="min-w-0">
             {items.map((e) => (
-              <Activity key={e.num} item={e} color={unit.color} />
+              <Activity key={e.num} item={e} color={unit.color} report={report} />
             ))}
           </div>
         </Container>
       </section>
 
-      <nav aria-label="Other working units" className="grid text-white sm:grid-cols-2">
+      <nav aria-label="Other sections of the report" className="grid text-white sm:grid-cols-2">
         {[prev, next].map((u, i) =>
           u ? (
-            <AppLink key={u.slug} href={`${REPORT_PATH}/${u.slug}`} style={{ backgroundColor: u.color }} className={`flex items-center gap-5 px-6 py-10 hover:brightness-110 lg:px-12 ${i ? 'justify-end text-right sm:col-start-2' : ''}`}>
+            <AppLink key={u.slug} href={`${report.path}/${u.slug}`} style={{ backgroundColor: u.color }} className={`flex items-center gap-5 px-6 py-10 hover:brightness-110 lg:px-12 ${i ? 'justify-end text-right sm:col-start-2' : ''}`}>
               {i === 0 && <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />}
               <span>
-                <span className="block text-sm text-white/85">{i ? 'Next unit' : 'Previous unit'}</span>
+                <span className="block text-sm text-white/85">{i ? 'Next' : 'Previous'} {report.unitNoun}</span>
                 <span className="mt-1 block font-display text-lg font-semibold">{u.title}</span>
               </span>
               {i === 1 && <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />}
@@ -164,8 +168,8 @@ function UnitReport({ unit }: { unit: ReportUnit }) {
   )
 }
 
-export function AnnualReportUnitPage() {
+export function AnnualReportUnitPage({ report }: { report: AnnualReport }) {
   const { unit: slug } = useParams()
-  const unit = REPORT_UNITS.find((u) => u.slug === slug)
-  return unit ? <UnitReport key={unit.slug} unit={unit} /> : <Navigate to={REPORT_PATH} replace />
+  const unit = report.units.find((u) => u.slug === slug)
+  return unit ? <UnitReport key={unit.slug} unit={unit} report={report} /> : <Navigate to={report.path} replace />
 }
