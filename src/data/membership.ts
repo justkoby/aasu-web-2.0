@@ -655,7 +655,7 @@ export const MEMBERSHIP_STATS: MembershipStat[] = [
   },
   {
     id: 'students-represented',
-    numericValue: 300,
+    numericValue: 170,
     suffix: 'M+',
     label: 'Students Represented',
     detail: 'Institutional reach across universities, polytechnics, TVET and secondary institutions.',

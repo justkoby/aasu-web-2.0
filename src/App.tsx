@@ -48,6 +48,8 @@ import { OpportunitiesLandingPage } from '@/pages/opportunities/OpportunitiesLan
 import { OpportunityDetailPage } from '@/pages/opportunities/OpportunityDetailPage'
 import { ContactPage } from '@/pages/contact/ContactPage'
 import { PartnerWithAasuPage } from '@/pages/contact/PartnerWithAasuPage'
+import { AnnualReportPage } from '@/pages/annual-report/AnnualReportPage'
+import { AnnualReportUnitPage } from '@/pages/annual-report/AnnualReportUnitPage'
 import { StudentSupportPage } from '@/pages/contact/StudentSupportPage'
 
 export function App() {
@@ -191,6 +193,10 @@ export function App() {
                 path="/knowledge-hub/publications/:slug"
                 element={<PublicationDetailPage />}
               />
+
+              {/* Annual Report microsite */}
+              <Route path="/annual-report/2026" element={<AnnualReportPage />} />
+              <Route path="/annual-report/2026/:unit" element={<AnnualReportUnitPage />} />
 
               {/* Opportunities */}
               <Route
