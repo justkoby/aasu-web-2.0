@@ -80,7 +80,8 @@ export function CampaignsAdvocacyPage() {
             {visibleCampaigns.map((camp) => (
               <article
                 key={camp.id}
-                className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card"
+                id={camp.id}
+                className="scroll-mt-24 flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card"
               >
                 {camp.image && (
                   <div className="aspect-[16/9] overflow-hidden bg-[#101114]">

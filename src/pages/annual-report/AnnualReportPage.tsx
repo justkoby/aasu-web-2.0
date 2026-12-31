@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Download, Handshake, Megaphone, MessagesSquare, Sprout, Users } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
+import { REPORT_OUTLINE_BUTTON, ReportCover } from '@/components/sections/AnnualReportSection'
 import { Button, Reveal, SectionHeading } from '@/components/ui'
 import { AppLink } from '@/components/ui/AppLink'
 import {
@@ -22,7 +22,6 @@ import {
   reportImage,
 } from '@/data/annualReport'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { AASU_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { CardCarousel, ReadMore, ScrollQuote, SectionNav, Stat } from './shared'
 
@@ -44,49 +43,15 @@ const QUOTE =
 const OBJECTIVE_ICONS = [Megaphone, MessagesSquare, Users, Sprout, Handshake]
 
 function Hero() {
-  const reduced = useReducedMotion()
-  const mask = 'url(/images/brand/africa-map.svg) center / contain no-repeat'
   return (
-    <section className="overflow-hidden bg-[#f6dfdd] pb-12 pt-28 dark:bg-surface lg:pb-16 lg:pt-32">
-      <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <motion.div
-          initial={reduced ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: AASU_EASE }}
-          className="order-2 mx-auto w-full max-w-md lg:order-1 lg:max-w-none"
-        >
-          <img
-            src={reportImage('cover-photo')}
-            alt="Pupils and AASU team members holding donated books at the Tadzewu library, seen through the shape of Africa"
-            className="mx-auto aspect-[958/1014] max-h-[74vh] object-cover object-[50%_72%]"
-            style={{ mask, WebkitMask: mask }}
-            fetchPriority="high"
-          />
-        </motion.div>
-        <div className="order-1 lg:order-2">
-          <p className="font-display text-[5.5rem] font-extrabold leading-[0.85] tracking-tight text-aasu-red sm:text-[8rem]">
-            <span className="text-transparent [-webkit-text-stroke:2px_var(--color-aasu-red)]">20</span>26
-          </p>
-          <p className="mt-3 font-display text-2xl font-medium text-ink sm:text-3xl">
-            Annual <strong className="font-bold">Report</strong>
-          </p>
-          <h1 className="mt-8 max-w-xl font-display text-3xl font-bold leading-[1.1] text-ink sm:text-4xl lg:text-5xl">
-            Students Leading CESA 2026–2035
-          </h1>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-secondary">
-            Sustainable, resilient and innovative education for Africa’s future.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={REPORT_PDF} size="lg">
-              <Download className="h-4 w-4" aria-hidden="true" /> Download report (PDF, 8 MB)
-            </Button>
-            <a href="#units" className="inline-flex items-center rounded-full border border-ink/25 px-6 py-3.5 font-display text-sm font-semibold text-ink hover:border-ink sm:text-base">
-              Explore the year
-            </a>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <ReportCover as="h1" className="pb-12 pt-28 lg:pb-16 lg:pt-32">
+      <Button href={REPORT_PDF} size="lg">
+        <Download className="h-4 w-4" aria-hidden="true" /> Download report (PDF, 8 MB)
+      </Button>
+      <a href="#units" className={REPORT_OUTLINE_BUTTON}>
+        Explore the year
+      </a>
+    </ReportCover>
   )
 }
 

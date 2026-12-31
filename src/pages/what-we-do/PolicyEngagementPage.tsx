@@ -41,7 +41,7 @@ export function PolicyEngagementPage() {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length]
               return (
                 <Reveal key={pillar.id} delay={idx * 0.05}>
-                  <article className="flex h-full flex-col rounded-3xl border border-border-subtle bg-surface-alt p-7 sm:p-8">
+                  <article id={pillar.id} className="flex h-full scroll-mt-24 flex-col rounded-3xl border border-border-subtle bg-surface-alt p-7 sm:p-8">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-card text-aasu-red">
                       <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                     </div>

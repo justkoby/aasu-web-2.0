@@ -1,5 +1,6 @@
 import {
   AnniversaryHero,
+  AnnualReportSection,
   AtAGlanceSection,
   KnowledgeHubSection,
   LatestFromAasuSection,
@@ -16,6 +17,7 @@ export function HomePage() {
     <>
       <AnniversaryHero />
       <AtAGlanceSection />
+      <AnnualReportSection />
       <StrategicPrioritiesSection />
       <MembershipSection />
       <ProgrammesSection />

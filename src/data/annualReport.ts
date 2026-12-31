@@ -16,6 +16,7 @@ export interface ReportEngagement {
   reach?: string | string[]
   outcomes?: string | string[]
   lessons?: string[]
+  nextSteps?: string[]
   evidence?: string
   partners?: string
   partnersImage?: ReportImage
@@ -267,4 +268,5 @@ export const REPORT_DOWNLOADS = [
   { title: 'Book of Good Practices', href: '/documents/acqf-book-of-good-practices.pdf' },
   { title: 'AASU 2027 Annual Programme', href: '/documents/aasu-2027-annual-programme.pdf' },
   { title: 'Annual Report 2025 (interactive)', href: '/annual-report/2025' },
+  { title: 'Annual Report 2024 (interactive)', href: '/annual-report/2024' },
 ]

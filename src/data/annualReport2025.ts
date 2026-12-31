@@ -166,4 +166,5 @@ export const REPORT_DOWNLOADS = [
   { title: 'Toolkit on Greening Skills and Qualifications', href: '/documents/acqf-toolkit-greening-skills.pdf' },
   { title: 'Book of Good Practices', href: '/documents/acqf-book-of-good-practices.pdf' },
   { title: 'Annual Report 2026 (interactive)', href: '/annual-report/2026' },
+  { title: 'Annual Report 2024 (interactive)', href: '/annual-report/2024' },
 ]

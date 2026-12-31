@@ -40,12 +40,13 @@ function Activity({ item, color, report }: { item: ReportEngagement; color: stri
         ))}
       </div>
 
-      <dl className="mt-8 grid gap-6 rounded-2xl bg-surface-alt p-6 sm:p-8 md:grid-cols-2">
+      <dl className="mt-8 empty:hidden grid gap-6 rounded-2xl bg-surface-alt p-6 sm:p-8 md:grid-cols-2">
         {([
           [item.reachLabel, item.reach],
           ['Programme evidence discussed', item.evidence],
           [item.lessons ? 'Key outcomes' : 'Outcomes and lessons', item.outcomes],
           ['Lessons', item.lessons],
+          ['Next steps', item.nextSteps],
           [item.people?.label, item.people?.text],
           ['Partners', item.partnersImage ? undefined : item.partners],
         ] as [string | undefined, string | string[] | undefined][]).map(([label, text]) =>
