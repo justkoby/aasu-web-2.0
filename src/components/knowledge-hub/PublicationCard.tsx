@@ -7,7 +7,7 @@ interface PublicationCardProps {
 }
 
 export function PublicationCard({ publication }: PublicationCardProps) {
-  const detailHref = `/knowledge-hub/publications/${publication.slug}`
+  const detailHref = publication.interactiveUrl ?? `/knowledge-hub/publications/${publication.slug}`
 
   return (
     <article className="group flex h-full flex-row overflow-hidden rounded-2xl border border-border-subtle bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:flex-col sm:rounded-3xl">
@@ -68,7 +68,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
             href={detailHref}
             className="inline-flex items-center gap-1 font-display font-semibold text-ink hover:text-aasu-red"
           >
-            <span>View Details</span>
+            <span>{publication.interactiveUrl ? 'Interactive version' : 'View Details'}</span>
             <ArrowUpRight
               className="h-3.5 w-3.5 text-aasu-red"
               aria-hidden="true"

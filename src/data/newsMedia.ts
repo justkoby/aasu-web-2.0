@@ -1323,6 +1323,16 @@ export const BRAND_LOGO_DOWNLOADS: BrandAssetDownload[] = [
 
 export const PRESS_RESOURCES: PressResourceRecord[] = [
   {
+    id: 'annual-report-2026',
+    title: 'AASU Annual Report 2026',
+    category: 'Annual Report',
+    year: '2026',
+    description:
+      'Activities, achievements and lessons of AASU’s seven working units in the first year of CESA 2026–2035.',
+    fileUrl: '/documents/aasu-annual-report-2026.pdf',
+    format: 'PDF',
+  },
+  {
     id: 'annual-report-2025',
     title: 'AASU Annual Report 2025',
     category: 'Annual Report',

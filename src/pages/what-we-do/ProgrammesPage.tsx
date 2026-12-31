@@ -79,7 +79,8 @@ export function ProgrammesPage() {
             {visibleProgrammes.map((prog) => (
               <article
                 key={prog.id}
-                className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card"
+                id={prog.id}
+                className="scroll-mt-24 flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#101114]">
                   <img

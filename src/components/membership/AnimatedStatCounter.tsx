@@ -4,11 +4,14 @@ import { useInView, useReducedMotion } from 'framer-motion'
 interface AnimatedStatCounterProps {
   value: number
   suffix?: string
+  /** Thousands separators. Off by default because some values are years. */
+  grouped?: boolean
 }
 
 export function AnimatedStatCounter({
   value,
   suffix = '',
+  grouped = false,
 }: AnimatedStatCounterProps) {
   const prefersReducedMotion = useReducedMotion()
   const ref = useRef<HTMLSpanElement>(null)
@@ -43,7 +46,7 @@ export function AnimatedStatCounter({
 
   return (
     <span ref={ref}>
-      {displayValue}
+      {grouped ? displayValue.toLocaleString('en') : displayValue}
       {suffix}
     </span>
   )

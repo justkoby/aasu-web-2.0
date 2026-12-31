@@ -4,23 +4,10 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Search, X } from 'lucide-react'
 import { AppLink } from '@/components/ui/AppLink'
 import {
-  AFRICA_REGIONS,
-  FEATURED_NEWS,
-  FEATURED_PROGRAMMES,
-  OFFICIAL_STATEMENTS,
-  RECENT_NEWS,
-  STRATEGIC_PRIORITIES,
-  VERIFIED_OPPORTUNITIES,
-} from '@/data/homepage'
-import {
-  getPublicPublications,
-  PRIORITY_LABELS,
-} from '@/data/publications'
-import {
   DISCOVERY_FEATURED,
   DISCOVERY_QUICK_GROUPS,
-  MEGA_MENU_CATEGORIES,
 } from '@/data/navigation'
+import { searchPath, searchSite, SUGGESTED_QUERIES } from '@/data/searchIndex'
 import { AASU_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -28,23 +15,7 @@ interface SearchDiscoveryModalProps {
   onClose: () => void
 }
 
-interface IndexedItem {
-  id: string
-  category: string
-  title: string
-  subtitle?: string
-  searchText?: string
-  href: string
-  external?: boolean
-}
-
-const SUGGESTED_QUERIES = [
-  'Education Financing',
-  'Green Skills',
-  'Student Rights',
-  'NELS',
-  'Annual Report',
-]
+const PAGE_SIZE = 8
 
 export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
   const navigate = useNavigate()
@@ -53,109 +24,14 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const indexedItems = useMemo<IndexedItem[]>(() => {
-    const sitemapItems: IndexedItem[] = MEGA_MENU_CATEGORIES.flatMap((cat) =>
-      cat.groups.flatMap((g) =>
-        g.links.map((l) => ({
-          id: `sitemap-${cat.id}-${l.label}`,
-          category: cat.label,
-          title: l.label,
-          subtitle: l.description,
-          href: l.href,
-          external: l.external,
-        })),
-      ),
-    )
+  const trimmedQuery = query.trim()
+  const allResults = useMemo(() => searchSite(trimmedQuery), [trimmedQuery])
+  const searchResults = allResults.slice(0, PAGE_SIZE)
 
-    const priorityItems: IndexedItem[] = STRATEGIC_PRIORITIES.map((p) => ({
-      id: `priority-${p.number}`,
-      category: 'Strategic Priority',
-      title: `${p.number}. ${p.title}`,
-      subtitle: p.shortDescription,
-      href: p.href,
-    }))
-
-    const programmeItems: IndexedItem[] = FEATURED_PROGRAMMES.map((p) => ({
-      id: `programme-${p.id}`,
-      category: 'Programme',
-      title: p.title,
-      subtitle: p.shortDescription,
-      href: p.href,
-    }))
-
-    const newsItems: IndexedItem[] = [FEATURED_NEWS, ...RECENT_NEWS].map((n) => ({
-      id: `news-${n.id}`,
-      category: 'News & Media',
-      title: n.title,
-      subtitle: `${n.date} · ${n.category}`,
-      href: n.href,
-    }))
-
-    const statementItems: IndexedItem[] = OFFICIAL_STATEMENTS.map((s) => ({
-      id: `stmt-${s.id}`,
-      category: 'Official Statement',
-      title: s.title,
-      subtitle: `${s.refNumber} · ${s.date}`,
-      href: s.href,
-    }))
-
-    const oppItems: IndexedItem[] = VERIFIED_OPPORTUNITIES.map((o) => ({
-      id: `opp-${o.id}`,
-      category: o.type,
-      title: o.title,
-      subtitle: `${o.dateLabel} · ${o.locationOrMeta}`,
-      href: o.href,
-      external: o.external,
-    }))
-
-    const pubItems: IndexedItem[] = getPublicPublications().map((pub) => ({
-      id: `pub-${pub.id}`,
-      category: `Knowledge Hub · ${pub.subcategory}`,
-      title: `${pub.title} (${pub.year})`,
-      subtitle: pub.summary,
-      searchText: [
-        pub.keywords.join(' '),
-        pub.publisher,
-        pub.language,
-        pub.relatedPriorityIds.map((id) => PRIORITY_LABELS[id] ?? id).join(' '),
-      ].join(' '),
-      href: `/knowledge-hub/publications/${pub.slug}`,
-    }))
-
-    const unionItems: IndexedItem[] = AFRICA_REGIONS.flatMap((region) =>
-      region.unions.map((u) => ({
-        id: `union-${region.id}-${u.name}`,
-        category: `Member Union · ${region.name}`,
-        title: u.name,
-        subtitle: `${u.country} · ${u.membershipType}`,
-        href: '#regional-explorer',
-      })),
-    )
-
-    return [
-      ...programmeItems,
-      ...pubItems,
-      ...newsItems,
-      ...statementItems,
-      ...oppItems,
-      ...priorityItems,
-      ...sitemapItems,
-      ...unionItems,
-    ]
-  }, [])
-
-  const trimmedQuery = query.trim().toLowerCase()
-
-  const searchResults = useMemo(() => {
-    if (!trimmedQuery) return []
-    const tokens = trimmedQuery.split(/\s+/).filter(Boolean)
-    return indexedItems
-      .filter((item) => {
-        const hay = `${item.title} ${item.category} ${item.subtitle ?? ''} ${item.searchText ?? ''}`.toLowerCase()
-        return tokens.every((token) => hay.includes(token))
-      })
-      .slice(0, 8)
-  }, [indexedItems, trimmedQuery])
+  const changeQuery = (next: string) => {
+    setQuery(next)
+    setActiveIndex(-1)
+  }
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -202,7 +78,15 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
   }, [onClose])
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!trimmedQuery || searchResults.length === 0) return
+    if (!trimmedQuery) return
+
+    if (e.key === 'Enter' && activeIndex < 0) {
+      e.preventDefault()
+      navigate(searchPath(trimmedQuery))
+      onClose()
+      return
+    }
+    if (searchResults.length === 0) return
 
     if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -216,7 +100,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
       e.preventDefault()
       const selected = searchResults[activeIndex]
       if (selected) {
-        if (selected.external || selected.href.endsWith('.pdf')) {
+        if (selected.external || selected.href.startsWith('http') || selected.href.endsWith('.pdf')) {
           window.open(selected.href, '_blank', 'noopener,noreferrer')
         } else {
           navigate(selected.href.startsWith('#') ? `/${selected.href}` : selected.href)
@@ -277,20 +161,18 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
               type="search"
               value={query}
               onChange={(e) => {
-                setQuery(e.target.value)
-                setActiveIndex(-1)
+                changeQuery(e.target.value)
               }}
               onKeyDown={handleInputKeyDown}
               placeholder="Search AASU"
               aria-label="Search AASU content"
-              className="w-full min-w-0 bg-transparent text-[16px] text-ink placeholder:text-ink-muted focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-[16px] [&::-webkit-search-cancel-button]:hidden text-ink placeholder:text-ink-muted focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => {
-                  setQuery('')
-                  setActiveIndex(-1)
+                  changeQuery('')
                   inputRef.current?.focus()
                 }}
                 className="ml-2 rounded-full p-1 text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink cursor-pointer"
@@ -349,8 +231,8 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
             ) : (
               <div>
                 <h3 className="font-display text-sm font-semibold text-ink-muted">
-                  {searchResults.length > 0
-                    ? `Results (${searchResults.length})`
+                  {allResults.length > 0
+                    ? `Results (${allResults.length})`
                     : 'No results'}
                 </h3>
 
@@ -365,8 +247,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                           key={term}
                           type="button"
                           onClick={() => {
-                            setQuery(term)
-                            setActiveIndex(-1)
+                            changeQuery(term)
                             inputRef.current?.focus()
                           }}
                           className="rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-ink transition-colors hover:text-aasu-red cursor-pointer"
@@ -384,7 +265,7 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                   >
                     {searchResults.map((item, idx) => (
                       <li
-                        key={item.id}
+                        key={`${item.href}|${item.title}`}
                         role="option"
                         aria-selected={idx === activeIndex}
                       >
@@ -422,6 +303,15 @@ export function SearchDiscoveryModal({ onClose }: SearchDiscoveryModalProps) {
                       </li>
                     ))}
                   </ul>
+                )}
+                {allResults.length > searchResults.length && (
+                  <AppLink
+                    href={searchPath(trimmedQuery)}
+                    onClick={onClose}
+                    className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full border border-border-subtle px-5 py-3 font-display text-sm font-semibold text-ink hover:border-ink"
+                  >
+                    Show all {allResults.length} results
+                  </AppLink>
                 )}
               </div>
             )}

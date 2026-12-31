@@ -27,6 +27,8 @@ export interface PublicationRecord {
   keywords: string[]
   coverImage?: string
   pdfUrl?: string
+  /** The web version of this publication; its cards open this instead of the details page. */
+  interactiveUrl?: string
   externalUrl?: string
   fileSize?: string
   pageCount?: number
@@ -258,8 +260,43 @@ export const PUBLICATIONS: PublicationRecord[] = [
 
   // ── REPORTS & ANNUAL REPORTS ───────────────────────────────────────────
   {
+    id: 'pub-annual-report-2026',
+    slug: 'aasu-annual-report-2026',
+    interactiveUrl: '/annual-report/2026',
+    title: 'AASU Annual Report 2026',
+    summary:
+      'Activities, achievements and lessons of AASU’s seven programme working units within the first year of the CESA 2026–2035 implementation period.',
+    category: 'reports',
+    subcategory: 'Annual Report',
+    publisher: 'All-Africa Students Union (AASU)',
+    publicationDate: 'December 2026',
+    year: '2026',
+    language: 'English',
+    keywords: [
+      'annual report',
+      '2026',
+      'institutional report',
+      'CESA 2026-2035',
+      'programmes',
+      'impact',
+    ],
+    coverImage: '/images/publications/cover-annual-report-2026.webp',
+    pdfUrl: '/documents/aasu-annual-report-2026.pdf',
+    fileSize: '7.9 MB',
+    pageCount: 76,
+    version: '2026 Edition',
+    approvalStatus: 'published',
+    relatedPriorityIds: ['education-and-students-rights'],
+    relatedProgrammeIds: ['greening-skills', 'nels'],
+    relatedEventIds: ['aasu-honours-and-inauguration-ceremony-2026'],
+    relatedNewsIds: [],
+    featured: true,
+    publishedAt: '2026-12-31',
+  },
+  {
     id: 'pub-annual-report-2025',
     slug: 'aasu-annual-report-2025',
+    interactiveUrl: '/annual-report/2025',
     title: 'AASU Annual Report 2025',
     summary:
       'Official institutional annual report of the All-Africa Students Union covering 2025 continental programmes, policy representation, partnerships and governance milestones.',
@@ -289,6 +326,33 @@ export const PUBLICATIONS: PublicationRecord[] = [
     relatedNewsIds: [],
     featured: true,
     publishedAt: '2026-02-01',
+  },
+  {
+    id: 'pub-annual-report-2024',
+    slug: 'aasu-annual-report-2024',
+    interactiveUrl: '/annual-report/2024',
+    title: 'AASU Annual Report 2024',
+    summary:
+      'Partnerships to transform education in Africa: the 2024 work of AASU\u2019s seven working groups and its engagement in global education policy.',
+    category: 'reports',
+    subcategory: 'Annual Report',
+    publisher: 'All-Africa Students Union (AASU)',
+    publicationDate: '2025',
+    year: '2024',
+    language: 'English',
+    keywords: ['annual report', '2024', 'institutional report', 'CESA', 'programmes', 'impact'],
+    coverImage: '/images/publications/cover-annual-report-2024.webp',
+    pdfUrl: '/documents/aasu-annual-report-2024.pdf',
+    fileSize: '15 MB',
+    pageCount: 118,
+    version: '2024 Edition',
+    approvalStatus: 'published',
+    relatedPriorityIds: ['education-and-students-rights'],
+    relatedProgrammeIds: [],
+    relatedEventIds: [],
+    relatedNewsIds: [],
+    featured: false,
+    publishedAt: '2025-02-06',
   },
   {
     id: 'pub-impact-report-2025',
@@ -838,6 +902,7 @@ export const PUBLICATIONS: PublicationRecord[] = [
   {
     id: 'pub-annual-programme-2027',
     slug: 'aasu-2027-annual-programme',
+    interactiveUrl: '/annual-programme/2027',
     title: 'AASU Annual Programme 2027',
     summary:
       'The 2027 annual programme setting out planned continental initiatives, strategic priority activities and institutional milestones for the year of AASU’s 55th anniversary.',

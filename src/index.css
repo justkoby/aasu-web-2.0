@@ -60,6 +60,7 @@
 }
 
 html.dark {
+  color-scheme: dark;
   /* Dark Theme Semantic Tokens */
   --surface-bg: #101114;
   --surface-alt: #1d2025;

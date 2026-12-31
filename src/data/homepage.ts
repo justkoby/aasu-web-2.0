@@ -103,7 +103,7 @@ export const CONTINENTAL_STATS: StatItem[] = [
     needsConfirmation: true,
   },
   {
-    value: '300M+',
+    value: '170M+',
     label: 'Students Represented',
     href: '/membership/our-membership',
     needsConfirmation: true,

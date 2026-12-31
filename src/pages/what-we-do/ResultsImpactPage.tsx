@@ -76,7 +76,7 @@ export function ResultsImpactPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {IMPACT_STORIES.map((story, idx) => (
               <Reveal key={story.id} delay={idx * 0.05}>
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card">
+                <article id={story.id} className="flex h-full scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface-card">
                   <div className="aspect-[16/10] overflow-hidden bg-[#101114]">
                     <img
                       src={story.image}

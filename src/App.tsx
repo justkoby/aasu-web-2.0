@@ -4,6 +4,8 @@ import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { HomePage } from '@/pages/HomePage'
+import { AnnualProgramme2027Page } from '@/pages/AnnualProgramme2027Page'
+import { SearchPage } from '@/pages/SearchPage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsOfUsePage } from '@/pages/TermsOfUsePage'
 import { AccessibilityPage } from '@/pages/AccessibilityPage'
@@ -48,6 +50,13 @@ import { OpportunitiesLandingPage } from '@/pages/opportunities/OpportunitiesLan
 import { OpportunityDetailPage } from '@/pages/opportunities/OpportunityDetailPage'
 import { ContactPage } from '@/pages/contact/ContactPage'
 import { PartnerWithAasuPage } from '@/pages/contact/PartnerWithAasuPage'
+import { REPORT_2026 } from '@/data/annualReport'
+import { REPORT_2024 } from '@/data/annualReport2024'
+import { REPORT_2025 } from '@/data/annualReport2025'
+import { AnnualReport2024Page } from '@/pages/annual-report/AnnualReport2024Page'
+import { AnnualReport2025Page } from '@/pages/annual-report/AnnualReport2025Page'
+import { AnnualReportPage } from '@/pages/annual-report/AnnualReportPage'
+import { AnnualReportUnitPage } from '@/pages/annual-report/AnnualReportUnitPage'
 import { StudentSupportPage } from '@/pages/contact/StudentSupportPage'
 
 export function App() {
@@ -192,6 +201,14 @@ export function App() {
                 element={<PublicationDetailPage />}
               />
 
+              {/* Annual Report microsites */}
+              <Route path="/annual-report/2026" element={<AnnualReportPage />} />
+              <Route path="/annual-report/2026/:unit" element={<AnnualReportUnitPage report={REPORT_2026} />} />
+              <Route path="/annual-report/2025" element={<AnnualReport2025Page />} />
+              <Route path="/annual-report/2025/:unit" element={<AnnualReportUnitPage report={REPORT_2025} />} />
+              <Route path="/annual-report/2024" element={<AnnualReport2024Page />} />
+              <Route path="/annual-report/2024/:unit" element={<AnnualReportUnitPage report={REPORT_2024} />} />
+
               {/* Opportunities */}
               <Route
                 path="/opportunities"
@@ -235,6 +252,8 @@ export function App() {
                 element={<StudentSupportPage />}
               />
 
+              <Route path="/annual-programme/2027" element={<AnnualProgramme2027Page />} />
+              <Route path="/search" element={<SearchPage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/terms" element={<TermsOfUsePage />} />
               <Route path="/accessibility" element={<AccessibilityPage />} />
