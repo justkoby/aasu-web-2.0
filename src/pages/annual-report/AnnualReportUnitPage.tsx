@@ -1,13 +1,15 @@
 import { Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ChevronRight, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronRight, FileText, Play } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { AppLink } from '@/components/ui/AppLink'
 import type { AnnualReport, ReportEngagement, ReportUnit } from '@/data/annualReport'
+import { VOICES, VOICES_PATH } from '@/data/studentVoices'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 const engagementId = (num: string) => `activity-${num.replace('.', '-')}`
 
-function Activity({ item, color, report }: { item: ReportEngagement; color: string; report: AnnualReport }) {
+function Activity({ item, color, report, unit }: { item: ReportEngagement; color: string; report: AnnualReport; unit: ReportUnit }) {
+  const videos = VOICES.filter((v) => v.report === `${report.path}/${unit.slug}#${engagementId(item.num)}`)
   return (
     <article id={engagementId(item.num)} className="scroll-mt-24 border-t border-border-subtle py-12 first:border-t-0 first:pt-0 lg:py-16">
       <h2 className="flex items-start gap-4 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
@@ -39,6 +41,18 @@ function Activity({ item, color, report }: { item: ReportEngagement; color: stri
           <p key={p}>{p}</p>
         ))}
       </div>
+
+      {videos.length > 0 && (
+        <ul className="mt-6 flex flex-wrap gap-2.5">
+          {videos.map((v) => (
+            <li key={v.slug}>
+              <AppLink href={`${VOICES_PATH}?watch=${v.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle px-4 font-display text-sm font-semibold text-ink hover:border-ink">
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> Watch: {v.name}
+              </AppLink>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <dl className="mt-8 empty:hidden grid gap-6 rounded-2xl bg-surface-alt p-6 sm:p-8 md:grid-cols-2">
         {([
@@ -145,7 +159,7 @@ function UnitReport({ unit, report }: { unit: ReportUnit; report: AnnualReport }
           )}
           <div className="min-w-0">
             {items.map((e) => (
-              <Activity key={e.num} item={e} color={unit.color} report={report} />
+              <Activity key={e.num} unit={unit} item={e} color={unit.color} report={report} />
             ))}
           </div>
         </Container>

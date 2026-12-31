@@ -265,6 +265,7 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { label: 'Latest News', href: '/news' },
           { label: 'Press Releases & Statements', href: '/news/press-releases' },
           { label: 'Speeches & Addresses', href: '/news/speeches' },
+          { label: 'Student Voices', href: '/news/student-voices' },
           { label: 'Media Gallery', href: '/news/gallery' },
           { label: 'Media Centre', href: '/news/media-centre' },
         ],
