@@ -1,3 +1,4 @@
+import endOfYear2026 from './endOfYear2026.json'
 export type CmsWorkflowStatus =
   | 'draft'
   | 'editorial_review'
@@ -980,8 +981,30 @@ export const PRESS_RELEASES: PressReleaseRecord[] = [
   },
 ]
 
+export const END_OF_YEAR_2026 = 'end-of-year-message-2026'
+
 // Verified Speeches, Addresses & Remarks (zero fabricated transcripts or invented quotes)
 export const SPEECHES_AND_ADDRESSES: SpeechRecord[] = [
+  {
+    // Has its own story page: src/pages/news/EndOfYear2026Page.tsx. Set videoUrl to show "Watch the film" there.
+    slug: END_OF_YEAR_2026,
+    status: 'published',
+    kind: 'Address',
+    title: 'End of Year Message from the Secretary General (2026)',
+    speaker: 'Divine Edem Kwadzodeh',
+    positionAtTime: 'Secretary-General, AASU',
+    event: 'End of Year Message 2026',
+    date: '31 December 2026',
+    dateIso: '2026-12-31',
+    location: 'Accra, Ghana',
+    photograph: '/images/end-of-year-2026/sg-portrait.webp',
+    photographAlt: 'Divine Edem Kwadzodeh, Secretary General of the All-Africa Students Union',
+    summary:
+      'The Secretary General reflects on a year of transition, the start of the Continental Education Strategy for Africa 2026 to 2035, and students’ place in shaping it, thanks the people behind the Union’s work, and looks ahead to its 55th anniversary in 2027.',
+    verifiedQuote:
+      'Your aspirations, your struggles, and your ideas must continue to define the work we do.',
+    transcript: endOfYear2026.map((line) => line.text),
+  },
   {
     slug: 'end-of-year-message-2025',
     status: 'published',

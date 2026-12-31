@@ -2,6 +2,7 @@ import {
   AnniversaryHero,
   AnnualReportSection,
   AtAGlanceSection,
+  EndOfYearSection,
   KnowledgeHubSection,
   LatestFromAasuSection,
   MembershipSection,
@@ -18,6 +19,7 @@ export function HomePage() {
   return (
     <>
       <AnniversaryHero />
+      <EndOfYearSection />
       <AtAGlanceSection />
       <YlcSection />
       <AnnualReportSection />

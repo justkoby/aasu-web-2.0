@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { Footer } from '@/components/layout/Footer'
@@ -62,6 +63,9 @@ import { AnnualReport2025Page } from '@/pages/annual-report/AnnualReport2025Page
 import { AnnualReportPage } from '@/pages/annual-report/AnnualReportPage'
 import { AnnualReportUnitPage } from '@/pages/annual-report/AnnualReportUnitPage'
 import { StudentSupportPage } from '@/pages/contact/StudentSupportPage'
+
+// Loaded on demand: the story carries a map and its own scenes that no other page needs.
+const EndOfYear2026Page = lazy(() => import('@/pages/news/EndOfYear2026Page'))
 
 export function App() {
   return (
@@ -158,6 +162,14 @@ export function App() {
                 element={<PressReleaseDetailPage />}
               />
               <Route path="/news/speeches" element={<SpeechesPage />} />
+              <Route
+                path="/news/speeches/end-of-year-message-2026"
+                element={
+                  <Suspense fallback={<div className="min-h-svh bg-[#2c0a0e]" />}>
+                    <EndOfYear2026Page />
+                  </Suspense>
+                }
+              />
               <Route path="/news/speeches/:slug" element={<SpeechDetailPage />} />
               <Route path="/news/gallery" element={<MediaGalleryPage />} />
               <Route

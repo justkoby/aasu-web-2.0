@@ -205,3 +205,11 @@ html.dark {
     animation: photo-drift-y linear infinite;
   }
 }
+
+/* End of Year Message: while the recording plays, words wait dimmed and light up as they are spoken. */
+.eoy-word {
+  transition: opacity 250ms ease;
+}
+.eoy[data-playing] .eoy-word:not(.is-said) {
+  opacity: 0.45;
+}
